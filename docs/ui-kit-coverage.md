@@ -6,13 +6,13 @@
 
 In Build, open **Appearance → Result cards** to show and size the sample thumbnails, style the content-type ribbon, or change a metadata label. The recorded **rehabilitation** example includes two practice fields, **Sample topic** and **Sample audience**. Under **Features → Advanced Options**, place the thumbnail above or beside the text and move metadata fields earlier or later. The field selectors list metadata in the current results. Clearing a label restores its original label. **Use profile order** restores the original field order for that profile and language.
 
-| Open matrix item | Example needed |
+On November 28, 2026, the **Show sample thumbnails** label and full-size checkbox fit their field in local Chrome at 851 and 1440 CSS pixels with 200% text and increased spacing. Space toggled the checkbox at both widths.
+
+| Open live-data check | Test setup |
 |---|---|
-| Grouped results | Local fixture coverage. A published check needs a profile with a groupable Content type field. |
-| Smart Answers feedback | Local fixture coverage. A published check needs an enabled profile and an approved feedback destination. |
-| Smart Answers conversation | A conversation-enabled profile and a working follow-up exchange in the relevant kit. |
-| Manual location search | Local fixture coverage. A published check needs a location-enabled profile, indexed coordinates, and a browser geocoder configured for that page. |
-| Current location | Local fixture coverage for permission, unavailable position, manual fallback, and clearing. Check geolocation permission in the Help Center embed before release. |
+| Grouped results | Use a published profile with a groupable Content type field and enough indexed results for multiple pages. |
+| Location search | Use a location-enabled profile with indexed coordinates to check radius filtering. Connect a browser geocoder for manual place entry. |
+| URL sort order | Run **campus** against a profile that publishes both page-address sorts and compare the results in Relevance, A–Z, and Z–A order. |
 
 Start in Build with **rehabilitation**. Under **Appearance → Hit highlighting**, switch from Italic to Plain text and compare the passage. Then enable profile tabs in Advanced Options and switch from SearchLabBuild to Main Profile. The wording can change when the app stops returning the matched passage. Changing its visual style should preserve every word.
 
@@ -140,6 +140,8 @@ The ten widget families below follow the [Help Center catalog](https://support.s
 
 [JavaScript reference](https://support.searchstax.com/hc/en-us/articles/40396228825613-JavaScript-Answer-Widget) · [React reference](https://support.searchstax.com/hc/en-us/articles/40396458344077-React-Answer-Widget) · [Vue reference](https://support.searchstax.com/hc/en-us/articles/40396502539917-Vue-Answer-Widget) · [Angular reference](https://support.searchstax.com/hc/en-us/articles/40335188064653-Angular-Answer-Widget)
 
+Smart Answers conversations are out of scope for Search Lab.
+
 | Option | Build today | Destination, mechanism and proposed default | Prerequisite or review example | JS | React | Vue | Angular |
 |---|---|---|---|---|---|---|---|
 | Answer availability | Configured answers can stream, with sources. Samples live in the fictional experience. | Features · app and template. Follow both entitlement and profile configuration. | Answer endpoint and an answerable query. Handle empty/error responses. | Wired | Wired | Wired | Wired |
@@ -153,8 +155,6 @@ The ten widget families below follow the [Help Center catalog](https://support.s
 | `lightweightTemplateOverride` | No lightweight feedback template. | Handoff · template. Use kit rendering initially. | Feedback integration. | Setup | Setup | Setup | Setup |
 | `thumbsUpValue` | No custom positive feedback score. | Handoff · native. Retain kit default. | Feedback analytics mapping. | Setup | Setup | Setup | Setup |
 | `thumbsDownValue` | No custom negative feedback score. | Handoff · native. Retain kit default. | Feedback analytics mapping. | Setup | Setup | Setup | Setup |
-| `isFullScreenConversation` | No conversation preview. | Advanced Options · version-dependent native option. Off initially. | A conversation-enabled app and working end-to-end exchange in the specific kit. | Gap | Gap | Gap | Gap |
-| `emptyConversationMessageOverride` | No conversation empty-state editor. | Appearance · version-dependent native option. Start with kit message. | An empty conversation in the supported kit. | Gap | Gap | Gap | Gap |
 | `testString` | No public control. | Handoff · package test input. Leave unset. | Local development only. | Setup | Setup | Setup | Setup |
 
 ## Location
@@ -214,7 +214,7 @@ The kits document three styling paths. Import the distributed theme, override se
 
 The last two rows refer to the profile-navigation exports. In the local result-card fixture, the ordinary starters previously dropped the two results without a URL and omitted both mapped thumbnails. Build and the profile-tab starters kept all four results. The result-card regression now covers these four cases plus invalid addresses and an image that returns a 404. It exercises the five card controls, reload, share links and running ordinary and profile-tab downloads in JavaScript, React, Vue and Angular at desktop and phone widths.
 
-The local two-profile field-parity check covers Build and all eight starter variants. Each ordinary starter was checked with both profile configurations. In Build and the profile-tab starters, switching profiles swaps the field names, labels, order, and distance units. Valid dates use `<time>` and other date text stays readable. Paths join with slashes and multi-value metadata uses commas. Missing and blank values leave no empty rows. Zero distances and false values still appear.
+The local two-profile field-parity check covers Build and all eight starter variants. Each ordinary starter was checked with both profile configurations. In Build and the profile-tab starters, switching profiles swaps the field names, labels, order, and distance units. Valid dates use `<time>` and other date text stays readable. Paths join with slashes and multi-value metadata uses commas. Cards omit missing and blank fields and display zero distances and false values. Both fixture profiles also passed in the published Build at `55c6792`.
 
 All four ordinary exports carry the selected app’s language-scoped Related Searches setting and profile-scoped Smart Answers setting. The explicit fictional demo supplies sample related terms, answers and promotions.
 
@@ -275,6 +275,8 @@ In **Features → Smart Answers feedback**, turn on **Show answer feedback**. Th
 Local fixture QA covered Build and all eight ordinary and profile starter variants. Enter and Space submitted thumbs up and down. The fixture rejected the first down vote and accepted the retry with the same submission ID. Confirmation appeared after acceptance. Build also verified that feedback stayed hidden during streaming, after an interrupted answer, and without a handler.
 
 The connected Build Analytics path uses the documented Tracking API. On November 27, 2026, local Build displayed the published flu-shot Custom Answer and its source link for **where can i read the sample flu shot notice** in `SearchLabPilot` → `SearchLabFeedbackTest` → English. Analytics accepted one thumbs-up at 5:52 p.m. CT with HTTP 204. After the hourly refresh, **Analytics → Search Feedback** showed one matching row under `SearchLabFeedbackTest` with score **10**, the question, and the answer. [Tracking API](https://support.searchstax.com/hc/en-us/articles/40243299287053-Tracking-API-REST)
+
+The published Build at `0144f71` passed keyboard activation for both rating buttons, retry, and confirmation with the same Custom Answer and simulated Analytics responses.
 
 ### Result summary
 
@@ -357,7 +359,7 @@ Manual place search is available in connected Build and the generated starters w
 
 To offer **Use my location**, open **Features → Location search** and enable **Offer current location**. The browser requests a position when the visitor activates the button. The current radius applies to the returned position. If permission is denied or the position is unavailable, the visitor can enter a place. **Clear location** restores the full set and retains the radius. The design saves the opt-in and the radius while the visitor’s coordinates stay in the current preview.
 
-Run `node qa/regression/current-location.cjs` against a local Build preview to exercise keyboard activation, permission granted and denied, unavailable position, manual fallback, radius changes, and clearing in Build and all eight downloaded starters. The fixture uses the North Campus results. Check the Help Center iframe’s geolocation permission separately before publishing. [Geolocation in an iframe](https://www.w3.org/TR/geolocation/#third-party-contexts)
+Run `node qa/regression/current-location.cjs` against a local Build preview to exercise keyboard activation, permission granted and denied, unavailable position, manual fallback, radius changes, and clearing in Build and all eight downloaded starters. The fixture uses the North Campus results. The signed-in Help Center embed passed the fixture check, and the published article delegates geolocation to the iframe. [Help Center pilot](https://support.searchstax.com/hc/en-us/articles/50554556822925-Search-Lab-Pilot)
 
 With the local preview running, use `node qa/regression/group-location-smoke.cjs` for built-in, connected and profile-tab Build plus all eight JavaScript, React, Vue and Angular starters. Use `node qa/regression/location-search.cjs` for the published default, invalid-place response, shared radius and disabled profile. These runners supply their fixtures locally.
 
@@ -370,14 +372,10 @@ The local Build and ordinary JavaScript ZIP pin core 4.2.70, matching the ordina
 | groupedBy | Absent | Declared | Declared | Declared | Declared |
 | itemsPerGroup | Absent | Declared | Declared | Declared | Declared |
 | linkTarget | Absent | Declared | Declared | Declared | Declared |
-| isFullScreenConversation | Declared | Declared | Declared | Declared | Declared |
-| emptyConversationMessageOverride | Declared | Declared | Declared | Declared | Declared |
 
 The Answer articles use `showShowMoreAfterWordCount` and some use `feedbackWidget`. The pinned declarations use `showMoreAfterWordCount` and `feedbackwidget`. Angular’s empty result input is `noResultsTemplate`. Verify these spellings against a functioning widget. The release notes date React and Vue Smart Answers support to 4.2.50. Location examples also mention geocoding URLs and keys. They are provider integration details for the geocoding callbacks. [September release notes](https://support.searchstax.com/hc/en-us/articles/48974997007885-Site-Search-Release-Notes-September-17-2026)
 
 Before adding grouping, the upgrade-only build was compared with 4.2.34. Both versions passed the hosted recording and Improve check, pager placement and keyboard focus, native result-link activation, and the downloaded JavaScript spelling, paging, and result-link checks. Result-link checks included the ordinary starter’s opt-in click tracking.
-
-The editor accessibility check reproduced the same thumbnail checkbox clipping on both pins at an 851 CSS-pixel viewport with doubled text and increased spacing.
 
 ## Worked example and acceptance evidence
 
