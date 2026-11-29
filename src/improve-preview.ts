@@ -169,7 +169,8 @@ function setLessonApplied(button: HTMLButtonElement, applied: boolean) {
   button.textContent = applied ? 'Show original results' : button.dataset.applyLabel;
 }
 
-function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query: string, resultsId: string, demo: CustomerConnection, appliedProfile?: string) {
+function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query: string, resultsId: string, demo: CustomerConnection,
+  { appliedProfile, comparisonTopic }: { appliedProfile?: string; comparisonTopic?: string } = {}) {
   const sidebar = section.closest('.improve-workspace')!.querySelector<HTMLElement>('[data-improve-sidebar]')!;
   const chooser = sidebar.querySelector<HTMLFieldSetElement>('#lab-improve-scenario')!;
   const controls = section.querySelector<HTMLElement>('[data-improve-controls]')!;
@@ -194,13 +195,23 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
   const status = preview.querySelector<HTMLElement>('[data-improve-status]')!;
   const retry = preview.querySelector<HTMLButtonElement>('[data-improve-retry]')!;
   const baselineNote = section.querySelector<HTMLElement>('[data-improve-baseline-note]');
+  const comparison = preview.querySelector<HTMLElement>('[data-lesson-comparison]')!;
+  const beforeButton = comparison.querySelector<HTMLButtonElement>('[data-lesson-before]')!;
+  const afterButton = comparison.querySelector<HTMLButtonElement>('[data-lesson-after]')!;
   let startDemoSearch: HTMLButtonElement | undefined;
-  if (section.dataset.improveLesson === 'missing-page') {
-    const searchMode = preview.querySelector<HTMLElement>('[data-search-fields-mode]')!;
+  if (comparisonTopic) {
+    comparison.hidden = false;
+    comparison.setAttribute('aria-label', `Compare ${comparisonTopic} results`);
+    for (const button of [beforeButton, afterButton]) button.setAttribute('aria-controls', resultsId);
+
+    const searchMode = preview.querySelector<HTMLElement>('[data-lesson-search-mode]')!;
+    searchMode.querySelector('[data-lesson-query]')!.textContent = `“${query}”`;
     searchMode.hidden = false;
     searchMode.append(preview.querySelector('[data-visitor-return]')!);
     startDemoSearch = searchMode.querySelector<HTMLButtonElement>('[data-visitor-start]')!;
     preview.querySelector('[data-browsing-label]')!.textContent = 'Demo search';
+    const demoNote = section.querySelector('[data-improve-demo-note]');
+    if (demoNote) preview.querySelector('[data-visitor-form]')!.after(demoNote);
   }
   sidebar.append(controls);
   if (baselineNote) noteAnchor.append(baselineNote);
@@ -310,10 +321,17 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
     for (const details of guidance.querySelectorAll<HTMLDetailsElement>('details[open]')) details.open = false;
   }
 
+  function updateComparison(applied: boolean | undefined) {
+    if (comparison.hidden) return;
+    beforeButton.disabled = afterButton.disabled = applied === undefined;
+    beforeButton.setAttribute('aria-pressed', String(applied === false));
+    afterButton.setAttribute('aria-pressed', String(applied === true));
+  }
+
   updateJump();
   return {
     preview, list, count, phase, status, retry, toggle, next, baselineNote,
-    setOwnSiteOpen, setTakeaway, resetWrapUp,
+    comparison, beforeButton, afterButton, updateComparison, setOwnSiteOpen, setTakeaway, resetWrapUp,
   };
 }
 
@@ -322,18 +340,17 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   const search = { query: queries[lesson], start: 0, rows: resultLimit, sort: '', filters: new Map<string, string>() };
   const {
     preview, list, count, phase, status, retry, toggle, next,
-    baselineNote, setOwnSiteOpen, setTakeaway, resetWrapUp,
-  } = mountPreview(section, template, search.query, 'lab-' + lesson + '-results', demo, afterProfile);
+    baselineNote, comparison, beforeButton, afterButton, updateComparison, setOwnSiteOpen, setTakeaway, resetWrapUp,
+  } = mountPreview(section, template, search.query, 'lab-' + lesson + '-results', demo, {
+    appliedProfile: afterProfile,
+    comparisonTopic: lesson === 'missing-page' ? 'Search Fields' : undefined,
+  });
   preview.setAttribute('aria-label', 'Recorded search preview');
   preview.querySelector<HTMLElement>('.search-lab__preview-footnote')!.textContent =
     'Recorded response from Search Lab’s demo profile for the fictional Central County website.';
   preview.querySelector<HTMLElement>('[data-preview-label]')!.textContent = 'Recorded example';
   const lessonResults = preview.querySelector<HTMLElement>('[data-lesson-results]')!;
   const visitorQuery = preview.querySelector<HTMLInputElement>('[data-improve-query]')!;
-  const comparison = preview.querySelector<HTMLElement>('[data-search-fields-comparison]')!;
-  const beforeButton = comparison.querySelector<HTMLButtonElement>('[data-search-fields-before]')!;
-  const afterButton = comparison.querySelector<HTMLButtonElement>('[data-search-fields-after]')!;
-  comparison.hidden = lesson !== 'missing-page';
   toggle.after(status, retry);
   status.id = lesson === 'missing-page' ? 'lab-search-fields-status' : 'lab-ranking-status';
   retry.setAttribute('aria-describedby', status.id);
@@ -353,13 +370,6 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   let retryOrigin: HTMLElement | undefined;
   let pending: AbortController | undefined;
   let resultNumber = 0;
-
-  function updateComparison(applied: boolean | undefined) {
-    if (comparison.hidden) return;
-    beforeButton.disabled = afterButton.disabled = applied === undefined;
-    beforeButton.setAttribute('aria-pressed', String(applied === false));
-    afterButton.setAttribute('aria-pressed', String(applied === true));
-  }
 
   function notify(message: string, kind: 'visible' | 'spoken' | 'error' = 'visible') {
     status.classList.toggle('search-lab__sr-only', kind === 'spoken');
@@ -583,7 +593,6 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   if (!comparison.hidden) {
     for (const button of [beforeButton, afterButton]) {
       const applied = button === afterButton;
-      button.setAttribute('aria-controls', list.id);
       button.addEventListener('click', () => {
         if (shown !== applied || pending || !retry.hidden) void run(true, applied, button);
       });
@@ -610,8 +619,8 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   return { activate, stop };
 }
 
-function mountRecordedPreview(section: HTMLElement, template: HTMLTemplateElement, query: string, resultsId: string, source: string, demo: CustomerConnection) {
-  const mounted = mountPreview(section, template, query, resultsId, demo);
+function mountRecordedPreview(section: HTMLElement, template: HTMLTemplateElement, query: string, resultsId: string, source: string, demo: CustomerConnection, comparisonTopic?: string) {
+  const mounted = mountPreview(section, template, query, resultsId, demo, { comparisonTopic });
   const { preview, phase, status } = mounted;
   preview.setAttribute('aria-label', 'Recorded search preview');
   preview.querySelector('.search-lab__preview-footnote')!.textContent = source;
@@ -630,11 +639,11 @@ function addRecordedResult(list: HTMLElement, path: string, title: string, descr
 }
 
 function setupRecordedSynonym(section: HTMLElement, template: HTMLTemplateElement, demo: CustomerConnection) {
-  const { preview, list, count, phase, status, toggle, next, setTakeaway, resetWrapUp } =
-    mountRecordedPreview(section, template, 'ENT', 'lab-synonym-results', 'Recorded example from the fictional Central County website.', demo);
+  const { preview, list, count, phase, status, toggle, next, beforeButton, afterButton, updateComparison, setTakeaway, resetWrapUp } =
+    mountRecordedPreview(section, template, 'ENT', 'lab-synonym-results', 'Recorded example from the fictional Central County website.', demo, 'Synonyms');
   const department = addRecordedResult(list, 'care/services/otolaryngology/', 'Otolaryngology', 'Explore the ear, nose and throat subject areas of Central County’s fictional Otolaryngology department.');
   department.link.id = list.id + '-department';
-  highlightResult(department, newMatch);
+  highlightResult(department, { ...newMatch, detail: 'One-way synonym from ENT to Otolaryngology' });
   const detail = 'The visitor still searched for “ENT.” The one-way synonym let search use “Otolaryngology” and find the department page.';
   const callout = createCallout('Why the department appeared', detail, [department]);
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -650,6 +659,7 @@ function setupRecordedSynonym(section: HTMLElement, template: HTMLTemplateElemen
     setTakeaway(changed ? callout : undefined, department.row);
     count.textContent = changed ? '1 result' : '0 results';
     setResultPhase(phase, changed ? 'Change applied' : 'Before change');
+    updateComparison(changed);
     status.classList.toggle('search-lab__sr-only', changed);
     status.textContent = changed ? 'One new match. ' + detail + ' Search Lab note available.' : 'No results for “ENT.”';
     if (changed && animate && !motion.matches) {
@@ -662,8 +672,15 @@ function setupRecordedSynonym(section: HTMLElement, template: HTMLTemplateElemen
     resetWrapUp();
     render(false);
   });
-  section.addEventListener('lab:rerun-preset', () => render(false));
   toggle.addEventListener('click', () => render(true));
+  for (const button of [beforeButton, afterButton]) {
+    const applied = button === afterButton;
+    button.addEventListener('click', () => {
+      if (applied === toggle.hasAttribute('data-applied')) return;
+      setLessonApplied(toggle, applied);
+      render(false);
+    });
+  }
   motion.addEventListener('change', () => entrance?.cancel());
   render(false);
 }
