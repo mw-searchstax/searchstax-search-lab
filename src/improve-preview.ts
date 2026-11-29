@@ -7,7 +7,7 @@ import { improveScenarioForHash, type ImproveScenario } from './navigation';
 
 type Lesson = 'missing-page' | 'flu-clinic-order';
 type Result = CustomerPage['results'][number];
-type ResultHighlight = { kind: 'added' | 'moved' | 'retained'; label?: string };
+type ResultHighlight = { kind: 'added' | 'moved' | 'retained'; label?: string; detail?: string };
 type Outcome = { highlights: Map<string, ResultHighlight>; heading: string; detail: string; explanation?: string };
 
 const resultLimit = 5;
@@ -28,7 +28,7 @@ function explainChange(lesson: Lesson, baseline: CustomerPage, before: Result[],
     const added = after.find(result => new URL(result.url).pathname === internationalHealthPath);
     if (added && baseline.total <= before.length && !before.some(result => result.url === added.url)) {
       return {
-        highlights: new Map([[added.url, newMatch]]),
+        highlights: new Map([[added.url, { ...newMatch, detail: 'Matched in Service name · Travel Vaccinations' }]]),
         heading: 'International Health appears',
         detail: 'Search skipped the service name. Adding it lets the same search match “Travel Vaccinations” on this page.',
       };
@@ -107,12 +107,15 @@ function resultRow(url: string, showRank = false) {
   const badge = document.createElement('span');
   badge.className = 'improve-preview__badge';
   badge.hidden = true;
+  const detail = document.createElement('p');
+  detail.className = 'improve-preview__match-detail';
+  detail.hidden = true;
   const path = document.createElement('div');
   path.className = 'improve-preview__result-path';
   path.textContent = resultPath(url);
-  card.append(path, title, description, badge);
+  card.append(path, title, description, badge, detail);
   row.append(card);
-  return { row, link, description, badge, rank };
+  return { row, link, description, badge, detail, rank };
 }
 
 function highlightResult(item: ReturnType<typeof resultRow>, highlight?: ResultHighlight) {
@@ -120,6 +123,8 @@ function highlightResult(item: ReturnType<typeof resultRow>, highlight?: ResultH
   else delete item.row.dataset.change;
   item.badge.textContent = highlight?.label ?? '';
   item.badge.hidden = !highlight?.label;
+  item.detail.textContent = highlight?.detail ?? '';
+  item.detail.hidden = !highlight?.detail;
 }
 
 function createCallout(title: string, text: string, results: ReturnType<typeof resultRow>[] = []) {
@@ -189,6 +194,14 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
   const status = preview.querySelector<HTMLElement>('[data-improve-status]')!;
   const retry = preview.querySelector<HTMLButtonElement>('[data-improve-retry]')!;
   const baselineNote = section.querySelector<HTMLElement>('[data-improve-baseline-note]');
+  let startDemoSearch: HTMLButtonElement | undefined;
+  if (section.dataset.improveLesson === 'missing-page') {
+    const searchMode = preview.querySelector<HTMLElement>('[data-search-fields-mode]')!;
+    searchMode.hidden = false;
+    searchMode.append(preview.querySelector('[data-visitor-return]')!);
+    startDemoSearch = searchMode.querySelector<HTMLButtonElement>('[data-visitor-start]')!;
+    preview.querySelector('[data-browsing-label]')!.textContent = 'Demo search';
+  }
   sidebar.append(controls);
   if (baselineNote) noteAnchor.append(baselineNote);
   const facet = controls.querySelector<HTMLFieldSetElement>('fieldset');
@@ -257,7 +270,7 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
     item.description.textContent = demoResultText(description).replace(/<\/?(?:em|b|strong)>/gi, '');
     item.description.hidden = !item.description.textContent;
     return item.row;
-  });
+  }, startDemoSearch);
   toggle.addEventListener('click', () => {
     visitor.reset();
     setLessonApplied(toggle, !toggle.hasAttribute('data-applied'));
@@ -317,6 +330,10 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   preview.querySelector<HTMLElement>('[data-preview-label]')!.textContent = 'Recorded example';
   const lessonResults = preview.querySelector<HTMLElement>('[data-lesson-results]')!;
   const visitorQuery = preview.querySelector<HTMLInputElement>('[data-improve-query]')!;
+  const comparison = preview.querySelector<HTMLElement>('[data-search-fields-comparison]')!;
+  const beforeButton = comparison.querySelector<HTMLButtonElement>('[data-search-fields-before]')!;
+  const afterButton = comparison.querySelector<HTMLButtonElement>('[data-search-fields-after]')!;
+  comparison.hidden = lesson !== 'missing-page';
   toggle.after(status, retry);
   status.id = lesson === 'missing-page' ? 'lab-search-fields-status' : 'lab-ranking-status';
   retry.setAttribute('aria-describedby', status.id);
@@ -333,8 +350,16 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   let baseline: CustomerPage | undefined;
   let shown: boolean | undefined;
   let retryApplied: boolean | undefined;
+  let retryOrigin: HTMLElement | undefined;
   let pending: AbortController | undefined;
   let resultNumber = 0;
+
+  function updateComparison(applied: boolean | undefined) {
+    if (comparison.hidden) return;
+    beforeButton.disabled = afterButton.disabled = applied === undefined;
+    beforeButton.setAttribute('aria-pressed', String(applied === false));
+    afterButton.setAttribute('aria-pressed', String(applied === true));
+  }
 
   function notify(message: string, kind: 'visible' | 'spoken' | 'error' = 'visible') {
     status.classList.toggle('search-lab__sr-only', kind === 'spoken');
@@ -426,6 +451,7 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
     phase.hidden = false;
     setResultPhase(phase, applied ? 'Change applied' : 'Before change');
     shown = applied;
+    updateComparison(applied);
     next.hidden = !applied;
     if (!applied) setOwnSiteOpen(false);
     if (promotion && !applied && window.location.hash !== '#lab-clinic-promotion') promotion.open = false;
@@ -460,14 +486,19 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
     }
   }
 
-  async function run(withMotion: boolean, applied = toggle.hasAttribute('data-applied'), fromSearch = false) {
+  async function run(withMotion: boolean, applied = toggle.hasAttribute('data-applied'), origin: HTMLElement = toggle) {
+    const fromSearch = origin === visitorQuery;
+    const fromComparison = comparison.contains(origin);
     if (fromSearch) {
       if (lessonResults.firstElementChild !== status) lessonResults.prepend(status, retry);
+    } else if (fromComparison) {
+      if (comparison.nextElementSibling !== status) comparison.after(status, retry);
     } else if (toggle.nextElementSibling !== status) toggle.after(status, retry);
     pending?.abort();
     const controller = new AbortController();
     pending = controller;
     retryApplied = undefined;
+    retryOrigin = undefined;
     const retryHadFocus = document.activeElement === retry;
     if (!retryHadFocus) retry.hidden = true;
     retry.setAttribute('aria-disabled', 'true');
@@ -489,12 +520,13 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
       if (!applied) baseline = page;
       toggle.disabled = false;
       setLessonApplied(toggle, applied);
-      if (document.activeElement === retry) (fromSearch ? visitorQuery : toggle).focus({ preventScroll: true });
+      if (document.activeElement === retry) origin.focus({ preventScroll: true });
       retry.hidden = true;
-      render(page, applied, withMotion);
+      render(page, applied, withMotion && !fromComparison);
     } catch {
       if (pending !== controller) return;
       retryApplied = applied;
+      retryOrigin = origin;
       setLessonApplied(toggle, shown ?? false);
       if (shown !== undefined) setResultPhase(phase, shown ? 'Change applied' : 'Before change');
       notify(shown === undefined
@@ -527,6 +559,8 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
     baseline = undefined;
     if (rankingWatch) rankingWatch.textContent = '';
     shown = retryApplied = undefined;
+    retryOrigin = undefined;
+    updateComparison(undefined);
     setLessonApplied(toggle, false);
     toggle.disabled = true;
     retry.hidden = phase.hidden = next.hidden = true;
@@ -544,9 +578,18 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
     }
   }
 
-  section.addEventListener('lab:rerun-preset', () => { void run(false, undefined, true); });
+  section.addEventListener('lab:rerun-preset', () => { void run(false, undefined, visitorQuery); });
   toggle.addEventListener('click', () => { void run(true); });
-  retry.addEventListener('click', () => { if (!pending) void run(true, retryApplied, status.parentElement === lessonResults); });
+  if (!comparison.hidden) {
+    for (const button of [beforeButton, afterButton]) {
+      const applied = button === afterButton;
+      button.setAttribute('aria-controls', list.id);
+      button.addEventListener('click', () => {
+        if (shown !== applied || pending || !retry.hidden) void run(true, applied, button);
+      });
+    }
+  }
+  retry.addEventListener('click', () => { if (!pending) void run(true, retryApplied, retryOrigin); });
   motion.addEventListener('change', stopAnimations);
   section.addEventListener(lessonStartEvent, reset);
 

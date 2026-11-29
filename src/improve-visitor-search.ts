@@ -19,6 +19,7 @@ export function setupVisitorSearch(
   preset: string,
   onPreset: () => void,
   renderResult: (url: string, title: string, description: string) => HTMLElement,
+  startButton?: HTMLButtonElement,
 ) {
   const form = preview.querySelector<HTMLFormElement>('[data-visitor-form]')!;
   const query = form.querySelector<HTMLInputElement>('[data-improve-query]')!;
@@ -53,6 +54,11 @@ export function setupVisitorSearch(
     returnButton.hidden = !browsing;
     lessonLabel.hidden = browsing;
     browsingLabel.hidden = !browsing;
+    if (startButton) {
+      startButton.hidden = browsing;
+      form.hidden = !browsing;
+      preview.setAttribute('aria-label', browsing ? 'Demo search preview' : 'Recorded search preview');
+    }
   }
 
   function setStatus(message: string, tone: 'error' | '' = '') {
@@ -130,6 +136,14 @@ export function setupVisitorSearch(
 
   function submit() {
     const value = query.value.trim().replace(/\s+/g, ' ');
+    if (startButton) {
+      if (value) void run({ ...search, query: value, start: 0 });
+      else {
+        query.value = '';
+        query.reportValidity();
+      }
+      return;
+    }
     if (!value || value.toLowerCase() === preset.toLowerCase()) {
       reset();
       onPreset();
@@ -161,10 +175,16 @@ export function setupVisitorSearch(
     event.preventDefault();
     submit();
   });
+  startButton?.addEventListener('click', () => {
+    query.value = '';
+    setBrowsing(true);
+    output.hidden = true;
+    query.focus();
+  });
   returnButton.addEventListener('click', () => {
     reset();
-    onPreset();
-    query.focus({ preventScroll: true });
+    if (!startButton) onPreset();
+    (startButton ?? query).focus({ preventScroll: true });
   });
   previous.addEventListener('click', () => {
     if (!pending && displayedStart >= pageSize) void run({ ...search, start: displayedStart - pageSize }, true);
