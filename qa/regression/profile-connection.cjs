@@ -66,8 +66,9 @@ async function run() {
     await page.route(url => url.origin !== origin && url.pathname.endsWith('/emselect'), () => {});
     await page.goto(baseURL);
     await page.getByRole('link', { name: 'Start designing' }).click();
-    await page.getByText('Advanced Options', { exact: true }).click();
-    assert.equal(await page.locator('#lab-advanced #lab-page-size').count(), 1);
+    await page.getByText('Profiles and languages', { exact: true }).click();
+    await page.getByText('Pagination', { exact: true }).click();
+    assert.ok(await page.getByLabel('Results per page', { exact: true }).isVisible());
     await page.getByRole('button', { name: 'Preview with your Search App' }).click();
     await page.locator('[data-customer-options] summary').click();
     const fields = {

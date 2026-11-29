@@ -73,7 +73,7 @@ async function run() {
       assert.equal(await languageToggle(page).isChecked(), false);
       assert.equal(await page.locator('[data-exp-language] select:visible').count(), 0);
       await exerciseSorting(page);
-      await page.getByText('Filters and sorting', { exact: true }).click();
+      await page.getByText('Sort options', { exact: true }).click();
       assert.ok(await sortingToggle(page).isChecked());
       await checkDownloads(page, true);
       const reset = page.getByRole('button', { name: 'Reset design', exact: true });
@@ -82,7 +82,7 @@ async function run() {
       await expectOrder(page, '', 'Relevance');
       await page.locator('[data-lab-undo-reset]').click();
       await expectOrder(page, 'url desc', 'Page address (Z–A)');
-      if (!await sortingToggle(page).isVisible()) await page.getByText('Filters and sorting', { exact: true }).click();
+      if (!await sortingToggle(page).isVisible()) await page.getByText('Sort options', { exact: true }).click();
       await sortingToggle(page).uncheck();
       assert.equal(await sortBy(page).isVisible(), false);
       await checkDownloads(page, false);

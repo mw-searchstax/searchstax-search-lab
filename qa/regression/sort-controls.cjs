@@ -96,9 +96,9 @@ async function checkBuild(browser, start, artifactDir) {
     await page.getByText('Sorting', { exact: true }).click();
     await page.getByLabel('Sort label', { exact: true }).fill('Order results');
     await page.getByRole('tab', { name: 'Features', exact: true }).click();
-    await page.getByText('Filters and sorting', { exact: true }).click();
+    await page.getByText('Sort options', { exact: true }).click();
     await page.getByLabel('Starting sort', { exact: true }).selectOption(start);
-    await page.locator('#lab-advanced > summary').click();
+    await page.getByRole('tab', { name: 'Appearance', exact: true }).click();
     await page.getByLabel('Sort placement').selectOption('below');
     await searchCampus(page, page.locator('#lab-query'));
     await page.getByText('37 results for “campus”', { exact: true }).waitFor();

@@ -99,8 +99,10 @@ async function checkBuild(browser) {
   await submit(page);
   await shown(demo, 'below', '1–10');
   assert.equal(await pager(demo, 'above').isVisible(), false);
-  await openSettings(page, 'Advanced Options');
+  await openSettings(page, 'Pagination');
+  await page.getByRole('button', { name: 'Change pager placement', exact: true }).press('Enter');
   const control = page.getByLabel(label, { exact: true });
+  assert.ok(await control.evaluate(el => el === document.activeElement));
   await control.selectOption({ label: 'Above results' });
   await shown(demo, 'above', '1–10');
   assert.equal(await pager(demo, 'below').isVisible(), false);
@@ -120,7 +122,7 @@ async function checkBuild(browser) {
   await submit(recipient);
   await both(recipient.locator('[data-lab-demo-output]'), '1–10');
   await exportStarters(recipient, 'ordinary');
-  await openSettings(recipient, 'Advanced Options');
+  await openSettings(recipient, 'Profiles and languages');
   await recipient.getByLabel('Show profile tabs').check();
   const profile = recipient.locator('#lab-experiences');
   await checkPaging(recipient, profile, profileOffsets);

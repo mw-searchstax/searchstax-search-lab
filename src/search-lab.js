@@ -284,6 +284,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   const resultLinkTarget = root.querySelector('#lab-result-link-target');
   const relatedItemStyle = root.querySelector('#lab-related-item-style');
   const relatedSpacing = root.querySelector('#lab-related-item-spacing');
+  const relatedFeatureHint = root.querySelector('[data-related-feature-hint]');
   const relatedAppearanceHint = root.querySelector('[data-related-appearance-hint]');
   var topFilterStyle = root.querySelector('#lab-top-filter-style');
   const promotionStyles = [['#lab-badge-style', 'badgeStyle'], ['#lab-banner-style', 'bannerStyle'], ['#lab-banner-placement', 'bannerPlacement']];
@@ -357,6 +358,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   const settingsSummary = localPreview ? document.createElement('p') : null;
   if (settingsSummary) {
     settingsSummary.dataset.appSettingsSummary = '';
+    settingsSummary.className = 'search-lab__editor-note';
     sourcePicker.closest('[data-preview-source-field]').after(settingsSummary);
   }
   const emptyCatalog = [];
@@ -395,28 +397,30 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       ? [(recordedSearchMode() === 'recorded' ? 'Recorded example' : root.dataset.searchAppName || 'Live app'), liveProfile].filter(Boolean).join(' · ') : 'Fictional demo';
     const configured = featureStatus(entitlements?.relatedSearches, profile?.relatedSearches) === 'On';
     const featureConnection = connected ? customerPreview.connection : builtInApp;
-    relatedAppearanceHint.hidden = configured && (fixture || Boolean(featureConnection.relatedURL && featureConnection.discoveryKey));
+    const canPreviewRelated = configured && Boolean(featureConnection.relatedURL && featureConnection.discoveryKey);
+    relatedAppearanceHint.hidden = canPreviewRelated || configured && fixture;
     answerAppearanceHint.hidden = fixture ? Boolean(profile?.smartAnswers)
       : Boolean(featureConnection.answerEndpoint) && featureStatus(entitlements?.smartAnswers, profile?.smartAnswers) === 'On';
-    const relatedSection = relatedToggle.closest('details');
-    relatedSection.hidden = !configured;
+    relatedFeatureHint.hidden = configured && fixture;
+    relatedFeatureHint.textContent = canPreviewRelated
+      ? 'This language has Related Searches enabled. Manage it in Site Search.'
+      : 'To preview related terms, use an enabled language and connect its Discovery endpoint and key.';
+    relatedToggle.closest('.search-lab__field').hidden = !configured || !fixture;
     relatedToggle.disabled = !fixture;
     relatedToggle.checked = configured && (!fixture || design.relatedPlacement !== 'off');
     relatedPlacement.closest('.search-lab__field').hidden = !configured || !relatedToggle.checked;
     root.querySelector('[data-placement-target="lab-related-placement"]').hidden = !configured || !relatedToggle.checked;
     if (!fixture && design.relatedPlacement === 'off') relatedPlacement.value = 'below';
     smartAnswersSampleToggle.closest('.search-lab__field').hidden = !fixture || !profile?.smartAnswers;
-    promotionsInput.closest('details').querySelector('summary').textContent = fixture && profile?.smartAnswers
-      ? 'Promotions and answers' : 'Promotions';
     thumbnailToggle.closest('.search-lab__field').hidden = connected || fixture;
     descriptionToggle.closest('.search-lab__field').hidden = connected || (!fixture && !builtIn);
     promotionsInput.closest('details').hidden = !fixture;
-    root.querySelector('[data-promotion-hint]').textContent = fixture ? 'Choose a sample under Features to try both formats.'
+    root.querySelector('[data-promotion-hint]').textContent = fixture ? 'Choose a promotion under Features → Preview samples.'
       : !connected && liveProfile === 'SearchLabBuild' ? 'Search for “campus flu clinic” to try these styles.'
       : 'Search with a published promotion trigger to see these styles.';
     const suggestionsAvailable = connected ? Boolean(customerPreview.suggestionSource) : builtIn || fixture;
     suggestionsToggle.closest('details').hidden = !suggestionsAvailable;
-    suggestionAppearance.hidden = !suggestionsAvailable;
+    suggestionAppearance.querySelector('[data-suggestion-style-fields]').hidden = !suggestionsAvailable;
   }
   experiencePanel.addEventListener('profile-settings', event => {
     if (experiencePanel.hidden) return;
@@ -735,8 +739,8 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     const loadMoreOption = paginationModeInput.querySelector('option[value="loadMore"]');
     if (loadMoreOption) loadMoreOption.disabled = Boolean(design.groupedBy);
     paginationPlacementInput.value = design.paginationPlacement;
-    paginationPlacementInput.closest('[data-pagination-placement-field]').hidden = paginationMode !== 'paged';
-    textInputs.loadMoreText.closest('[data-load-more-text-field]').hidden = paginationMode !== 'loadMore';
+    root.querySelectorAll('[data-pagination-placement-field]').forEach(field => { field.hidden = paginationMode !== 'paged'; });
+    root.querySelectorAll('[data-load-more-text-field]').forEach(field => { field.hidden = paginationMode !== 'loadMore'; });
     if (syncPaginationMode() && search.dataLayer.searchObject.query && experiencePanel.hidden && !customerPreview.active) {
       runSearch(search.dataLayer.searchObject.query, false, true);
     }
@@ -744,6 +748,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     groupedByInput.value = design.groupedBy;
     currentLocationInput.checked = design.showCurrentLocation;
     itemsPerGroupInput.value = String(design.itemsPerGroup);
+    itemsPerGroupInput.closest('[data-group-size-field]').hidden = !design.groupedBy;
     Object.keys(textInputs).forEach(function (key) { textInputs[key].value = design[key]; });
     updatePreviewText();
     root.querySelector('input[name="lab-layout"][value="' + design.layout + '"]').checked = true;

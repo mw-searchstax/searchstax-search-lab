@@ -104,8 +104,6 @@ async function checkDownloadedStarter(page, url, fictional) {
     assert.equal(await badge.evaluate(el => getComputedStyle(el).borderTopWidth), '1px');
     assert.equal(await banner.locator('.search-promotion-heading').innerText(), 'Campus bulletin');
     assert.equal(await banner.evaluate(el => getComputedStyle(el).backgroundColor), 'rgba(0, 0, 0, 0)');
-    await page.getByRole('tab', { name: 'Features' }).click();
-    await page.getByText('Advanced Options', { exact: true }).click();
     await page.getByLabel('External promotion placement').selectOption('below');
     assert.ok(await banner.evaluate(el => !!(document.querySelector('[data-lab-results-layout]').compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)));
     await page.getByRole('button', { name: 'Share Design', exact: true }).click();
@@ -136,6 +134,8 @@ async function checkDownloadedStarter(page, url, fictional) {
     await submit('rehabilitation');
     await results.getByText(/results? for “rehabilitation”/).waitFor();
     assert.equal(await results.locator('.search-promotion-marker:visible,.search-promotion-banner:visible').count(), 0);
+    await page.getByRole('tab', { name: 'Features', exact: true }).click();
+    await page.locator('#lab-advanced > summary').click();
     await page.getByLabel('Show profile tabs').check();
     const panel = page.locator('#lab-experiences');
     const tabSearch = panel.locator('input[type=search]');

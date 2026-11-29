@@ -48,9 +48,7 @@ async function run() {
     await page.getByLabel('Metadata field').selectOption({ label: 'Sample topic' });
     await page.getByLabel('Metadata label').fill('Focus area');
     await main.getByText('Focus area: Accessible design', { exact: true }).waitFor();
-    await page.getByRole('tab', { name: 'Features', exact: true }).click();
-    await page.getByText('Advanced Options', { exact: true }).click();
-    await page.getByLabel('Metadata order').selectOption({ label: 'Sample audience' });
+    await page.getByLabel('Metadata field', { exact: true }).selectOption({ label: 'Sample audience' });
     await page.getByRole('button', { name: 'Move earlier' }).click();
     assert.deepEqual(await metadata.allTextContents(), ['Sample audience: Design students', 'Focus area: Accessible design']);
     await page.getByRole('button', { name: 'Use profile order' }).click();

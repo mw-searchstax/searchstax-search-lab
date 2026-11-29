@@ -64,7 +64,6 @@ export function setupLabNavigation(root: HTMLElement, activate: (view: LabView, 
 
   const editorTabs = [...controls.querySelectorAll<HTMLButtonElement>('.search-lab__editor-tabs [role="tab"]')];
   const featuresTab = editorTabs[0];
-  const appearanceTab = editorTabs[1];
 
   function selectEditorTab(active: HTMLButtonElement) {
     for (const tab of editorTabs) {
@@ -75,27 +74,30 @@ export function setupLabNavigation(root: HTMLElement, activate: (view: LabView, 
     }
   }
 
-  for (const tab of editorTabs) {
+  editorTabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectEditorTab(tab));
     tab.addEventListener('keydown', event => {
       let next: HTMLButtonElement;
       switch (event.key) {
-        case 'ArrowRight':
-        case 'ArrowLeft': next = tab === featuresTab ? appearanceTab : featuresTab; break;
+        case 'ArrowRight': next = editorTabs[(index + 1) % editorTabs.length]; break;
+        case 'ArrowLeft': next = editorTabs[(index + editorTabs.length - 1) % editorTabs.length]; break;
         case 'Home': next = featuresTab; break;
-        case 'End': next = appearanceTab; break;
+        case 'End': next = editorTabs[editorTabs.length - 1]; break;
         default: return;
       }
       event.preventDefault();
       selectEditorTab(next);
       next.focus();
     });
-  }
+  });
 
   for (const link of controls.querySelectorAll<HTMLButtonElement>('[data-placement-target]')) {
     link.addEventListener('click', () => {
       const field = document.getElementById(link.dataset.placementTarget!)!;
-      selectEditorTab(field.closest('[role=tabpanel]')?.id === 'lab-more-settings' ? featuresTab : appearanceTab);
+      const panel = field.closest('[role=tabpanel]')?.id;
+      const tab = editorTabs.find(candidate => candidate.getAttribute('aria-controls') === panel);
+      if (!tab) return;
+      selectEditorTab(tab);
       field.closest('details')!.open = true;
       field.focus();
     });

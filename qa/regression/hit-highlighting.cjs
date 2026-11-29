@@ -33,6 +33,7 @@ const { chromium, assert, baseURL } = require('./runtime.cjs');
     const descriptions = cards.locator('.search-lab__result-description');
     assert.deepEqual(await descriptions.allTextContents(), [passage, original]);
     await page.getByRole('tab', { name: 'Appearance' }).click();
+    await page.getByText('Hit highlighting', { exact: true }).click();
     const style = page.getByLabel('Matched text', { exact: true });
     const computed = () => mark.evaluate(el => {
       const css = getComputedStyle(el);

@@ -4,7 +4,7 @@ import type { DesignSettings } from './design';
 export function setupCardEditor(root: HTMLElement, preview: () => HTMLElement, getDesign: () => DesignSettings, update: () => void) {
   const control = <T extends HTMLElement>(id: string) => root.querySelector<T>('#lab-' + id)!;
   const field = control<HTMLSelectElement>('metadata-field');
-  const order = control<HTMLSelectElement>('metadata-order');
+  const orderEditor = root.querySelector<HTMLElement>('[data-metadata-order-field]')!;
   const label = control<HTMLInputElement>('metadata-label');
   const earlier = control<HTMLButtonElement>('metadata-up');
   const later = control<HTMLButtonElement>('metadata-down');
@@ -75,17 +75,14 @@ export function setupCardEditor(root: HTMLElement, preview: () => HTMLElement, g
     fields = orderedMetadata([...available.values()], current);
     const signature = JSON.stringify([scope, fields.map(f => [f.name, f.label])]);
     if (signature !== previousOptions) {
-      for (const select of [field, order]) {
-        const selected = select.value;
-        select.replaceChildren(...fields.map(f => new Option(f.label || f.name, f.name)));
-        if (!fields.length) select.add(new Option('No metadata in these results', ''));
-        if (!selectionChanged && available.has(selected)) select.value = selected;
-        select.disabled = !fields.length;
-      }
+      const selected = field.value;
+      field.replaceChildren(...fields.map(f => new Option(f.label || f.name, f.name)));
+      if (!selectionChanged && available.has(selected)) field.value = selected;
       previousOptions = signature;
     }
     const selected = available.get(field.value);
     fieldChoice.hidden = fields.length < 2;
+    orderEditor.hidden = fields.length < 2 && (!selected || !current.order.length);
     labelEditor.hidden = !selected;
     emptyMetadata.hidden = Boolean(selected);
     labelCaption.textContent = fields.length === 1 && selected ? 'Label for ' + (selected.label || selected.name) : 'Metadata label';
@@ -93,7 +90,7 @@ export function setupCardEditor(root: HTMLElement, preview: () => HTMLElement, g
     label.placeholder = selected?.label || '';
     const override = Object.hasOwn(current.labels, field.value) ? current.labels[field.value] : '';
     if (label.value !== override) label.value = override;
-    const index = fields.findIndex(f => f.name === order.value);
+    const index = fields.findIndex(f => f.name === field.value);
     earlier.disabled = index <= 0;
     later.disabled = index < 0 || index === fields.length - 1;
     reset.disabled = !current.order.length;
@@ -105,24 +102,26 @@ export function setupCardEditor(root: HTMLElement, preview: () => HTMLElement, g
     update();
   }
   field.addEventListener('change', refresh);
-  order.addEventListener('change', refresh);
   label.addEventListener('input', () => {
     const { [field.value]: previous, ...others } = current.labels;
     save({ ...current, labels: label.value ? { ...others, [field.value]: label.value } : others });
   });
   function move(delta: number) {
     const names = [...new Set([...current.order, ...fields.map(f => f.name)])];
-    const at = names.indexOf(order.value);
-    const next = fields[fields.findIndex(f => f.name === order.value) + delta];
+    const at = names.indexOf(field.value);
+    const next = fields[fields.findIndex(f => f.name === field.value) + delta];
     if (!next) return;
     const to = names.indexOf(next.name);
     [names[at], names[to]] = [names[to], names[at]];
     save({ ...current, order: names });
-    if (delta < 0 ? earlier.disabled : later.disabled) order.focus();
+    if (delta < 0 ? earlier.disabled : later.disabled) field.focus();
   }
   earlier.addEventListener('click', () => move(-1));
   later.addEventListener('click', () => move(1));
-  reset.addEventListener('click', () => { save({ ...current, order: [] }); order.focus(); });
+  reset.addEventListener('click', () => {
+    save({ ...current, order: [] });
+    (fieldChoice.hidden ? label : field).focus();
+  });
 
   // The widget can replace or append its result elements after its search callback returns.
   const hasCard = (node: Node) => node instanceof Element &&

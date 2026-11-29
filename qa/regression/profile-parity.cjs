@@ -79,12 +79,14 @@ async function checkBuiltInFeatures(browser) {
         await page.locator('#lab-related-toggle').locator('xpath=ancestor::details[1]').locator('summary').click();
         await page.getByRole('button', { name: 'Change related search placement' }).click();
         assert.equal(await page.locator('#lab-related-placement').evaluate(el => el === document.activeElement && el.closest('details').open), true);
+        await page.getByRole('tab', { name: 'Features', exact: true }).click();
+        await page.locator('#lab-advanced > summary').click();
         await toggle.check();
         const fixture = page.locator('#lab-experiences');
         await fixture.getByRole('tab', { name: 'Main Profile', exact: true }).waitFor();
         await fixture.getByText('App answer', { exact: true }).waitFor();
         assert.equal(await fixture.locator('.smart-answers-sample:visible').count(), 0);
-        assert.equal(await page.locator('#lab-advanced #lab-related-placement').count(), 1);
+        assert.equal(await page.locator('#lab-related-appearance #lab-related-placement').count(), 1);
         await page.getByLabel('Preview source').selectOption('fictional');
         await fixture.getByRole('button', { name: 'physical therapy' }).waitFor();
         await fixture.locator('.smart-answers-sample summary').waitFor();
@@ -299,6 +301,9 @@ async function editFeatures(page) {
   const panel = page.locator('#lab-experiences');
   const control = async id => {
     const field = page.locator('#lab-' + id);
+    const tabID = await field.evaluate(el => el.closest('[role="tabpanel"]').getAttribute('aria-labelledby'));
+    const tab = page.locator('#' + tabID);
+    if (await tab.getAttribute('aria-selected') !== 'true') await tab.click();
     const group = field.locator('xpath=ancestor::details[1]');
     if (await group.getAttribute('open') === null) await group.locator('summary').first().click();
     return field;

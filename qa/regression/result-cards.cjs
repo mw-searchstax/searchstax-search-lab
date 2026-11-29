@@ -155,9 +155,8 @@ async function customize(page, finalShape) {
   assert.equal(await custom.inputValue(), '#155940');
   await page.getByLabel('Metadata field').selectOption('owner_s');
   await page.getByLabel('Metadata label').fill('Team & area');
-  await openSettings(page, 'Features', 'Advanced Options');
   await page.getByLabel('Thumbnail placement').selectOption('leading');
-  await page.getByLabel('Metadata order').selectOption('level_s');
+  await page.getByLabel('Metadata field', { exact: true }).selectOption('level_s');
   await page.getByRole('button', { name: 'Move earlier' }).click();
   assert.equal(await page.getByRole('button', { name: 'Move earlier' }).isDisabled(), true);
 }
@@ -219,7 +218,7 @@ async function main() {
         await page.getByRole('link', { name: 'Start designing' }).click();
         if (mode === 'profile') {
           await page.getByRole('tab', { name: 'Features' }).click();
-          await page.getByText('Advanced Options', { exact: true }).click();
+          await page.getByText('Profiles and languages', { exact: true }).click();
           await page.getByLabel('Show profile tabs').check();
         }
       }

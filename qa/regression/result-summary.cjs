@@ -46,7 +46,7 @@ async function configure(page, settings) {
   await page.getByRole('link', { name: 'Start designing' }).click();
   await page.locator(cardSelector).first().waitFor();
   await page.getByRole('tab', { name: 'Appearance' }).click();
-  await page.getByText('Search feedback', { exact: true }).click();
+  await page.getByText('Result summary and messages', { exact: true }).click();
   assert.equal(await page.getByLabel('Result summary', { exact: true }).inputValue(), 'count');
   assert.equal(await page.getByLabel('Summary placement').inputValue(), 'above');
   await page.getByLabel('Result summary', { exact: true }).selectOption(settings.mode);
@@ -129,7 +129,7 @@ async function checkOtherPreviews(browser) {
     await search(page, 'campus');
     await verify(page, settings, 'campus', 37, 1, 10);
     await page.getByRole('tab', { name: 'Features' }).click();
-    await page.getByText('Advanced Options', { exact: true }).click();
+    await page.getByText('Profiles and languages', { exact: true }).click();
     await page.getByLabel('Show profile tabs').check();
     const tabs = page.locator('#lab-experiences');
     const tabSummary = tabs.locator('[data-exp-summary]');

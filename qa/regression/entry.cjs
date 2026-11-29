@@ -43,9 +43,10 @@ async function run() {
     await count.waitFor();
     const resultCount = await count.innerText();
     if (narrow) await button('Edit').click();
-    await app.getByText('Filters and sorting', { exact: true }).click();
+    await app.locator('#lab-filter-settings > summary').click();
     await button('Change filter placement').press('Enter');
     const placement = app.getByLabel('Desktop filter placement');
+    assert.equal(await app.getByRole('tab', { name: 'Appearance', exact: true }).getAttribute('aria-selected'), 'true');
     assert.ok(await placement.evaluate(el => el === el.ownerDocument.activeElement));
     await placement.selectOption('top');
     await app.getByLabel('Top filter style').selectOption('row');

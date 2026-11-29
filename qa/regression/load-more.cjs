@@ -30,7 +30,9 @@ const { chromium, assert, liveQA, baseURL } = require('./runtime.cjs');
       const mode = page.getByLabel('How visitors see more results');
       assert.equal(await mode.inputValue(), 'paged');
       await mode.selectOption('loadMore');
+      await page.getByRole('button', { name: 'Edit Load more button text', exact: true }).click();
       const labelInput = page.getByLabel('Load more button text');
+      assert.ok(await labelInput.evaluate(el => el === document.activeElement));
       assert.equal(await labelInput.inputValue(), 'Load more');
       await labelInput.fill(label);
     }

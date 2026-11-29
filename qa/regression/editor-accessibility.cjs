@@ -8,12 +8,16 @@ async function checkSelection(page) {
   const tabs = page.getByRole('tablist', { name: 'Design settings' });
   const features = tabs.getByRole('tab', { name: 'Features' });
   const appearance = tabs.getByRole('tab', { name: 'Appearance' });
+  const kit = tabs.getByRole('tab', { name: 'UI Kit', exact: true });
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ forcedColors: 'active', colorScheme });
     assert.ok(await page.evaluate(() => matchMedia('(forced-colors: active)').matches));
     for (const [from, key, selected, inactive] of [
       [features, 'ArrowRight', appearance, features],
-      [appearance, 'ArrowLeft', features, appearance],
+      [appearance, 'ArrowRight', kit, appearance],
+      [kit, 'ArrowRight', features, kit],
+      [features, 'ArrowLeft', kit, features],
+      [kit, 'Home', features, kit],
     ]) {
       await from.press(key);
       assert.equal(await selected.getAttribute('aria-selected'), 'true');
@@ -72,11 +76,13 @@ async function run() {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await page.goto(baseURL + '#lab-design');
     if (!useWebKit) await checkSelection(page);
-    await page.locator('#lab-advanced > summary').click();
+    await page.getByRole('tab', { name: 'Appearance', exact: true }).click();
+    await page.getByText('Filter and pager placement', { exact: true }).click();
     await page.getByLabel('Desktop filter placement').selectOption('top');
     await page.getByLabel('Top filter style').selectOption('row');
-    await page.getByRole('tab', { name: 'Appearance', exact: true }).click();
+    await page.getByText('Hit highlighting', { exact: true }).click();
     await page.getByLabel('Matched text', { exact: true }).selectOption('color');
+    await page.getByText('Result cards', { exact: true }).click();
     for (const width of [286, 320, 390, 851, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       for (const [mode, css] of [['default', 'html {}'], ['text spacing', spacing], ['200% text', enlarge], ['200% text and spacing', enlarge + spacing]]) {
@@ -84,6 +90,12 @@ async function run() {
         try {
           const measured = await checkBounds(page, width + 'px ' + mode);
           if (mode.startsWith('200%') && width <= 320) assert.ok(measured.stacked, 'Color controls should stack at ' + width + 'px');
+          if (mode === '200% text and spacing') {
+            for (const tab of ['Features', 'UI Kit', 'Appearance']) {
+              await page.getByRole('tab', { name: tab, exact: true }).click();
+              await checkBounds(page, width + 'px ' + tab + ' with ' + mode);
+            }
+          }
           if (width === 320 && mode === '200% text and spacing') {
             await page.getByLabel('Search page font').selectOption('georgia');
             assert.equal(await page.getByLabel('Search page font').inputValue(), 'georgia');

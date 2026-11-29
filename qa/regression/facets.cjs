@@ -25,7 +25,7 @@ const { chromium, assert, liveQA, baseURL } = require('./runtime.cjs');
     const cards = output.locator('article.searchstax-search-result');
     await cards.first().waitFor({ timeout: 35000 });
     if (!starter) {
-      await page.getByText('Filters and sorting', { exact: true }).click();
+      await page.locator('#lab-filter-settings > summary').click();
       await page.locator('#lab-facet-mode').selectOption(mode);
       await page.locator('#lab-facet-desktop').selectOption('3');
       await page.locator('#lab-facet-mobile').selectOption('5');
@@ -90,7 +90,7 @@ const { chromium, assert, liveQA, baseURL } = require('./runtime.cjs');
       assert.equal(shared.searchParams.get('lab_facet_desktop'), '3');
       assert.equal(shared.searchParams.get('lab_facet_mobile'), '5');
       assert.equal(shared.searchParams.get('lab_facet_mode') ?? 'or', mode);
-      await page.getByText('Advanced Options', { exact: true }).click();
+      await page.getByText('Profiles and languages', { exact: true }).click();
       await page.getByLabel('Show profile tabs').check();
       const tabs = page.locator('#lab-experiences');
       const summary = tabs.locator('[data-exp-summary]');

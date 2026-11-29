@@ -78,7 +78,7 @@ async function checkTabs(scope) {
 
 async function settings(page) {
   await page.getByRole('tab', { name: 'Features', exact: true }).click();
-  const section = page.locator('summary').filter({ hasText: /^Filters and sorting$/ });
+  const section = page.locator('#lab-filter-settings > summary');
   if (!(await section.evaluate(el => el.parentElement.open))) await section.click();
 }
 
@@ -104,7 +104,7 @@ async function checkEditorReflow(page) {
 }
 
 async function enableProfileTabs(page) {
-  const section = page.locator('summary').filter({ hasText: /^Advanced Options$/ });
+  const section = page.locator('#lab-advanced > summary');
   if (!(await section.evaluate(el => el.parentElement.open))) await section.click();
   await page.getByLabel('Show profile tabs').check();
 }
