@@ -1,0 +1,27 @@
+<main>
+  <h1>Search</h1>
+  @if (connection.searchURL && connection.searchAuth) {
+    <app-searchstax-wrapper [searchURL]="connection.searchURL" [searchAuth]="connection.searchAuth"
+      [model]="connection.model" [language]="connection.language" [suggesterURL]="connection.suggesterURL"
+      [trackApiKey]="connection.trackApiKey" authType="token" [router]="connection.router" (initialized)="setPageSize($event)">
+      <app-searchstax-input [suggestAfterMinChars]="suggestionMinimum"></app-searchstax-input>
+      @if (showFilters) {
+        <!-- The kit accepts undefined at runtime to show all published facets. -->
+        <app-searchstax-search-facets [facetingType]="facets.facetingType" [specificFacets]="facets.specificFacets!"
+          [itemsPerPageDesktop]="facets.itemsPerPageDesktop" [itemsPerPageMobile]="facets.itemsPerPageMobile">
+        </app-searchstax-search-facets>
+      }
+      @if (showSorting) {
+        <app-searchstax-search-sorting></app-searchstax-search-sorting>
+      }
+      <app-searchstax-search-feedback></app-searchstax-search-feedback>
+      <app-searchstax-external-promotions></app-searchstax-external-promotions>
+      <app-searchstax-results [renderMethod]="results.renderMethod" [resultsPerPage]="results.resultsPerPage"
+        [linkTarget]="results.linkTarget" [groupedBy]="results.groupedBy || undefined" [itemsPerGroup]="results.itemsPerGroup">
+      </app-searchstax-results>
+      <app-searchstax-search-pagination></app-searchstax-search-pagination>
+    </app-searchstax-wrapper>
+  } @else {
+    <p>Add your Search App connection in src/config.js, then reload this page.</p>
+  }
+</main>

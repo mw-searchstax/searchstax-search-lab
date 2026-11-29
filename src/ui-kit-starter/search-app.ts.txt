@@ -1,0 +1,22 @@
+import { Component } from '@angular/core';
+import { SearchstudioUxAngularModule } from '@searchstax-inc/searchstudio-ux-angular';
+import type { Searchstax } from '@searchstax-inc/searchstudio-ux-js';
+import { connection, facets, input, results, showFilters, showSorting } from './config.js';
+
+@Component({
+  selector: 'search-app',
+  imports: [SearchstudioUxAngularModule],
+  templateUrl: './search-app.html',
+})
+export class SearchApp {
+  readonly connection = connection;
+  readonly facets = facets;
+  readonly suggestionMinimum = input.suggestAfterMinChars;
+  readonly results = results;
+  readonly showFilters = showFilters;
+  readonly showSorting = showSorting;
+
+  setPageSize(search: Searchstax) {
+    search.dataLayer.setItemsPerPage(results.resultsPerPage);
+  }
+}

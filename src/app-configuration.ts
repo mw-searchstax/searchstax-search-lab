@@ -74,17 +74,3 @@ export function featureStatus(entitled?: boolean, configured?: boolean) {
   if (entitled === true && configured === true) return 'On';
   return 'Unknown';
 }
-
-export function profileStatus(entitlements: Entitlements, profile?: Partial<Profile>, highlight = profile?.highlighting, connection?: { relatedURL?: string; discoveryKey?: string; answerEndpoint?: string }) {
-  const label = (value?: boolean) => value === undefined ? 'unknown' : value ? 'yes' : 'no';
-  return (['relatedSearches', 'smartAnswers'] as const).map(key => {
-    const name = key === 'relatedSearches' ? 'Related Searches' : 'Smart Answers';
-    const status = featureStatus(entitlements[key], profile?.[key]);
-    const configured = name + ' — ' + status + ' (entitled: ' + label(entitlements[key]) + ', configured: ' + label(profile?.[key]) + ').';
-    if (status === 'On' && connection) {
-      if (key === 'relatedSearches' && (!connection.relatedURL || !connection.discoveryKey)) return configured + ' Add the Related Searches endpoint and Discovery key to preview it.';
-      if (key === 'smartAnswers' && !connection.answerEndpoint) return configured + ' Add the Answer endpoint to preview it.';
-    }
-    return configured;
-  }).concat('Hit highlighting — ' + (highlight === undefined ? 'Unknown' : highlight ? 'On' : 'Off') + '.').join(' ');
-}

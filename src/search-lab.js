@@ -22,6 +22,7 @@ import {
   writeDesignParams,
 } from './design';
 import { createAngularStarterZip, createReactStarterZip, createStarterZip, createVueStarterZip, renderStarterCSS } from './starter';
+import { createUIKitStarterZip, uiKitStarterCustomWork } from './ui-kit-starter';
 import { tryCopyText } from './copy-checklist-request';
 import { setupLabNavigation } from './navigation';
 import { demoThumbnails } from './demo-thumbnails';
@@ -43,7 +44,7 @@ import profileControls from './profile-controls.html?raw';
 import { setupCardEditor } from './card-editor';
 import { resultCards, resultMappingNotice, appendResultCard, updateResultLinkTargets, watchCardThumbnails } from './result-card';
 import { setupKitSpelling, setupSearchCorrection } from './spelling';
-import { endpointFingerprint, profileStatus, featureStatus, readAppConfiguration } from './app-configuration';
+import { endpointFingerprint, featureStatus, readAppConfiguration } from './app-configuration';
 import { readAnswerEndpoint } from './customer-answers.js';
 import { readCustomerEndpoint } from './web-url.js';
 import { demoProfiles, setupExperiencePreview } from './profile-experiences';
@@ -222,6 +223,12 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   var shareFields = root.querySelectorAll('.search-lab__share-url');
   var cssFeedback = root.querySelector('[data-lab-css-feedback]');
   var codeFeedback = root.querySelector('[data-lab-code-feedback]');
+  const codePanel = root.querySelector('#lab-code-panel');
+  const starterOptions = codePanel.querySelector('.search-lab__starter-options');
+  const kitStarterHelp = root.querySelector('#lab-kit-starter-help');
+  const designStarterHelp = root.querySelector('#lab-design-starter-help');
+  const kitCustomWork = kitStarterHelp.querySelector('[data-kit-custom-work]');
+  const kitNoCustomWork = kitStarterHelp.querySelector('[data-kit-no-custom-work]');
   var designFeedback = root.querySelector('[data-lab-design-feedback]');
   var resetButton = root.querySelector('[data-lab-reset]');
   var undoResetButton = root.querySelector('[data-lab-undo-reset]');
@@ -355,23 +362,14 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   const catalogStatus = root.querySelector('[data-profile-catalog-status]');
   const sourceLabel = root.querySelector('[data-lab-source-label]');
   const sourcePicker = root.querySelector('#lab-preview-source');
-  const settingsSummary = localPreview ? document.createElement('p') : null;
-  if (settingsSummary) {
-    settingsSummary.dataset.appSettingsSummary = '';
-    settingsSummary.className = 'search-lab__editor-note';
-    sourcePicker.closest('[data-preview-source-field]').after(settingsSummary);
-  }
   const emptyCatalog = [];
   let navigationSource;
   let availableProfiles = emptyCatalog;
   let includedProfiles = [];
   let choiceLanguage = demoProfiles[0].language;
   let selectedSettings;
-  function showProfileSettings(profile, entitlements, summary, highlighting = profile?.highlighting) {
+  function setProfileSettings(profile, entitlements, highlighting = profile?.highlighting) {
     selectedSettings = { profile, entitlements, highlighting };
-    if (settingsSummary) {
-      settingsSummary.textContent = summary ?? profileStatus(entitlements, profile, customerPreview?.highlighting, customerPreview?.connection);
-    }
     syncFeatureControls();
   }
   function syncFeatureControls() {
@@ -383,9 +381,6 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     sourcePicker.closest('[data-preview-source-field]').hidden = connected || !localPreview;
     const profile = builtIn ? builtInApp.settings : selectedSettings?.profile;
     const entitlements = builtIn ? builtInApp.configuration?.entitlements : selectedSettings?.entitlements;
-    if (settingsSummary && builtIn) {
-      settingsSummary.textContent = profileStatus(entitlements ?? {}, profile, profile?.highlighting ?? builtInHighlighting, builtInApp);
-    }
     const highlighting = builtIn ? profile?.highlighting ?? builtInHighlighting
       : experiencePanel.hidden ? customerPreview?.highlighting : selectedSettings?.highlighting;
     root.querySelector('#lab-hit-hint').textContent = highlighting === false
@@ -424,12 +419,12 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   }
   experiencePanel.addEventListener('profile-settings', event => {
     if (experiencePanel.hidden) return;
-    const { profile, entitlements, summary, highlighting } = event.detail;
+    const { profile, entitlements, highlighting } = event.detail;
     if (choiceLanguage !== profile.language) {
       choiceLanguage = profile.language;
       refreshTabChoices();
     }
-    showProfileSettings(profile, entitlements, summary, highlighting);
+    setProfileSettings(profile, entitlements, highlighting);
   });
   function saveLocationRadius(event) {
     const radius = event.detail?.radius;
@@ -503,7 +498,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       experiencePanel.hidden = false;
       experiencePreview.open(submitted, draft);
     } else if (!enabled && (closing || changed)) {
-      if (customer) showProfileSettings(customer.settings, customer.configuration?.entitlements ?? {});
+      if (customer) setProfileSettings(customer.settings, customer.configuration?.entitlements ?? {});
       else selectedSettings = null;
     }
   }
@@ -953,6 +948,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
 
   function saveDesignDraft() {
     clearStaleShareLinks();
+    if (!kitStarterHelp.hidden && !codePanel.hidden) updateStarterOptions();
     var params = new URLSearchParams();
     writeDesignParams(params, design);
     try {
@@ -993,6 +989,20 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       const app = customer ?? builtInApp;
       const experience = experiencePanel.hidden ? undefined : experiencePreview.handoff();
       const savedDesign = { ...design };
+      const kitURL = document.querySelector('#searchstax-ui-kit').src;
+      if (starterOptions.querySelector('[value="kit"]').checked) {
+        const profile = experience?.source === 'app' ? experience.selected : null;
+        const zip = createUIKitStarterZip(framework, savedDesign, {
+          customer: Boolean(customer),
+          model: profile?.profile ?? app.profile,
+          language: profile?.language ?? app.language,
+          demoModel: config.build,
+          kitURL,
+        });
+        downloadFile(zip, 'searchstax-' + framework + '-ui-kit-starter.zip');
+        codeFeedback.textContent = 'UI Kit starter download started. Open its README for setup.';
+        return;
+      }
       if (customerPreview.suggestionSource) savedDesign.showSuggestions = true;
       if (!experience && !customer) await snapshotRequest;
       const settings = app.settings;
@@ -1008,7 +1018,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
         model: app.profile,
         demoModel: config.build,
         experience,
-        kitURL: document.querySelector('#searchstax-ui-kit').src,
+        kitURL,
       };
       var starter = {
         javascript: { create: createStarterZip, name: 'searchstax-vanilla-starter.zip' },
@@ -1705,6 +1715,24 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     : customerPreview.active ? customerPreview.facetGroupContext : { scope: builtInFacetScope, groups: builtInFacetGroups },
   () => design, () => updateDesign());
   experiencePanel.addEventListener('lab-facet-groups', refreshFacetEditor);
+  function updateStarterOptions() {
+    const kit = starterOptions.querySelector('[value="kit"]').checked;
+    kitStarterHelp.hidden = !kit;
+    designStarterHelp.hidden = kit;
+    if (!kit) return;
+    const work = uiKitStarterCustomWork(design);
+    kitCustomWork.replaceChildren(...work.map(label => {
+      const row = document.createElement('li');
+      row.textContent = label;
+      return row;
+    }));
+    kitCustomWork.hidden = !work.length;
+    kitNoCustomWork.hidden = Boolean(work.length);
+  }
+  starterOptions.addEventListener('change', () => {
+    codeFeedback.textContent = '';
+    updateStarterOptions();
+  });
   const handoffButtons = [...root.querySelectorAll('.search-lab__handoff-actions button')];
   function setHandoffPanel(selected) {
     for (const control of handoffButtons) {
@@ -1712,6 +1740,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       control.setAttribute('aria-expanded', String(expanded));
       document.getElementById(control.getAttribute('aria-controls')).hidden = !expanded;
     }
+    if (selected?.getAttribute('aria-controls') === 'lab-code-panel') updateStarterOptions();
   }
   for (const button of handoffButtons) {
     button.addEventListener('click', function () {

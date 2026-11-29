@@ -3,7 +3,7 @@ import { pageControls, showPaginationAt } from './pagination-focus.js';
 import { facetGroupScope, selectedFacetGroups, visibleFacetFilters } from './facet-groups.js';
 import { placePromotionBanners, renderPromotionBanners, updatePromotionLabels } from './promotion-display.js';
 import { createSearchRecovery } from './search-recovery';
-import { readAppConfiguration, featureStatus, profileStatus, type Profile, type AppConfiguration } from './app-configuration.js';
+import { readAppConfiguration, featureStatus, type Profile, type AppConfiguration } from './app-configuration.js';
 import { resultMappingNotice, appendResultCard, updateResultLinkTargets } from './result-card.js';
 import type { DesignSettings } from './design';
 import { formatResultSummary, placeResultSummary, type ResultWindow } from './result-summary.js';
@@ -32,7 +32,6 @@ export function setupCustomerPreview(
 ) {
   const get = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
   const form = get<HTMLFormElement>('[data-customer-connect]');
-  const settingsSummary = root.querySelector<HTMLElement>('[data-app-settings-summary]');
   const connect = get<HTMLButtonElement>('[data-customer-submit]');
   const formStatus = get('[data-customer-connect-status]');
   const endpoint = get<HTMLInputElement>('#lab-customer-endpoint');
@@ -273,9 +272,6 @@ export function setupCustomerPreview(
     grid.hidden = grid.querySelectorAll(':scope > article').length === 0;
     empty.hidden = grid.querySelectorAll(':scope > article').length > 0;
     empty.textContent = resultMappingNotice(page.mappingsKnown, page.cards.length, page.total) || getDesign().noResultsText;
-    if (settingsSummary && connection && !get('[data-single-experience]').hidden) {
-      settingsSummary.textContent = profileStatus(connection.configuration?.entitlements ?? {}, connection.settings, page.highlighting, connection);
-    }
 
     const focusedPageButton = document.activeElement;
     const focusedLoadMore = focusedPageButton === loadMore;

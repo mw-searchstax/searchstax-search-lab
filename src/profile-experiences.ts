@@ -8,7 +8,7 @@ import { contentLanguageTag } from './content-language.js';
 import { createSearchRecovery } from './search-recovery.js';
 import { searchBuildApp, CustomerSearchError, type BuildPage, type CustomerConnection } from './customer-search.js';
 
-import { profileStatus, type Entitlements, type Profile } from './app-configuration.js';
+import { type Entitlements, type Profile } from './app-configuration.js';
 import { formatResultSummary, placeResultSummary, type ResultWindow } from './result-summary.js';
 import { metadataScope } from './card-metadata.js';
 import { resultMappingNotice, appendResultCard, updateResultLinkTargets, mapResultCard, type ResultCard } from './result-card.js';
@@ -444,7 +444,7 @@ export function setupExperiencePreview(panel: HTMLElement, thumbnails: Record<st
   function reportSettings() {
     const entitlements = app ? app.configuration?.entitlements ?? {} : { relatedSearches: true, smartAnswers: true };
     panel.dispatchEvent(new CustomEvent('profile-settings', { detail: {
-      profile: active, entitlements, highlighting, summary: profileStatus(entitlements, active, highlighting, app ?? undefined),
+      profile: active, entitlements, highlighting,
     } }));
   }
 
