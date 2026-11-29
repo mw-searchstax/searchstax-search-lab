@@ -153,6 +153,7 @@ export function setupLabNavigation(root: HTMLElement, activate: (view: LabView, 
 
   stacked.addEventListener('change', () => {
     if (root.dataset.labView !== 'design') return;
+    preview.tabIndex = stacked.matches ? -1 : 0;
     const focused = document.activeElement;
     if (stacked.matches && controls.contains(focused)) setDesignMode('edit');
     if (stacked.matches && preview.contains(focused)) setDesignMode('preview');
@@ -196,6 +197,7 @@ export function setupLabNavigation(root: HTMLElement, activate: (view: LabView, 
       for (const element of exampleElements) element.hidden = view !== 'examples';
       previous = view;
       root.dataset.labView = view;
+      preview.tabIndex = view === 'design' && !stacked.matches ? 0 : -1;
     }
     if (changedView || changedExample || view === 'improve') activate(view, url.hash);
 
