@@ -343,14 +343,12 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
     baselineNote, comparison, beforeButton, afterButton, updateComparison, setOwnSiteOpen, setTakeaway, resetWrapUp,
   } = mountPreview(section, template, search.query, 'lab-' + lesson + '-results', demo, {
     appliedProfile: afterProfile,
-    comparisonTopic: lesson === 'missing-page' ? 'Search Fields' : undefined,
+    comparisonTopic: lesson === 'missing-page' ? 'Search Fields' : 'Ranking',
   });
   preview.setAttribute('aria-label', 'Recorded search preview');
   preview.querySelector<HTMLElement>('.search-lab__preview-footnote')!.textContent =
     'Recorded response from Search Lab’s demo profile for the fictional Central County website.';
   preview.querySelector<HTMLElement>('[data-preview-label]')!.textContent = 'Recorded example';
-  const lessonResults = preview.querySelector<HTMLElement>('[data-lesson-results]')!;
-  const visitorQuery = preview.querySelector<HTMLInputElement>('[data-improve-query]')!;
   toggle.after(status, retry);
   status.id = lesson === 'missing-page' ? 'lab-search-fields-status' : 'lab-ranking-status';
   retry.setAttribute('aria-describedby', status.id);
@@ -497,13 +495,9 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   }
 
   async function run(withMotion: boolean, applied = toggle.hasAttribute('data-applied'), origin: HTMLElement = toggle) {
-    const fromSearch = origin === visitorQuery;
     const fromComparison = comparison.contains(origin);
-    if (fromSearch) {
-      if (lessonResults.firstElementChild !== status) lessonResults.prepend(status, retry);
-    } else if (fromComparison) {
-      if (comparison.nextElementSibling !== status) comparison.after(status, retry);
-    } else if (toggle.nextElementSibling !== status) toggle.after(status, retry);
+    const anchor = fromComparison ? comparison : toggle;
+    if (anchor.nextElementSibling !== status) anchor.after(status, retry);
     pending?.abort();
     const controller = new AbortController();
     pending = controller;
@@ -543,10 +537,6 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
         ? 'The Central County results couldn’t load.'
         : 'The search couldn’t update. The previous results are still visible.', 'error');
       retry.hidden = false;
-      if (fromSearch && document.activeElement === visitorQuery && visitorQuery.getBoundingClientRect().bottom > 0 &&
-          visitorQuery.getBoundingClientRect().top < innerHeight && retry.getBoundingClientRect().bottom > innerHeight) {
-        retry.scrollIntoView({ block: 'center', behavior: 'instant' });
-      }
     } finally {
       if (pending === controller) {
         pending = undefined;
@@ -588,15 +578,12 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
     }
   }
 
-  section.addEventListener('lab:rerun-preset', () => { void run(false, undefined, visitorQuery); });
   toggle.addEventListener('click', () => { void run(true); });
-  if (!comparison.hidden) {
-    for (const button of [beforeButton, afterButton]) {
-      const applied = button === afterButton;
-      button.addEventListener('click', () => {
-        if (shown !== applied || pending || !retry.hidden) void run(true, applied, button);
-      });
-    }
+  for (const button of [beforeButton, afterButton]) {
+    const applied = button === afterButton;
+    button.addEventListener('click', () => {
+      if (shown !== applied || pending || !retry.hidden) void run(true, applied, button);
+    });
   }
   retry.addEventListener('click', () => { if (!pending) void run(true, retryApplied, retryOrigin); });
   motion.addEventListener('change', stopAnimations);
