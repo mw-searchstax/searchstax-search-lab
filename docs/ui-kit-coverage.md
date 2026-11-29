@@ -12,7 +12,7 @@ Start in Build with **rehabilitation**. Under **Appearance → Hit highlighting*
 
 The ten widget families below follow the [Help Center catalog](https://support.searchstax.com/hc/en-us/articles/40396499930381-Common-Widget-Configuration). Each section links the four framework references. The final section covers the wrapper, hooks and the JavaScript upgrade. Each row states what a visitor can see today, what the designer can change or should be able to change, and what data makes that choice demonstrable.
 
-**Reading the starter columns.** JS, React, Vue and Angular refer to the single-profile ZIPs under **Starter with your design**. **Wired** means the template or connection implements the listed behavior by inspection. **Partial** means the paths differ as described in the review notes. **Fixed** means a value or treatment is built in. **Gap** means the proposed choice still needs implementation. **Setup** means the integrator supplies an endpoint, setting, or callback. **Upgrade** means the pinned JS interface lacks the option. Runtime evidence is recorded separately below. A package declaration alone earns no runtime verification. The tabbed and language exports for all four frameworks use one shared custom renderer. **UI Kit starter** is a separate download that uses the kit’s default templates and theme and lists design choices that require custom work before download.
+**Reading the starter columns.** JS, React, Vue and Angular refer to the single-profile ZIPs under **Starter with your design**. **Wired** means the template or connection implements the listed behavior by inspection. **Partial** means the paths differ as described in the review notes. **Fixed** means a value or treatment is built in. **Gap** means the proposed choice still needs implementation. **Setup** means the integrator supplies an endpoint, setting, or callback. **Upgrade** means the pinned JS interface lacks the option. Runtime evidence is recorded separately below. A package declaration alone earns no runtime verification. The tabbed and language exports for all four frameworks use one shared custom renderer. **UI Kit starter** is a separate download that uses the kit’s default templates and theme and lists design choices that require custom work before download. See [Starter export verification](#starter-export-verification) for evidence by framework and export option.
 
 **Placing a control.** Features controls how search behaves. Appearance controls layout, wording and styling. Each settings section in Features and Appearance indicates whether its choices use UI Kit settings, need Search App setup, or use CSS, a template, or custom code. Handoff means developer-owned configuration or a template callback. In the tables, “Native” means a widget property, “template” includes framework slots, “CSS” means presentation only, and “app” means published Site Search configuration. A prerequisite hint belongs beside its editor control. Entitlement, published configuration and returned content are separate checks.
 
@@ -194,9 +194,28 @@ Smart Answers conversations are out of scope for Search Lab.
 | `afterSearch` | Reads original response and mapped passages. | Handoff · native hook. Preserve IDs, field mappings and highlight boundaries. | Search response with metadata. | Wired | Wired | Wired | Wired |
 | `initialized` | Framework starters capture the initialized instance. | Handoff · lifecycle. Subscribe once and release subscriptions on teardown. | Mounted wrapper. | Setup | Wired | Wired | Wired |
 
+### Starter export verification
+
+| Export option | JavaScript | React | Vue | Angular |
+|---|---|---|---|---|
+| UI Kit starter | Verified with indexed data | Fixture-verified | Fixture-verified | Fixture-verified |
+| Starter with your design | Verified with indexed data | Fixture-verified | Fixture-verified | Fixture-verified |
+
+On November 29, 2026, both JavaScript ZIPs downloaded from live Build at `c3473d4` ran locally against SearchLabPilot’s English **SearchLabBuild** profile. In each starter, **campus** showed **1–5 of 37** and started with **North Campus Clinic**. Choosing **Location** under **Content type** showed **1–5 of 8**. Next showed **6–8 of 8**. Clearing the filter restored **1–5 of 37**. Both starters displayed the same result URLs in the same order on each checked page. The run used eight live Search API requests.
+
+Both JavaScript exports carried over **five results per page**, **five of the nine Content type choices visible before expansion**, and **result links that open in a new tab**.
+
+| Design choice | UI Kit starter | Starter with your design |
+|---|---|---|
+| Result layout | Default single-column layout | Two-column cards at desktop width |
+| Search field label | Default widget label | Custom label, **Search Central County campus** |
+| Pager placement | One pager below results | Synchronized pagers above and below results |
+
+Build listed the card layout, custom search label, and synchronized pagers as custom work before the UI Kit starter download.
+
 ## Shared styling and custom interactions
 
-The kits document three styling paths. Import the distributed theme, override selected CSS classes, or compile a custom theme from the SCSS source. The downloads use scoped Search Lab CSS to reproduce the saved design. A developer can adapt those selectors to other markup. [Common styling](https://support.searchstax.com/hc/en-us/articles/40396457923085-Common-Styling)
+The kits document three styling paths. Import the distributed theme, override selected CSS classes, or compile a custom theme from the SCSS source. **Starter with your design** uses scoped Search Lab CSS to reproduce the saved design. A developer can adapt the Search Lab selectors to other markup. **UI Kit starter** uses the distributed theme. [Common styling](https://support.searchstax.com/hc/en-us/articles/40396457923085-Common-Styling)
 
 | Option | Build today | Destination and default | Prerequisite | JS | React | Vue | Angular |
 |---|---|---|---|---|---|---|---|
