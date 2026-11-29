@@ -22,7 +22,7 @@ import {
   writeDesignParams,
 } from './design';
 import { createAngularStarterZip, createReactStarterZip, createStarterZip, createVueStarterZip, renderStarterCSS } from './starter';
-import { createUIKitStarterZip, uiKitStarterCustomWork } from './ui-kit-starter';
+import { createUIKitStarterZip, starterHandoffSummary } from './ui-kit-starter';
 import { tryCopyText } from './copy-checklist-request';
 import { setupLabNavigation } from './navigation';
 import { demoThumbnails } from './demo-thumbnails';
@@ -225,10 +225,11 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   var codeFeedback = root.querySelector('[data-lab-code-feedback]');
   const codePanel = root.querySelector('#lab-code-panel');
   const starterOptions = codePanel.querySelector('.search-lab__starter-options');
-  const kitStarterHelp = root.querySelector('#lab-kit-starter-help');
-  const designStarterHelp = root.querySelector('#lab-design-starter-help');
-  const kitCustomWork = kitStarterHelp.querySelector('[data-kit-custom-work]');
-  const kitNoCustomWork = kitStarterHelp.querySelector('[data-kit-no-custom-work]');
+  const starterDesignChoices = codePanel.querySelector('[data-starter-design-choices]');
+  const starterChoiceList = starterDesignChoices.querySelector('[data-kit-custom-work]');
+  const starterStandardSettings = codePanel.querySelector('[data-kit-no-custom-work]');
+  const starterServiceWork = codePanel.querySelector('[data-starter-service-work]');
+  const starterSamples = codePanel.querySelector('[data-starter-samples]');
   var designFeedback = root.querySelector('[data-lab-design-feedback]');
   var resetButton = root.querySelector('[data-lab-reset]');
   var undoResetButton = root.querySelector('[data-lab-undo-reset]');
@@ -948,7 +949,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
 
   function saveDesignDraft() {
     clearStaleShareLinks();
-    if (!kitStarterHelp.hidden && !codePanel.hidden) updateStarterOptions();
+    if (!codePanel.hidden) updateStarterSummary();
     var params = new URLSearchParams();
     writeDesignParams(params, design);
     try {
@@ -1715,23 +1716,24 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     : customerPreview.active ? customerPreview.facetGroupContext : { scope: builtInFacetScope, groups: builtInFacetGroups },
   () => design, () => updateDesign());
   experiencePanel.addEventListener('lab-facet-groups', refreshFacetEditor);
-  function updateStarterOptions() {
-    const kit = starterOptions.querySelector('[value="kit"]').checked;
-    kitStarterHelp.hidden = !kit;
-    designStarterHelp.hidden = kit;
-    if (!kit) return;
-    const work = uiKitStarterCustomWork(design);
-    kitCustomWork.replaceChildren(...work.map(label => {
+  function fillStarterList(list, entries) {
+    list.replaceChildren(...entries.map(label => {
       const row = document.createElement('li');
       row.textContent = label;
       return row;
     }));
-    kitCustomWork.hidden = !work.length;
-    kitNoCustomWork.hidden = Boolean(work.length);
+  }
+  function updateStarterSummary() {
+    const { designChoices, serviceSetup, usesSamples } = starterHandoffSummary(design);
+    fillStarterList(starterChoiceList, designChoices);
+    fillStarterList(starterServiceWork, serviceSetup);
+    starterDesignChoices.hidden = !designChoices.length;
+    starterStandardSettings.hidden = Boolean(designChoices.length);
+    starterServiceWork.hidden = !serviceSetup.length;
+    starterSamples.hidden = !usesSamples;
   }
   starterOptions.addEventListener('change', () => {
     codeFeedback.textContent = '';
-    updateStarterOptions();
   });
   const handoffButtons = [...root.querySelectorAll('.search-lab__handoff-actions button')];
   function setHandoffPanel(selected) {
@@ -1740,7 +1742,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       control.setAttribute('aria-expanded', String(expanded));
       document.getElementById(control.getAttribute('aria-controls')).hidden = !expanded;
     }
-    if (selected?.getAttribute('aria-controls') === 'lab-code-panel') updateStarterOptions();
+    if (selected?.getAttribute('aria-controls') === 'lab-code-panel') updateStarterSummary();
   }
   for (const button of handoffButtons) {
     button.addEventListener('click', function () {

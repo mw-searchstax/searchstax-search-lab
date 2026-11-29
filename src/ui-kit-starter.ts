@@ -28,41 +28,50 @@ import recordings from './recorded-searches.json?raw';
 
 const nativeTheme = "@import './node_modules/@searchstax-inc/searchstudio-ux-js/dist/styles/mainTheme.css';\n";
 
-export function uiKitStarterCustomWork(design: DesignSettings): string[] {
+export function starterHandoffSummary(design: DesignSettings) {
   const changed = (...fields: (keyof DesignSettings)[]) =>
     fields.some(field => design[field] !== DEFAULT_DESIGN[field]);
-  const work: string[] = [];
-  if (design.profileTabs) work.push('Profile tabs');
-  if (design.languagePicker) work.push('Language switching');
-  if (changed('autoCorrect')) work.push('Spelling correction override');
-  if (design.showSorting && changed('startingSort')) work.push('Starting sort');
+  const designChoices: string[] = [];
+  const serviceSetup: string[] = [];
+
+  if (design.profileTabs) designChoices.push('Profile tabs');
+  if (design.languagePicker) designChoices.push('Language picker');
+  if (changed('autoCorrect')) designChoices.push('Spelling correction override');
+  if (design.showSorting && changed('startingSort')) designChoices.push('Starting sort');
   if (design.paginationMode === 'paged' && changed('paginationPlacement')) {
-    work.push(design.paginationPlacement === 'both' ? 'Synchronized pagers above and below results' : 'Pagination above results');
+    designChoices.push(design.paginationPlacement === 'both' ? 'Synchronized pagers above and below results' : 'Pagination above results');
   }
-  if (design.paginationMode === 'loadMore' && changed('loadMoreText')) work.push('Custom Load more button text');
-  if (changed('showCurrentLocation', 'locationDefaultRadius')) work.push('Location widget setup for current location and radius');
-  if (changed('smartAnswerWordLimit')) work.push('Smart Answers widget setup for the Show more threshold');
-  if (design.showSmartAnswerFeedback) work.push('Smart Answers voting and feedback tracking');
-  if (changed('layout', 'resultSpacing', 'listDividers', 'color', 'background', 'logoURL', 'corners', 'font', 'underlineTitles')) {
-    work.push('Page layout, branding, and styling');
+  if (design.paginationMode === 'loadMore' && changed('loadMoreText')) designChoices.push('Custom Load more button text');
+  if (changed('showCurrentLocation', 'locationDefaultRadius')) {
+    serviceSetup.push('Location settings need a location-enabled profile. Manual place search also needs an address lookup service.');
   }
-  if ((design.filters && changed('filterPlacement')) || (design.filters && design.filterPlacement === 'top' && changed('topFilterStyle'))) {
-    work.push('Filter placement and layout');
+  if (changed('smartAnswerWordLimit')) {
+    designChoices.push('When long Smart Answers show a Show more button');
   }
-  if (changed('searchFieldText', 'searchButtonText', 'suggestionRowSpacing', 'emphasizeSuggestionText')) work.push('Search box labels and suggestion styling');
+  if (design.showSmartAnswerFeedback) {
+    designChoices.push('Smart Answers voting buttons');
+    serviceSetup.push('Smart Answers voting needs a connection that records votes.');
+  }
+  if (changed('layout')) designChoices.push('Two-column result cards on desktop');
+  if (changed('resultSpacing', 'listDividers', 'color', 'background', 'logoURL', 'corners', 'font', 'underlineTitles')) {
+    designChoices.push('Page styling, such as colors, fonts, or spacing');
+  }
+  if (design.filters && (changed('filterPlacement') || (design.filterPlacement === 'top' && changed('topFilterStyle')))) {
+    designChoices.push('Filter placement and layout');
+  }
+  if (changed('searchFieldText', 'searchButtonText', 'suggestionRowSpacing', 'emphasizeSuggestionText')) designChoices.push('Search box labels and suggestion styling');
   if (changed('thumbnailSize', 'thumbnailPlacement', 'ribbonColor', 'ribbonShape', 'showDescriptions') || design.cardMetadata.length) {
-    work.push('Result card layout, ribbon, and metadata');
+    designChoices.push('Result card styling and fields');
   }
-  if (changed('highlightStyle')) work.push('Hit highlighting style');
-  if (design.showSorting && changed('sortLabel', 'sortPlacement')) work.push('Sort label and placement');
-  if (changed('summaryMode', 'summaryPlacement', 'noResultsText')) work.push('Result summary and empty-results message');
-  if (changed('relatedPlacement', 'relatedHeading', 'relatedItemStyle', 'relatedSpacing')) work.push('Related Searches placement and styling');
-  if (changed('smartAnswerHeading', 'smartAnswerCardStyle', 'smartAnswerSourceStyle')) work.push('Smart Answers heading, card, and citation styles');
-  if (changed('promotionBadge', 'promotionHeading', 'badgeStyle', 'bannerStyle', 'bannerPlacement')) work.push('Promotion labels, placement, and styling');
-  if (design.showThumbnails || design.previewSource === 'fictional' || design.samplePromotions !== 'off') {
-    work.push('Search Lab preview samples');
-  }
-  return work;
+  if (changed('highlightStyle')) designChoices.push('Style for matched text in results');
+  if (design.showSorting && changed('sortLabel', 'sortPlacement')) designChoices.push('Sort label and placement');
+  if (changed('summaryMode', 'summaryPlacement', 'noResultsText')) designChoices.push('Result summary and empty-results message');
+  if (changed('relatedPlacement', 'relatedHeading', 'relatedItemStyle', 'relatedSpacing')) designChoices.push('Related Searches placement and styling');
+  if (changed('smartAnswerHeading', 'smartAnswerCardStyle', 'smartAnswerSourceStyle')) designChoices.push('Smart Answers heading, card, and source link styles');
+  if (changed('promotionBadge', 'promotionHeading', 'badgeStyle', 'bannerStyle', 'bannerPlacement')) designChoices.push('Promotion labels, placement, and styling');
+  const usesSamples = design.showThumbnails || design.previewSource === 'fictional' || design.samplePromotions !== 'off';
+
+  return { designChoices, serviceSetup, usesSamples };
 }
 
 const frameworks = {
