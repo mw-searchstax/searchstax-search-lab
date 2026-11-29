@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
   <script defer id="searchstax-ui-kit" src="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.70/dist/@searchstax-inc/searchstudio-ux-js.iife.js"></script>
-  <script type="module" crossorigin src="./assets/index-DlXD3k2a.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-iSL_py0L.css">
+  <script type="module" crossorigin src="./assets/index-CXvJQckY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B3JX1OE1.css">
 </head>
 <body>
 <main
@@ -57,7 +57,7 @@
         <div class="search-lab__design-heading">
           <div>
             <h1 id="lab-design" tabindex="-1">Design a Search Page</h1>
-            <p>Choose what visitors can do in <strong>Features</strong>. In <strong>Appearance</strong>, try a card layout or change the page colors. Use <strong>Get starter code</strong> to share your design with a developer.<span class="search-lab__narrow-design-help"> Use <strong>Edit</strong> to change settings and <strong>Preview</strong> to try them.</span></p>
+            <p>Set how search works in <strong>Features</strong>, then adjust layout and styling in <strong>Appearance</strong>. Check <strong>UI Kit</strong> to see what your developer can use as-is and where this design needs custom work.<span class="search-lab__narrow-design-help"> Use <strong>Edit</strong> to change settings and <strong>Preview</strong> to try them.</span></p>
           </div>
           <div class="search-lab__design-reset">
             <div class="search-lab__actions">
@@ -187,504 +187,554 @@
         </div>
         <aside class="search-lab__controls" id="lab-workspace-controls" aria-label="Search Lab controls">
           <section class="search-lab__control-section" id="lab-design-controls" aria-label="Design controls" tabindex="-1" data-lab-design-only>
+            <div class="search-lab__field" data-preview-source-field hidden>
+              <label for="lab-preview-source">Preview source</label>
+              <select id="lab-preview-source"><option value="app">SearchLabPilot</option><option value="fictional">Fictional demo</option></select>
+            </div>
             <div class="search-lab__editor-tabs" role="tablist" aria-label="Design settings">
               <button type="button" id="lab-features-tab" role="tab" aria-selected="true" aria-controls="lab-more-settings">Features</button>
               <button type="button" id="lab-appearance-tab" role="tab" aria-selected="false" aria-controls="lab-appearance-panel" tabindex="-1">Appearance</button>
+              <button type="button" id="lab-kit-tab" role="tab" aria-selected="false" aria-controls="lab-kit-panel" tabindex="-1">UI Kit</button>
             </div>
             <div id="lab-more-settings" role="tabpanel" aria-labelledby="lab-features-tab" tabindex="0">
-              <div class="search-lab__field" data-preview-source-field hidden>
-                <label for="lab-preview-source">Preview source</label>
-                <select id="lab-preview-source"><option value="app">SearchLabPilot</option><option value="fictional">Fictional demo</option></select>
-              </div>
-
-              <details class="search-lab__disclosure">
-                <summary>Search box</summary>
-                <div class="search-lab__field" data-lab-fictional-only>
-                  <div class="search-lab__field--inline">
-                    <label for="lab-suggestions">Suggest terms as visitors type</label>
-                    <input id="lab-suggestions" type="checkbox">
-                  </div>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-suggestion-minimum">Minimum characters for suggestions</label>
-                  <input id="lab-suggestion-minimum" type="number" min="1" step="1" placeholder="Source default" aria-describedby="lab-suggestion-minimum-help">
-                  <p class="search-lab__help" id="lab-suggestion-minimum-help">Leave blank to use the source’s minimum. Enter a higher number to delay suggestions.</p>
-                </div>
-              </details>
-              <details class="search-lab__disclosure">
-                <summary>Filters and sorting</summary>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-filters">Show filters</label>
-                  <input id="lab-filters" type="checkbox" checked>
-                </div>
-                <div data-lab-facet-options>
-                  <fieldset class="search-lab__field">
-                    <legend>Filter groups</legend>
-                    <div id="lab-facet-group-editor" hidden>
-                      <div class="search-lab__field">
-                        <label class="search-lab__sr-only" for="lab-facet-group">Filter group</label>
-                        <select id="lab-facet-group"></select>
-                      </div>
-                      <div class="search-lab__field search-lab__field--inline">
-                        <label for="lab-facet-group-show">Show this group</label>
-                        <input type="checkbox" id="lab-facet-group-show">
-                      </div>
-                      <div class="search-lab__actions">
-                        <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-up">Move earlier</button>
-                        <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-down">Move later</button>
-                        <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-reset">Use profile defaults</button>
-                      </div>
+              <div class="search-lab__editor-group">
+                <h2 class="search-lab__editor-heading">Search behavior</h2>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Search box</span></summary>
+                  <div class="search-lab__field" data-lab-fictional-only>
+                    <div class="search-lab__field--inline">
+                      <label for="lab-suggestions">Suggest terms as visitors type</label>
+                      <input id="lab-suggestions" type="checkbox">
                     </div>
-                    <p id="lab-facet-group-empty">The current results don’t include filter groups.</p>
-                  </fieldset>
+                  </div>
                   <div class="search-lab__field">
-                    <label for="lab-facet-mode">Match selected filter values</label>
-                    <select id="lab-facet-mode">
-                      <option value="or">Any selected value (OR)</option>
-                      <option value="and">All selected values (AND)</option>
-                      <option value="tabs">One value per group</option>
-                      <option value="showUnavailable">Show unavailable values</option>
+                    <label for="lab-suggestion-minimum">Minimum characters for suggestions</label>
+                    <input id="lab-suggestion-minimum" type="number" min="1" step="1" placeholder="Source default" aria-describedby="lab-suggestion-minimum-help">
+                    <p class="search-lab__help" id="lab-suggestion-minimum-help">Leave blank to use the source’s minimum. Enter a higher number to delay suggestions.</p>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure" id="lab-spelling">
+                  <summary><span class="search-lab__disclosure-label">Spelling</span></summary>
+                  <div class="search-lab__field">
+                    <label for="lab-autocorrect">Spelling correction</label>
+                    <select id="lab-autocorrect">
+                      <option value="inherit">Use app default</option>
+                      <option value="on">On</option>
+                      <option value="off">Off</option>
+                    </select>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure" id="lab-filter-settings">
+                  <summary><span class="search-lab__disclosure-label">Filters</span></summary>
+                  <div class="search-lab__field search-lab__field--inline">
+                    <label for="lab-filters">Show filters</label>
+                    <input id="lab-filters" type="checkbox" checked>
+                  </div>
+                  <div data-lab-facet-options>
+                    <fieldset class="search-lab__field">
+                      <legend>Filter groups</legend>
+                      <div id="lab-facet-group-editor" hidden>
+                        <div class="search-lab__field">
+                          <label class="search-lab__sr-only" for="lab-facet-group">Filter group</label>
+                          <select id="lab-facet-group"></select>
+                        </div>
+                        <div class="search-lab__field search-lab__field--inline">
+                          <label for="lab-facet-group-show">Show this group</label>
+                          <input type="checkbox" id="lab-facet-group-show">
+                        </div>
+                        <div class="search-lab__actions">
+                          <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-up">Move earlier</button>
+                          <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-down">Move later</button>
+                          <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-reset">Use profile defaults</button>
+                        </div>
+                      </div>
+                      <p id="lab-facet-group-empty">The current results don’t include filter groups.</p>
+                    </fieldset>
+                    <div class="search-lab__field">
+                      <label for="lab-facet-mode">Match selected filter values</label>
+                      <select id="lab-facet-mode">
+                        <option value="or">Any selected value (OR)</option>
+                        <option value="and">All selected values (AND)</option>
+                        <option value="tabs">One value per group</option>
+                        <option value="showUnavailable">Show unavailable values</option>
+                      </select>
+                    </div>
+                    <div class="search-lab__field">
+                      <label for="lab-facet-desktop">Values before Show more on desktop</label>
+                      <select id="lab-facet-desktop">
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                      </select>
+                    </div>
+                    <div class="search-lab__field">
+                      <label for="lab-facet-mobile">Values before Show more on mobile</label>
+                      <select id="lab-facet-mobile">
+                        <option value="3">3</option>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button type="button" class="search-lab__placement-link" data-placement-target="lab-filter-placement">Change filter placement</button>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Sort options</span></summary>
+                  <div class="search-lab__field search-lab__field--inline">
+                    <label for="lab-sorting">Show sort options</label>
+                    <input id="lab-sorting" type="checkbox" checked>
+                  </div>
+                  <div class="search-lab__field" data-sort-setting>
+                    <label for="lab-starting-sort">Starting sort</label>
+                    <select id="lab-starting-sort" aria-describedby="lab-sort-hint"><option value="">Relevance</option></select>
+                    <p id="lab-sort-hint" hidden>The selected profile hasn’t returned any sort options.</p>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Pagination</span></summary>
+                  <div class="search-lab__field">
+                    <label for="lab-pagination-mode">How visitors see more results</label>
+                    <select id="lab-pagination-mode">
+                      <option value="paged">Paged results</option>
+                      <option value="loadMore">Load more</option>
                     </select>
                   </div>
                   <div class="search-lab__field">
-                    <label for="lab-facet-desktop">Values before Show more on desktop</label>
-                    <select id="lab-facet-desktop">
+                    <label for="lab-page-size">Results per page</label>
+                    <select id="lab-page-size" aria-describedby="lab-page-size-help"></select>
+                    <p id="lab-page-size-help">Grouped results use the Items per group setting.</p>
+                  </div>
+                  <button type="button" class="search-lab__placement-link" data-placement-target="lab-pagination-placement" data-pagination-placement-field>Change pager placement</button>
+                  <button type="button" class="search-lab__placement-link" data-placement-target="lab-load-more-text" data-load-more-text-field hidden>Edit Load more button text</button>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Grouped results</span></summary>
+                  <div class="search-lab__field">
+                    <label for="lab-grouped-by">Group results by</label>
+                    <select id="lab-grouped-by">
+                      <option value="">Off</option>
+                      <option value="demo_content_type_s">Content type</option>
+                    </select>
+                  </div>
+                  <div class="search-lab__field" data-group-size-field hidden>
+                    <label for="lab-items-per-group">Items per group</label>
+                    <select id="lab-items-per-group">
                       <option value="3">3</option>
                       <option value="5">5</option>
                       <option value="10">10</option>
                       <option value="20">20</option>
                     </select>
+                    <p class="search-lab__help">This sets the number shown in each group per page. Grouped results use Previous and Next.</p>
                   </div>
+                </details>
+                <details class="search-lab__disclosure" id="lab-result-links">
+                  <summary><span class="search-lab__disclosure-label">Result links</span></summary>
                   <div class="search-lab__field">
-                    <label for="lab-facet-mobile">Values before Show more on mobile</label>
-                    <select id="lab-facet-mobile">
-                      <option value="3">3</option>
-                      <option value="5">5</option>
-                      <option value="10">10</option>
-                      <option value="20">20</option>
+                    <label for="lab-result-link-target">Open result links in</label>
+                    <select id="lab-result-link-target">
+                      <option value="_self">Same tab</option>
+                      <option value="_blank">New tab</option>
                     </select>
                   </div>
-                </div>
-                <button type="button" class="search-lab__placement-link" data-placement-target="lab-filter-placement">Change filter placement</button>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-sorting">Show sort options</label>
-                  <input id="lab-sorting" type="checkbox" checked>
-                </div>
-                <div class="search-lab__field" data-sort-setting>
-                  <label for="lab-starting-sort">Starting sort</label>
-                  <select id="lab-starting-sort" aria-describedby="lab-sort-hint"><option value="">Relevance</option></select>
-                  <p id="lab-sort-hint" hidden>The selected profile hasn’t returned any sort options.</p>
-                </div>
-              </details>
-
-              <details class="search-lab__disclosure">
-                <summary>Pagination</summary>
-                <div class="search-lab__field">
-                  <label for="lab-pagination-mode">How visitors see more results</label>
-                  <select id="lab-pagination-mode">
-                    <option value="paged">Paged results</option>
-                    <option value="loadMore">Load more</option>
-                  </select>
-                </div>
-                <div class="search-lab__field" data-load-more-text-field hidden>
-                  <label for="lab-load-more-text">Load more button text</label>
-                  <input id="lab-load-more-text" type="text" value="Load more">
-                </div>
-              </details>
-              <details class="search-lab__disclosure" id="lab-location-settings">
-                <summary>Location search</summary>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-current-location">Offer current location</label>
-                  <input id="lab-current-location" type="checkbox" aria-describedby="lab-current-location-help">
-                </div>
-                <p id="lab-current-location-help" class="search-lab__help">Requires a location-enabled Search Profile. Visitors choose when to share their location.</p>
-              </details>
-              <details class="search-lab__disclosure">
-                <summary>Grouped results</summary>
-                <div class="search-lab__field">
-                  <label for="lab-grouped-by">Group results by</label>
-                  <select id="lab-grouped-by">
-                    <option value="">Off</option>
-                    <option value="demo_content_type_s">Content type</option>
-                  </select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-items-per-group">Items per group</label>
-                  <select id="lab-items-per-group">
-                    <option value="3">3</option>
-                    <option value="5">5</option>
-                    <option value="10">10</option>
-                    <option value="20">20</option>
-                  </select>
-                  <p class="search-lab__help">The UI Kit requests this many items from each group. Pagination moves between group offsets.</p>
-                </div>
-              </details>
-              <details class="search-lab__disclosure">
-                <summary>Related searches</summary>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-related-toggle">Show related searches</label>
-                  <input id="lab-related-toggle" type="checkbox" checked>
-                </div>
-                <button type="button" class="search-lab__placement-link" data-placement-target="lab-related-placement">Change related search placement</button>
-              </details>
-              <details class="search-lab__disclosure" data-lab-fictional-only>
-                <summary>Promotions and answers</summary>
-                <div class="search-lab__field">
-                  <label for="lab-sample-promotions">Sample promotions</label>
-                  <select id="lab-sample-promotions" aria-describedby="lab-sample-promotions-help">
-                    <option value="off">Off</option>
-                    <option value="indexed">Indexed result</option>
-                    <option value="external">External banner</option>
-                    <option value="both">Indexed result and external banner</option>
-                  </select>
-                  <p id="lab-sample-promotions-help">Choosing a sample runs <strong>campus flu clinic</strong>. The indexed result moves to the top in Relevance order. Choose the external banner’s position under Advanced Options.</p>
-                </div>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-smart-answers-sample">Show Smart Answers sample</label>
-                  <input id="lab-smart-answers-sample" type="checkbox" checked>
-                </div>
-              </details>
-              <details class="search-lab__disclosure" id="lab-answer-feedback">
-                <summary><span class="search-lab__disclosure-label">Smart Answers feedback</span></summary>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-show-answer-feedback">Show answer feedback</label>
-                  <input id="lab-show-answer-feedback" type="checkbox" aria-describedby="lab-answer-feedback-help">
-                </div>
-                <p id="lab-answer-feedback-help">Connect a Smart Answers-enabled app with feedback tracking to preview votes on completed answers.</p>
-              </details>
-              <details class="search-lab__disclosure" id="lab-result-links">
-                <summary><span class="search-lab__disclosure-label">Result links</span></summary>
-                <div class="search-lab__field">
-                  <label for="lab-result-link-target">Open result links in</label>
-                  <select id="lab-result-link-target">
-                    <option value="_self">Same tab</option>
-                    <option value="_blank">New tab</option>
-                  </select>
-                </div>
-              </details>
-              <details class="search-lab__disclosure" id="lab-spelling">
-                <summary>Spelling</summary>
-                <div class="search-lab__field">
-                  <label for="lab-autocorrect">Spelling correction</label>
-                  <select id="lab-autocorrect">
-                    <option value="inherit">Use app default</option>
-                    <option value="on">On</option>
-                    <option value="off">Off</option>
-                  </select>
-                </div>
-              </details>
-              <details class="search-lab__disclosure" id="lab-advanced">
-                <summary>Advanced Options</summary>
-                <p>These controls need custom templates, layout, or search logic in your implementation.</p>
-                <div class="search-lab__field">
-                  <label for="lab-thumbnail-placement">Thumbnail placement</label>
-                  <select id="lab-thumbnail-placement"><option value="above">Above text</option><option value="leading">Beside text</option></select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-metadata-order">Metadata order</label>
-                  <select id="lab-metadata-order" aria-describedby="lab-metadata-order-help"></select>
-                  <p id="lab-metadata-order-help">Choose a field to move it within the card’s metadata.</p>
-                  <div class="search-lab__actions">
-                    <button class="lt-btn lt-btn--secondary" type="button" id="lab-metadata-up">Move earlier</button>
-                    <button class="lt-btn lt-btn--secondary" type="button" id="lab-metadata-down">Move later</button>
-                    <button class="lt-btn lt-btn--secondary" type="button" id="lab-metadata-reset">Use profile order</button>
+                </details>
+              </div>
+              <div class="search-lab__editor-group">
+                <h2 class="search-lab__editor-heading">Optional features</h2>
+                <details class="search-lab__disclosure" id="lab-advanced">
+                  <summary><span class="search-lab__disclosure-label">Profiles and languages</span></summary>
+                  <div class="search-lab__field search-lab__field--inline"><label for="lab-profile-tabs">Show profile tabs</label><input type="checkbox" id="lab-profile-tabs"></div>
+                  <fieldset class="search-lab__field" data-profile-choices hidden><legend>Profiles to include as tabs</legend><div></div></fieldset>
+                  <p class="search-lab__editor-note" data-profile-catalog-status></p>
+                  <div class="search-lab__field search-lab__field--inline"><label for="lab-language-picker">Show language picker</label><input type="checkbox" id="lab-language-picker"></div>
+                </details>
+                <details class="search-lab__disclosure" id="lab-location-settings">
+                  <summary><span class="search-lab__disclosure-label">Location search</span></summary>
+                  <div class="search-lab__field search-lab__field--inline">
+                    <label for="lab-current-location">Offer current location</label>
+                    <input id="lab-current-location" type="checkbox" aria-describedby="lab-current-location-help">
                   </div>
-                </div>
-                <div class="search-lab__field" data-sort-setting>
-                  <label for="lab-sort-placement">Sort placement</label>
-                  <select id="lab-sort-placement"><option value="above">Above results</option><option value="below">Below results</option></select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-banner-placement">External promotion placement</label>
-                  <select id="lab-banner-placement"><option value="above">Above results</option><option value="below">Below results</option></select>
-                </div>
-                <div class="search-lab__field search-lab__field--inline"><label for="lab-profile-tabs">Show profile tabs</label><input type="checkbox" id="lab-profile-tabs"></div>
-                <fieldset class="search-lab__field" data-profile-choices hidden><legend>Profiles to include as tabs</legend><div></div></fieldset>
-                <p data-profile-catalog-status></p>
-                <div class="search-lab__field search-lab__field--inline"><label for="lab-language-picker">Show language picker</label><input type="checkbox" id="lab-language-picker"></div>
-                <div class="search-lab__field search-lab__field--inline" data-lab-fictional-only>
-                  <label for="lab-descriptions">Show result descriptions</label>
-                  <input id="lab-descriptions" type="checkbox" checked>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-page-size">Results per page</label>
-                  <select id="lab-page-size"></select>
-                </div>
-                <div class="search-lab__field" data-pagination-placement-field>
-                  <label for="lab-pagination-placement">Pagination placement</label>
-                  <select id="lab-pagination-placement">
-                    <option value="above">Above results</option>
-                    <option value="below" selected>Below results</option>
-                    <option value="both">Both</option>
-                  </select>
-                </div>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-field-text">Search field text</label>
-                  <input id="lab-field-text" type="text" value="Search the website" aria-describedby="lab-field-text-help">
-                  <p id="lab-field-text-help">This text appears when the search box is empty.</p>
-                </div>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-button-text">Search button text</label>
-                  <input id="lab-button-text" type="text" value="Search">
-                </div>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-no-results-text">No-results message</label>
-                  <input id="lab-no-results-text" type="text" aria-describedby="lab-no-results-help">
-                  <p id="lab-no-results-help">This message appears when a search finds no matches. Leave it blank to use the default.</p>
-                  <div class="search-lab__actions" data-lab-fictional-only>
-                    <button type="button" class="lt-btn lt-btn--secondary" data-lab-try-no-results disabled>Try empty state in preview</button>
+                  <p id="lab-current-location-help" class="search-lab__help">Requires a location-enabled Search Profile. Visitors choose whether to share their location. Manual place entry also needs a geocoder.</p>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Related searches</span></summary>
+                  <p class="search-lab__editor-note" data-related-feature-hint></p>
+                  <div class="search-lab__field search-lab__field--inline">
+                    <label for="lab-related-toggle">Show related searches</label>
+                    <input id="lab-related-toggle" type="checkbox" checked>
                   </div>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-related-placement">Related search placement</label>
-                  <select id="lab-related-placement">
-                    <option value="below">Below results</option><option value="above">Below search box</option>
-                  </select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-filter-placement">Desktop filter placement</label>
-                  <select id="lab-filter-placement" aria-describedby="lab-filter-placement-help"><option value="sidebar">Sidebar</option><option value="top">Above results</option></select>
-                  <p id="lab-filter-placement-help">On narrow screens, visitors open Filters above the results.</p>
-                </div>
-                <div class="search-lab__field" data-top-filter-options hidden>
-                  <label for="lab-top-filter-style">Top filter style</label>
-                  <select id="lab-top-filter-style">
-                    <option value="list">Vertical list</option>
-                    <option value="row">Horizontal row</option>
-                  </select>
-                </div>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-logo-url">Company logo URL</label>
-                  <input id="lab-logo-url" type="url" inputmode="url" placeholder="https://…" aria-describedby="lab-logo-help">
-                  <p id="lab-logo-help">Use a publicly accessible HTTPS image URL. Leave it blank to use the preview’s wordmark.</p>
-                  <p data-lab-logo-status role="status" hidden></p>
-                </div>
-              </details>
+                  <button type="button" class="search-lab__placement-link" data-placement-target="lab-related-placement">Change related search placement</button>
+                </details>
+                <details class="search-lab__disclosure" id="lab-answer-feedback">
+                  <summary><span class="search-lab__disclosure-label">Smart Answers</span></summary>
+                  <div class="search-lab__field search-lab__field--inline">
+                    <label for="lab-show-answer-feedback">Show answer feedback</label>
+                    <input id="lab-show-answer-feedback" type="checkbox" aria-describedby="lab-answer-feedback-help">
+                  </div>
+                  <p id="lab-answer-feedback-help">Connect a Smart Answers-enabled app with feedback tracking to preview votes on completed answers.</p>
+                  <div class="search-lab__field">
+                    <label for="lab-answer-word-limit">Show more after word count</label>
+                    <input id="lab-answer-word-limit" type="number" min="1" step="1" value="100" inputmode="numeric" aria-describedby="lab-answer-word-limit-help">
+                    <p id="lab-answer-word-limit-help">Long answers start collapsed at this number of words.</p>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure" data-lab-fictional-only>
+                  <summary><span class="search-lab__disclosure-label">Preview samples</span></summary>
+                  <div class="search-lab__field">
+                    <label for="lab-sample-promotions">Sample promotions</label>
+                    <select id="lab-sample-promotions" aria-describedby="lab-sample-promotions-help">
+                      <option value="off">Off</option>
+                      <option value="indexed">Indexed result</option>
+                      <option value="external">External banner</option>
+                      <option value="both">Indexed result and external banner</option>
+                    </select>
+                    <p id="lab-sample-promotions-help">Choosing a sample runs <strong>campus flu clinic</strong>. The indexed result moves to the top in Relevance order. Set the banner’s position under Appearance → Promotion appearance.</p>
+                  </div>
+                  <div class="search-lab__field search-lab__field--inline">
+                    <label for="lab-smart-answers-sample">Show Smart Answers sample</label>
+                    <input id="lab-smart-answers-sample" type="checkbox" checked>
+                  </div>
+                </details>
+              </div>
             </div>
             <div id="lab-appearance-panel" role="tabpanel" aria-labelledby="lab-appearance-tab" tabindex="0" hidden>
-              <details class="search-lab__disclosure" id="lab-suggestion-appearance">
-                <summary><span class="search-lab__disclosure-label">Search suggestions</span></summary>
-                <div class="search-lab__field">
-                  <label for="lab-suggestion-row-spacing">Row spacing</label>
-                  <select id="lab-suggestion-row-spacing">
-                    <option value="standard">Standard</option>
-                    <option value="compact">Compact</option>
-                  </select>
-                </div>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-suggestion-emphasis">Emphasize typed text</label>
-                  <input id="lab-suggestion-emphasis" type="checkbox">
-                </div>
-              </details>
-              <details class="search-lab__disclosure" id="lab-related-appearance">
-                <summary><span class="search-lab__disclosure-label">Related searches</span></summary>
-                <p class="search-lab__disclosure-label" data-related-appearance-hint>Connect a Search App with Related Searches to preview these styles.</p>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-related-heading">Heading</label>
-                  <input id="lab-related-heading" type="text" placeholder="Use default heading">
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-related-item-style">Item style</label>
-                  <select id="lab-related-item-style">
-                    <option value="buttons">Outlined buttons</option>
-                    <option value="chips">Chips</option>
-                  </select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-related-item-spacing">Item spacing</label>
-                  <select id="lab-related-item-spacing">
-                    <option value="standard">Standard</option>
-                    <option value="compact">Compact</option>
-                  </select>
-                </div>
-              </details>
-              <details class="search-lab__disclosure" id="lab-answer-appearance">
-                <summary><span class="search-lab__disclosure-label">Smart Answers</span></summary>
-                <p class="search-lab__disclosure-label" data-answer-appearance-hint>Connect a Search App with Smart Answers to preview these styles.</p>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-answer-heading">Heading</label>
-                  <input id="lab-answer-heading" type="text" placeholder="Smart Answer">
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-answer-card-style">Card style</label>
-                  <select id="lab-answer-card-style">
-                    <option value="accent">Accent border</option>
-                    <option value="outline">Plain outline</option>
-                  </select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-answer-source-style">Source link style</label>
-                  <select id="lab-answer-source-style">
-                    <option value="inline">Inline links</option>
-                    <option value="cards">Source cards</option>
-                  </select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-answer-word-limit">Show more after word count</label>
-                  <input id="lab-answer-word-limit" type="number" min="1" step="1" value="100" inputmode="numeric">
-                  <p id="lab-answer-word-limit-help">Long answers start collapsed at this number of words.</p>
-                </div>
-              </details>
-              <details class="search-lab__disclosure">
-                <summary>Result cards</summary>
-                <div class="search-lab__card-settings">
+              <div class="search-lab__editor-group">
+                <h2 class="search-lab__editor-heading">Page design</h2>
+                <details class="search-lab__disclosure" open data-default-open>
+                  <summary><span class="search-lab__disclosure-label">Layout</span></summary>
+                  <fieldset class="search-lab__field">
+                    <legend>Results layout</legend>
+                    <div class="search-lab__layout-options">
+                      <label><input type="radio" name="lab-layout" value="list" checked><span><span aria-hidden="true">☰</span> List</span></label>
+                      <label><input type="radio" name="lab-layout" value="cards"><span><span aria-hidden="true">▦</span> Cards</span></label>
+                    </div>
+                  </fieldset>
+                  <div class="search-lab__field search-lab__spacing-field">
+                    <label for="lab-spacing">Result spacing</label>
+                    <select id="lab-spacing">
+                      <option value="compact">Compact</option>
+                      <option value="standard" selected>Standard</option>
+                      <option value="roomy">Roomy</option>
+                    </select>
+                  </div>
+                  <div class="search-lab__field search-lab__field--inline" data-lab-list-option>
+                    <label for="lab-dividers">Show list dividers</label>
+                    <input id="lab-dividers" type="checkbox" checked>
+                  </div>
+                  <div class="search-lab__field search-lab__field--inline">
+                    <label for="lab-underline">Underline result titles</label>
+                    <input id="lab-underline" type="checkbox">
+                  </div>
+                </details>
+                <details class="search-lab__disclosure" open data-default-open>
+                  <summary><span class="search-lab__disclosure-label">Page style</span></summary>
+                  <div class="search-lab__quick-fields">
+                    <div class="search-lab__field search-lab__field--inline">
+                      <label for="lab-accent">Accent color</label>
+                      <input id="lab-accent" type="color" value="#263f58">
+                    </div>
+                    <div class="search-lab__field search-lab__field--inline">
+                      <label for="lab-background">Background color</label>
+                      <input id="lab-background" type="color" value="#ffffff">
+                    </div>
+                    <div class="search-lab__field search-lab__font-field">
+                      <label for="lab-font">Search page font</label>
+                      <select id="lab-font">
+                        <option value="arial">Arial</option>
+                        <option value="verdana">Verdana</option>
+                        <option value="tahoma">Tahoma</option>
+                        <option value="trebuchet">Trebuchet MS</option>
+                        <option value="georgia">Georgia</option>
+                        <option value="times">Times New Roman</option>
+                        <option value="courier">Courier New</option>
+                      </select>
+                    </div>
+                    <div class="search-lab__field">
+                      <label for="lab-corners">Corner shape</label>
+                      <select id="lab-corners">
+                        <option value="standard">Standard</option>
+                        <option value="square">Square</option>
+                        <option value="rounded">Rounded</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-logo-url">Company logo URL</label>
+                    <input id="lab-logo-url" type="url" inputmode="url" placeholder="https://…" aria-describedby="lab-logo-help">
+                    <p id="lab-logo-help">Use a publicly accessible HTTPS image URL. Leave it blank to use the preview’s wordmark.</p>
+                    <p data-lab-logo-status role="status" hidden></p>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Filter and pager placement</span></summary>
                   <div class="search-lab__field">
-                    <label for="lab-thumbnail-size">Thumbnail size</label>
-                    <select id="lab-thumbnail-size"><option value="small">Small</option><option value="standard">Standard</option><option value="large">Large</option></select>
-                    <p id="lab-thumbnail-hint" hidden>These results don’t include thumbnails.</p>
+                    <label for="lab-filter-placement">Desktop filter placement</label>
+                    <select id="lab-filter-placement" aria-describedby="lab-filter-placement-help"><option value="sidebar">Sidebar</option><option value="top">Above results</option></select>
+                    <p id="lab-filter-placement-help">On narrow screens, visitors open Filters above the results.</p>
                   </div>
-                  <div class="search-lab__field search-lab__field--inline" hidden>
-                    <label for="lab-thumbnails">Show sample thumbnails</label>
-                    <input id="lab-thumbnails" type="checkbox">
+                  <div class="search-lab__field" data-top-filter-options hidden>
+                    <label for="lab-top-filter-style">Top filter style</label>
+                    <select id="lab-top-filter-style">
+                      <option value="list">Vertical list</option>
+                      <option value="row">Horizontal row</option>
+                    </select>
                   </div>
-                </div>
-                <div class="search-lab__card-settings">
+                  <div class="search-lab__field" data-pagination-placement-field>
+                    <label for="lab-pagination-placement">Pagination placement</label>
+                    <select id="lab-pagination-placement">
+                      <option value="above">Above results</option>
+                      <option value="below" selected>Below results</option>
+                      <option value="both">Both</option>
+                    </select>
+                  </div>
+                </details>
+              </div>
+              <div class="search-lab__editor-group">
+                <h2 class="search-lab__editor-heading">Search and results</h2>
+                <details class="search-lab__disclosure" id="lab-suggestion-appearance">
+                  <summary><span class="search-lab__disclosure-label">Search box style</span></summary>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-field-text">Search field text</label>
+                    <input id="lab-field-text" type="text" value="Search the website" aria-describedby="lab-field-text-help">
+                    <p id="lab-field-text-help">This labels the search box and appears inside it when empty.</p>
+                  </div>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-button-text">Search button text</label>
+                    <input id="lab-button-text" type="text" value="Search">
+                  </div>
+                  <fieldset class="search-lab__field" data-suggestion-style-fields>
+                    <legend>Suggestions</legend>
+                    <div class="search-lab__field">
+                      <label for="lab-suggestion-row-spacing">Row spacing</label>
+                      <select id="lab-suggestion-row-spacing">
+                        <option value="standard">Standard</option>
+                        <option value="compact">Compact</option>
+                      </select>
+                    </div>
+                    <div class="search-lab__field search-lab__field--inline">
+                      <label for="lab-suggestion-emphasis">Emphasize typed text</label>
+                      <input id="lab-suggestion-emphasis" type="checkbox">
+                    </div>
+                  </fieldset>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Result cards</span></summary>
+                  <div class="search-lab__field search-lab__field--inline" data-lab-fictional-only>
+                    <label for="lab-descriptions">Show result descriptions</label>
+                    <input id="lab-descriptions" type="checkbox" checked>
+                  </div>
+                  <div class="search-lab__card-settings">
+                    <div class="search-lab__field">
+                      <label for="lab-thumbnail-size">Thumbnail size</label>
+                      <select id="lab-thumbnail-size"><option value="small">Small</option><option value="standard">Standard</option><option value="large">Large</option></select>
+                      <p id="lab-thumbnail-hint" hidden>These results don’t include thumbnails.</p>
+                    </div>
+                    <div class="search-lab__field search-lab__field--inline" hidden>
+                      <label for="lab-thumbnails">Show sample thumbnails</label>
+                      <input id="lab-thumbnails" type="checkbox">
+                    </div>
+                    <div class="search-lab__field">
+                      <label for="lab-thumbnail-placement">Thumbnail placement</label>
+                      <select id="lab-thumbnail-placement"><option value="above">Above text</option><option value="leading">Beside text</option></select>
+                    </div>
+                  </div>
+                  <div class="search-lab__card-settings">
+                    <div class="search-lab__field">
+                      <label for="lab-ribbon-shape">Ribbon shape</label>
+                      <select id="lab-ribbon-shape"><option value="ribbon">Ribbon</option><option value="pill">Pill</option><option value="square">Square</option></select>
+                    </div>
+                    <div class="search-lab__field search-lab__field--inline">
+                      <label for="lab-ribbon-accent">Use accent color</label>
+                      <input type="checkbox" id="lab-ribbon-accent" aria-controls="lab-ribbon-custom" checked>
+                    </div>
+                    <div id="lab-ribbon-custom" class="search-lab__field search-lab__field--inline" hidden>
+                      <label for="lab-ribbon-color">Custom ribbon color</label>
+                      <input type="color" id="lab-ribbon-color">
+                    </div>
+                  </div>
+                  <div class="search-lab__card-settings">
+                    <div class="search-lab__field" id="lab-metadata-choice" hidden>
+                      <label for="lab-metadata-field">Metadata field</label>
+                      <select id="lab-metadata-field"></select>
+                    </div>
+                    <div class="search-lab__field search-lab__text-field" id="lab-metadata-edit" hidden>
+                      <label id="lab-metadata-caption" for="lab-metadata-label">Metadata label</label>
+                      <input id="lab-metadata-label" type="text">
+                    </div>
+                    <p class="search-lab__help" id="lab-metadata-empty">Search for results with metadata to edit their labels and order.</p>
+                    <div class="search-lab__field" data-metadata-order-field hidden>
+                      <p>Move the selected field earlier or later on the card.</p>
+                      <div class="search-lab__actions">
+                        <button class="lt-btn lt-btn--secondary" type="button" id="lab-metadata-up">Move earlier</button>
+                        <button class="lt-btn lt-btn--secondary" type="button" id="lab-metadata-down">Move later</button>
+                        <button class="lt-btn lt-btn--secondary" type="button" id="lab-metadata-reset">Use profile order</button>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Hit highlighting</span></summary>
                   <div class="search-lab__field">
-                    <label for="lab-ribbon-shape">Ribbon shape</label>
-                    <select id="lab-ribbon-shape"><option value="ribbon">Ribbon</option><option value="pill">Pill</option><option value="square">Square</option></select>
+                    <label for="lab-hit-style">Matched text</label>
+                    <select id="lab-hit-style" aria-describedby="lab-hit-hint">
+                      <option value="default">Default emphasis</option>
+                      <option value="bold">Bold</option>
+                      <option value="italic">Italic</option>
+                      <option value="color">Colored background</option>
+                      <option value="plain">Plain text</option>
+                    </select>
+                    <p class="search-lab__help" id="lab-hit-hint"></p>
                   </div>
-                  <div class="search-lab__field search-lab__field--inline">
-                    <label for="lab-ribbon-accent">Use accent color</label>
-                    <input type="checkbox" id="lab-ribbon-accent" aria-controls="lab-ribbon-custom" checked>
+                  <div id="lab-hit-colors" class="search-lab__quick-fields" hidden>
+                    <div class="search-lab__field search-lab__field--inline">
+                      <label for="lab-hit-text">Matched text color</label><input id="lab-hit-text" type="color">
+                    </div>
+                    <div class="search-lab__field search-lab__field--inline">
+                      <label for="lab-hit-bg">Highlight background</label><input id="lab-hit-bg" type="color">
+                    </div>
+                    <p class="search-lab__help" id="lab-hit-contrast" role="status"></p>
                   </div>
-                  <div id="lab-ribbon-custom" class="search-lab__field search-lab__field--inline" hidden>
-                    <label for="lab-ribbon-color">Custom ribbon color</label>
-                    <input type="color" id="lab-ribbon-color">
+                </details>
+                <details class="search-lab__disclosure" data-sort-setting>
+                  <summary><span class="search-lab__disclosure-label">Sorting</span></summary>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-sort-label">Sort label</label>
+                    <input id="lab-sort-label" type="text" value="Sort by">
                   </div>
-                </div>
-                <div class="search-lab__card-settings">
-                  <div class="search-lab__field" id="lab-metadata-choice" hidden>
-                    <label for="lab-metadata-field">Metadata field</label>
-                    <select id="lab-metadata-field"></select>
+                  <div class="search-lab__field" data-sort-setting>
+                    <label for="lab-sort-placement">Sort placement</label>
+                    <select id="lab-sort-placement"><option value="above">Above results</option><option value="below">Below results</option></select>
                   </div>
-                  <div class="search-lab__field search-lab__text-field" id="lab-metadata-edit" hidden>
-                    <label id="lab-metadata-caption" for="lab-metadata-label">Metadata label</label>
-                    <input id="lab-metadata-label" type="text">
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Result summary and messages</span></summary>
+                  <div class="search-lab__field">
+                    <label for="lab-summary-mode">Result summary</label>
+                    <select id="lab-summary-mode"><option value="count">Result count</option><option value="range">Visible range</option></select>
                   </div>
-                  <p class="search-lab__help" id="lab-metadata-empty">Search for a result with metadata to edit its labels.</p>
-                </div>
-              </details>
-              <details class="search-lab__disclosure">
-                <summary>Search feedback</summary>
-                <div class="search-lab__field">
-                  <label for="lab-summary-mode">Result summary</label>
-                  <select id="lab-summary-mode"><option value="count">Result count</option><option value="range">Visible range</option></select>
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-summary-placement">Summary placement</label>
-                  <select id="lab-summary-placement"><option value="above">Above results</option><option value="below">Below results</option></select>
-                </div>
-              </details>
-              <details class="search-lab__disclosure" data-sort-setting>
-                <summary>Sorting</summary>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-sort-label">Sort label</label>
-                  <input id="lab-sort-label" type="text" value="Sort by">
-                </div>
-              </details>
-              <details class="search-lab__disclosure" open data-default-open>
-                <summary>Layout</summary>
-                <fieldset class="search-lab__field">
-                  <legend>Results layout</legend>
-                  <div class="search-lab__layout-options">
-                    <label><input type="radio" name="lab-layout" value="list" checked><span><span aria-hidden="true">☰</span> List</span></label>
-                    <label><input type="radio" name="lab-layout" value="cards"><span><span aria-hidden="true">▦</span> Cards</span></label>
+                  <div class="search-lab__field">
+                    <label for="lab-summary-placement">Summary placement</label>
+                    <select id="lab-summary-placement"><option value="above">Above results</option><option value="below">Below results</option></select>
                   </div>
-                </fieldset>
-                <div class="search-lab__field search-lab__spacing-field">
-                  <label for="lab-spacing">Result spacing</label>
-                  <select id="lab-spacing">
-                    <option value="compact">Compact</option>
-                    <option value="standard" selected>Standard</option>
-                    <option value="roomy">Roomy</option>
-                  </select>
-                </div>
-                <div class="search-lab__field search-lab__field--inline" data-lab-list-option>
-                  <label for="lab-dividers">Show list dividers</label>
-                  <input id="lab-dividers" type="checkbox" checked>
-                </div>
-                <div class="search-lab__field search-lab__field--inline">
-                  <label for="lab-underline">Underline result titles</label>
-                  <input id="lab-underline" type="checkbox">
-                </div>
-              </details>
-              <details class="search-lab__disclosure">
-                <summary><span class="search-lab__disclosure-label">Promotion appearance</span></summary>
-                <p data-promotion-hint>Search with a published promotion trigger to see these styles.</p>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-promo-badge">Indexed badge text</label>
-                  <input id="lab-promo-badge" type="text" maxlength="80">
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-badge-style">Indexed badge style</label>
-                  <select id="lab-badge-style"><option value="text">Text</option><option value="pill">Outlined pill</option></select>
-                </div>
-                <div class="search-lab__field search-lab__text-field">
-                  <label for="lab-promo-heading">External banner heading</label>
-                  <input id="lab-promo-heading" type="text" maxlength="80">
-                </div>
-                <div class="search-lab__field">
-                  <label for="lab-banner-style">External banner style</label>
-                  <select id="lab-banner-style"><option value="tinted">Tinted card</option><option value="outline">Outline</option></select>
-                </div>
-              </details>
-              <details class="search-lab__disclosure" open data-default-open>
-                <summary><span class="search-lab__disclosure-label">Hit highlighting</span></summary>
-                <div class="search-lab__field">
-                  <label for="lab-hit-style">Matched text</label>
-                  <select id="lab-hit-style" aria-describedby="lab-hit-hint">
-                    <option value="default">Default emphasis</option>
-                    <option value="bold">Bold</option>
-                    <option value="italic">Italic</option>
-                    <option value="color">Colored background</option>
-                    <option value="plain">Plain text</option>
-                  </select>
-                  <p class="search-lab__help" id="lab-hit-hint"></p>
-                </div>
-                <div id="lab-hit-colors" class="search-lab__quick-fields" hidden>
-                  <div class="search-lab__field search-lab__field--inline">
-                    <label for="lab-hit-text">Matched text color</label><input id="lab-hit-text" type="color">
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-no-results-text">No-results message</label>
+                    <input id="lab-no-results-text" type="text" aria-describedby="lab-no-results-help">
+                    <p id="lab-no-results-help">This message appears when a search finds no matches. Leave it blank to use the default.</p>
+                    <div class="search-lab__actions" data-lab-fictional-only>
+                      <button type="button" class="lt-btn lt-btn--secondary" data-lab-try-no-results disabled>Try empty state in preview</button>
+                    </div>
                   </div>
-                  <div class="search-lab__field search-lab__field--inline">
-                    <label for="lab-hit-bg">Highlight background</label><input id="lab-hit-bg" type="color">
+                  <div class="search-lab__field" data-load-more-text-field hidden>
+                    <label for="lab-load-more-text">Load more button text</label>
+                    <input id="lab-load-more-text" type="text" value="Load more">
                   </div>
-                  <p class="search-lab__help" id="lab-hit-contrast" role="status"></p>
-                </div>
-              </details>
-              <details class="search-lab__disclosure" open data-default-open>
-                <summary>Page style</summary>
-                <div class="search-lab__quick-fields">
-                  <div class="search-lab__field search-lab__field--inline">
-                    <label for="lab-accent">Accent color</label>
-                    <input id="lab-accent" type="color" value="#263f58">
+                </details>
+              </div>
+              <div class="search-lab__editor-group">
+                <h2 class="search-lab__editor-heading">Optional content</h2>
+                <details class="search-lab__disclosure" id="lab-related-appearance">
+                  <summary><span class="search-lab__disclosure-label">Related searches</span></summary>
+                  <p class="search-lab__disclosure-label" data-related-appearance-hint>Connect a Search App with Related Searches to preview these styles.</p>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-related-heading">Heading</label>
+                    <input id="lab-related-heading" type="text" placeholder="Use default heading">
                   </div>
-                  <div class="search-lab__field search-lab__field--inline">
-                    <label for="lab-background">Background color</label>
-                    <input id="lab-background" type="color" value="#ffffff">
-                  </div>
-                  <div class="search-lab__field search-lab__font-field">
-                    <label for="lab-font">Search page font</label>
-                    <select id="lab-font">
-                      <option value="arial">Arial</option>
-                      <option value="verdana">Verdana</option>
-                      <option value="tahoma">Tahoma</option>
-                      <option value="trebuchet">Trebuchet MS</option>
-                      <option value="georgia">Georgia</option>
-                      <option value="times">Times New Roman</option>
-                      <option value="courier">Courier New</option>
+                  <div class="search-lab__field">
+                    <label for="lab-related-item-style">Item style</label>
+                    <select id="lab-related-item-style">
+                      <option value="buttons">Outlined buttons</option>
+                      <option value="chips">Chips</option>
                     </select>
                   </div>
                   <div class="search-lab__field">
-                    <label for="lab-corners">Corner shape</label>
-                    <select id="lab-corners">
+                    <label for="lab-related-item-spacing">Item spacing</label>
+                    <select id="lab-related-item-spacing">
                       <option value="standard">Standard</option>
-                      <option value="square">Square</option>
-                      <option value="rounded">Rounded</option>
+                      <option value="compact">Compact</option>
                     </select>
                   </div>
-
-                </div>
-              </details>
+                  <div class="search-lab__field">
+                    <label for="lab-related-placement">Related search placement</label>
+                    <select id="lab-related-placement">
+                      <option value="below">Below results</option><option value="above">Below search box</option>
+                    </select>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure" id="lab-answer-appearance">
+                  <summary><span class="search-lab__disclosure-label">Smart Answers</span></summary>
+                  <p class="search-lab__disclosure-label" data-answer-appearance-hint>Connect a Search App with Smart Answers to preview these styles.</p>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-answer-heading">Heading</label>
+                    <input id="lab-answer-heading" type="text" placeholder="Smart Answer">
+                  </div>
+                  <div class="search-lab__field">
+                    <label for="lab-answer-card-style">Card style</label>
+                    <select id="lab-answer-card-style">
+                      <option value="accent">Accent border</option>
+                      <option value="outline">Plain outline</option>
+                    </select>
+                  </div>
+                  <div class="search-lab__field">
+                    <label for="lab-answer-source-style">Source link style</label>
+                    <select id="lab-answer-source-style">
+                      <option value="inline">Inline links</option>
+                      <option value="cards">Source cards</option>
+                    </select>
+                  </div>
+                </details>
+                <details class="search-lab__disclosure">
+                  <summary><span class="search-lab__disclosure-label">Promotion appearance</span></summary>
+                  <p data-promotion-hint>Search with a published promotion trigger to see these styles.</p>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-promo-badge">Indexed badge text</label>
+                    <input id="lab-promo-badge" type="text" maxlength="80">
+                  </div>
+                  <div class="search-lab__field">
+                    <label for="lab-badge-style">Indexed badge style</label>
+                    <select id="lab-badge-style"><option value="text">Text</option><option value="pill">Outlined pill</option></select>
+                  </div>
+                  <div class="search-lab__field search-lab__text-field">
+                    <label for="lab-promo-heading">External banner heading</label>
+                    <input id="lab-promo-heading" type="text" maxlength="80">
+                  </div>
+                  <div class="search-lab__field">
+                    <label for="lab-banner-style">External banner style</label>
+                    <select id="lab-banner-style"><option value="tinted">Tinted card</option><option value="outline">Outline</option></select>
+                  </div>
+                  <div class="search-lab__field">
+                    <label for="lab-banner-placement">External promotion placement</label>
+                    <select id="lab-banner-placement"><option value="above">Above results</option><option value="below">Below results</option></select>
+                  </div>
+                </details>
+              </div>
+            </div>
+            <div id="lab-kit-panel" role="tabpanel" aria-labelledby="lab-kit-tab" tabindex="0" hidden>
+              <div class="search-lab__kit-guide">
+                <section aria-labelledby="lab-kit-native">
+                  <h2 id="lab-kit-native">Built into the UI Kits</h2>
+                  <p>Start with the input, results, filters, sorting, and pagination widgets. The kits also provide feedback, location, related searches, promotions, and answer widgets.</p>
+                  <ul>
+                    <li>Results and paging · page size, grouping, link targets, and Load more</li>
+                    <li>Filters · group selection and matching modes</li>
+                    <li>Input and answers · suggestion minimum and Show more threshold</li>
+                  </ul>
+                  <p>Check your framework and version for availability.</p>
+                </section>
+                <section aria-labelledby="lab-kit-app">
+                  <h2 id="lab-kit-app">Set up in Site Search</h2>
+                  <p>Your Search App supplies result fields, highlighting, filters, sort orders, spelling, and promotion rules. Suggestions, Location, Related Searches, and Smart Answers need the service and published settings for the selected app, language, or profile.</p>
+                </section>
+                <section aria-labelledby="lab-kit-style">
+                  <h2 id="lab-kit-style">Customize with templates and CSS</h2>
+                  <p>Use styles or templates for branding, list and card layouts, labels, spacing, control placement, and the look of suggestions, promotions, and answers. Card metadata labels and ordering also use the result template.</p>
+                </section>
+                <section aria-labelledby="lab-kit-custom">
+                  <h2 id="lab-kit-custom">Add interaction or integration code</h2>
+                  <p>Build adds profile tabs, a language picker, and synchronized pagers above and below results. Custom facet ordering can use a widget hook. Location needs a geocoder for typed places and browser permission for current location. Build’s answer votes use a tracking connection.</p>
+                </section>
+                <a href="https://support.searchstax.com/hc/en-us/articles/40396499930381-Common-Widget-Configuration">Compare widgets by framework</a>
+              </div>
             </div>
           </section>
 

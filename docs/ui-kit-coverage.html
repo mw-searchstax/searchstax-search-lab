@@ -26,12 +26,12 @@
 <h1 dir="auto">Search Lab UI Kit coverage</h1>
 <p dir="auto"><strong>Design review for Thomas, Sabrina, and Kaunaj · November 25, 2026</strong></p>
 <h3 dir="auto">Result cards</h3>
-<p dir="auto">In Build, open <strong>Appearance → Result cards</strong> to show and size the sample thumbnails, style the content-type ribbon, or change a metadata label. The recorded <strong>rehabilitation</strong> example includes two practice fields, <strong>Sample topic</strong> and <strong>Sample audience</strong>. Under <strong>Features → Advanced Options</strong>, place the thumbnail above or beside the text and move metadata fields earlier or later. The field selectors list metadata in the current results. Clearing a label restores its original label. <strong>Use profile order</strong> restores the original field order for that profile and language.</p>
+<p dir="auto">In Build, open <strong>Appearance → Result cards</strong> to show, size, and position sample thumbnails, style the content-type ribbon, and edit metadata labels and order. The recorded <strong>rehabilitation</strong> example includes two practice fields, <strong>Sample topic</strong> and <strong>Sample audience</strong>. Choose a metadata field to edit its label or move it. Clearing a label restores its original label. <strong>Use profile order</strong> restores the original field order for that profile and language.</p>
 <p dir="auto">On November 28, 2026, the <strong>Show sample thumbnails</strong> label and full-size checkbox fit their field in local Chrome at 851 and 1440 CSS pixels with 200% text and increased spacing. Space toggled the checkbox at both widths.</p>
-<p dir="auto">Start in Build with <strong>rehabilitation</strong>. Under <strong>Appearance → Hit highlighting</strong>, switch from Italic to Plain text and compare the passage. Then enable profile tabs in Advanced Options and switch from SearchLabBuild to Main Profile. The wording can change when the app stops returning the matched passage. Changing its visual style should preserve every word.</p>
+<p dir="auto">Start in Build with <strong>rehabilitation</strong>. Under <strong>Appearance → Hit highlighting</strong>, switch from Italic to Plain text and compare the passage. Then enable profile tabs under <strong>Features → Profiles and languages</strong> and switch from SearchLabBuild to Main Profile. The wording can change when the app stops returning the matched passage. Changing its visual style should preserve every word.</p>
 <p dir="auto">The ten widget families below follow the <a href="https://support.searchstax.com/hc/en-us/articles/40396499930381-Common-Widget-Configuration" rel="nofollow">Help Center catalog</a>. Each section links the four framework references. The final section covers the wrapper, hooks and the JavaScript upgrade. Each row states what a visitor can see today, what the designer can change or should be able to change, and what data makes that choice demonstrable.</p>
 <p dir="auto"><strong>Reading the starter columns.</strong> JS, React, Vue and Angular refer to the ordinary downloaded starters. <strong>Wired</strong> means the template or connection implements the listed behavior by inspection. <strong>Partial</strong> means the paths differ as described in the review notes. <strong>Fixed</strong> means a value or treatment is built in. <strong>Gap</strong> means the proposed choice still needs implementation. <strong>Setup</strong> means the integrator supplies an endpoint, setting, or callback. <strong>Upgrade</strong> means the pinned JS interface lacks the option. Runtime evidence is recorded separately below. A package declaration alone earns no runtime verification. The tabbed and language exports for all four frameworks use one shared custom renderer.</p>
-<p dir="auto"><strong>Placing a control.</strong> Features contains everyday search behavior. Appearance changes how returned content looks. Advanced Options contains custom interactions and layouts, including Search Profile tabs. Handoff means developer-owned configuration or a template callback. In the tables, “Native” means a widget property, “template” includes framework slots, “CSS” means presentation only, and “app” means published Site Search configuration. A prerequisite hint belongs beside its editor control. Entitlement, published configuration and returned content are separate checks.</p>
+<p dir="auto"><strong>Placing a control.</strong> Features controls how search behaves. Appearance controls layout, wording and styling. The UI Kit tab explains which choices use widget options, require Site Search setup, or need templates, CSS or custom interaction code. Handoff means developer-owned configuration or a template callback. In the tables, “Native” means a widget property, “template” includes framework slots, “CSS” means presentation only, and “app” means published Site Search configuration. A prerequisite hint belongs beside its editor control. Entitlement, published configuration and returned content are separate checks.</p>
 <h2 dir="auto">Results and hit highlighting</h2>
 <p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396449000205-JavaScript-Results-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396474354573-React-Results-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396900831373-Vue-Results-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396244803981-Angular-Results-Widget" rel="nofollow">Angular reference</a></p>
 <markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
@@ -121,7 +121,7 @@
 <tr>
 <td>Thumbnail placement</td>
 <td>Above or beside the card text.</td>
-<td>Advanced Options · template and CSS. Above by default.</td>
+<td>Appearance → Result cards · template and CSS. Above by default.</td>
 <td>Test a narrow card and a card without an image.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -151,7 +151,7 @@
 <tr>
 <td>Metadata order</td>
 <td>Move a metadata field earlier or later.</td>
-<td>Advanced Options · template. Default to the published field order within the metadata region.</td>
+<td>Appearance → Result cards · template. Default to the published field order within the metadata region.</td>
 <td>Two fields, a profile change and a saved design.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -210,8 +210,8 @@
 </tr>
 <tr>
 <td><code class="notranslate">resultsPerPage</code></td>
-<td>5, 10 or 20 in Advanced Options.</td>
-<td>Advanced Options · native widget size plus custom pager coordination. Default 10.</td>
+<td>5, 10 or 20 for ungrouped results.</td>
+<td>Features → Pagination · native widget size plus custom pager coordination. Default 10.</td>
 <td>Ungrouped results exceeding the chosen size.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -289,7 +289,7 @@
 <tr>
 <td>Autosuggest item template</td>
 <td>Standard or Compact rows with optional typed-text emphasis.</td>
-<td>Appearance → Search suggestions. Standard spacing and plain text by default.</td>
+<td>Appearance → Search box style. Standard spacing and plain text by default.</td>
 <td>Open the fixture suggestions for <strong>camp</strong>. Check the matching text, row spacing, and keyboard selection.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -357,7 +357,7 @@
 <tr>
 <td>Desktop and mobile placement</td>
 <td>Desktop sidebar or top, mobile filter control.</td>
-<td>Advanced Options · template and CSS. Sidebar first, responsive mobile panel.</td>
+<td>Appearance → Filter and pager placement · template and CSS. Sidebar first, responsive mobile panel.</td>
 <td>Mobile and desktop widths, focus on close.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -367,7 +367,7 @@
 <tr>
 <td><code class="notranslate">specificFacets</code></td>
 <td>Choose which facet groups appear and move them earlier or later.</td>
-<td>Features → Filters and sorting. Defaults to all returned groups in profile order. Ordinary starters bind the saved list to the widget.</td>
+<td>Features → Filters. Defaults to all returned groups in profile order. Ordinary starters bind the saved list to the widget.</td>
 <td>Two facet groups. Hide an active group and check the remaining filter and result count.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -387,7 +387,7 @@
 <tr>
 <td>Facet tabs</td>
 <td><strong>One value per group</strong> replaces the previous value in the same group and combines selections from different groups with AND.</td>
-<td>Features → Filters and sorting · UI Kit <code class="notranslate">tabs</code> mode.</td>
+<td>Features → Filters · UI Kit <code class="notranslate">tabs</code> mode.</td>
 <td>Replace North with South while Location stays selected on the same profile.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -485,7 +485,7 @@
 <tr>
 <td>Sort placement</td>
 <td>Above or below the results.</td>
-<td>Features → Advanced Options · layout. Defaults to <strong>Above results</strong>.</td>
+<td>Appearance → Sorting · layout. Defaults to <strong>Above results</strong>.</td>
 <td>At least one published sort.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -495,7 +495,7 @@
 <tr>
 <td>Initial selection</td>
 <td>Relevance or a sort returned by the active profile. Visitors can change it.</td>
-<td>Features → Filters and sorting · request and selector. <strong>Relevance</strong> keeps the profile’s default order.</td>
+<td>Features → Sort options · request and selector. <strong>Relevance</strong> keeps the profile’s default order.</td>
 <td>If the selected sort is unavailable, use relevance.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -543,7 +543,7 @@
 <tr>
 <td>Infinite-scroll template</td>
 <td>Load more button with editable text and a cumulative count.</td>
-<td>Features → Pagination · widget and template. The default button text is “Load more.”</td>
+<td>Features → Pagination sets the mode. Appearance → Result summary and messages sets button text. The default is “Load more.”</td>
 <td>More than one page, with keyboard focus and an end-of-results message.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -553,7 +553,7 @@
 <tr>
 <td>Multiple pagination instances</td>
 <td>Previous and Next controls can appear above results, below results, or in both places.</td>
-<td>Advanced Options → Pagination placement. Default below. Both controls share the active page.</td>
+<td>Appearance → Filter and pager placement. Default below. Both controls share the active page.</td>
 <td>Advance from above and return from below. Check both ranges, the request count, and keyboard focus at page boundaries.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -591,7 +591,7 @@
 <tr>
 <td>Feedback or overview template</td>
 <td>Result count or visible range above or below results. Load more reports the accumulated range.</td>
-<td>Appearance → Search feedback · response data and template. Default to the count above results.</td>
+<td>Appearance → Result summary and messages · response data and template. Default to the count above results.</td>
 <td>Use the campus fixture to page, append, filter to Location, and clear. A search with zero hits shows a count in either mode.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -649,7 +649,7 @@
 <tr>
 <td>External item placement</td>
 <td>Places returned banners above or below results.</td>
-<td>Advanced Options · layout. Above results by default.</td>
+<td>Appearance → Promotion appearance · layout. Above results by default.</td>
 <td>Compare the trigger with a query that returns no banner.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -736,8 +736,8 @@
 </tr>
 <tr>
 <td>Placement</td>
-<td>Above or below the results.</td>
-<td>Advanced Options · template. Default below.</td>
+<td>Below the search box or below results.</td>
+<td>Appearance → Related searches · template. Default below.</td>
 <td>Switch language and profile. Omit the block for an empty response.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -796,7 +796,7 @@
 <tr>
 <td><code class="notranslate">showMoreAfterWordCount</code></td>
 <td>Completed answers collapse past the configured word count.</td>
-<td>Appearance → Smart Answers. Default to 100 words.</td>
+<td>Features → Smart Answers. Default to 100 words.</td>
 <td>Expand and collapse a long answer, then verify its complete text and links.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -806,7 +806,7 @@
 <tr>
 <td><code class="notranslate">feedbackwidget</code></td>
 <td>The opt-in is saved with the design. Connected Build can submit votes to SearchStax Analytics.</td>
-<td>Features → Smart Answers feedback. Off by default. Downloaded starters accept a site-provided submission handler.</td>
+<td>Features → Smart Answers. Off by default. Downloaded starters accept a site-provided submission handler.</td>
 <td>An enabled profile and an approved feedback destination for live use.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -816,7 +816,7 @@
 <tr>
 <td><code class="notranslate">renderFeedbackWidget</code></td>
 <td>Thumbs up and down, confirmation, and retry on completed answers.</td>
-<td>Features → Smart Answers feedback. The controls require both the opt-in and a submission handler.</td>
+<td>Features → Smart Answers. The controls require both the opt-in and a submission handler.</td>
 <td>A streamed answer and a handler that accepts or rejects the vote.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -1071,7 +1071,7 @@
 <tr>
 <td><code class="notranslate">model</code></td>
 <td>Build can use a distinct default and individual profile tabs.</td>
-<td>Advanced Options · app and custom navigation. Use selected profile.</td>
+<td>Features → Profiles and languages · app and custom navigation. Use selected profile.</td>
 <td>Verified app-scoped catalog.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -1081,7 +1081,7 @@
 <tr>
 <td><code class="notranslate">language</code></td>
 <td>Language-aware profiles and suggestions.</td>
-<td>Advanced Options · app and custom language picker. Start in the default profile language.</td>
+<td>Features → Profiles and languages · app and custom language picker. Start in the default profile language.</td>
 <td>Catalog with language-specific profiles.</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -1279,7 +1279,7 @@
 <tr>
 <td>Profile tabs</td>
 <td>Select profiles from the current app catalog</td>
-<td>Advanced Options · custom interaction, initially off</td>
+<td>Features → Profiles and languages · custom interaction, initially off</td>
 <td>More than one included profile in the same language</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -1289,7 +1289,7 @@
 <tr>
 <td>Language picker</td>
 <td>Shows profiles available in the selected language</td>
-<td>Advanced Options · custom interaction, initially off</td>
+<td>Features → Profiles and languages · custom interaction, initially off</td>
 <td>Catalog with multiple languages</td>
 <td>Wired</td>
 <td>Wired</td>
@@ -1306,20 +1306,20 @@
 <p dir="auto">Local download verification on November 24, 2026 covered JavaScript, React, Vue and Angular. Each ran <strong>rehabilitation</strong> against the live English SearchLabBuild profile, showed highlighted results and made zero Discovery or Answer requests. In an isolated connected-app fixture, each displayed returned terms and a streamed answer. Choosing a returned term submitted it to the same profile and language. Independent settings produced suggestions alone or an answer alone. Unknown settings, missing credentials or service endpoints, a different app, a different language, and absent entitlements suppressed the corresponding requests. The explicit fictional download in each framework displayed the fixed suggestions and answer for the same query.</p>
 <h3 dir="auto">Published facets</h3>
 <p dir="auto">On November 25, 2026, the local ordinary and tabbed previews and the JavaScript, React, Vue and Angular downloads used SearchLabBuild’s published Content type facet. Searching <strong>campus</strong> returned 37 results. Selecting <strong>Location</strong> returned eight cards with the <strong>Location</strong> ribbon. Clearing it restored 37. In OR mode, adding <strong>Providers</strong> returned 16. AND mode narrowed the choices to Location, and Show unavailable kept the other choices visible and disabled. All four downloads honored independent limits of three desktop values and five mobile values.</p>
-<p dir="auto">In Build, open <strong>Features → Filters and sorting → Filter groups</strong> to show, hide or move groups. Hiding a group clears its active filters. <strong>Use profile defaults</strong> restores all returned groups in profile order. The design and shared link save choices by profile and language. The local <strong>campus</strong> fixture adds <strong>Campus area</strong>. In AND mode, selecting <strong>North</strong>, then <strong>Location</strong>, shows 13 and then three results. Hiding <strong>Campus area</strong> restores the eight Location results.</p>
+<p dir="auto">In Build, open <strong>Features → Filters → Filter groups</strong> to show, hide or move groups. Hiding a group clears its active filters. <strong>Use profile defaults</strong> restores all returned groups in profile order. The design and shared link save choices by profile and language. The local <strong>campus</strong> fixture adds <strong>Campus area</strong>. In AND mode, selecting <strong>North</strong>, then <strong>Location</strong>, shows 13 and then three results. Hiding <strong>Campus area</strong> restores the eight Location results.</p>
 <p dir="auto">Under <strong>Match selected filter values</strong>, choose <strong>One value per group</strong>. With the same local fixture, select <strong>North</strong> and <strong>Location</strong> to get three results. Select <strong>South</strong> to replace <strong>North</strong> and get five. Clear <strong>South</strong> to return to the eight Location results.</p>
 <h3 dir="auto">Load more</h3>
-<p dir="auto">In <strong>Features → Pagination</strong>, choose <strong>Load more</strong>. Paged results are the default for new and existing designs. The button uses the batch size set in Advanced Options. Its label and the selected mode are saved in the design, share link, and starter downloads.</p>
+<p dir="auto">In <strong>Features → Pagination</strong>, choose <strong>Load more</strong>. Paged results are the default for new and existing designs. Set the batch size in the same section. Edit the button label under <strong>Appearance → Result summary and messages</strong>. Its label and the selected mode are saved in the design, share link, and starter downloads.</p>
 <p dir="auto">On November 25, 2026, the ordinary and tabbed Build previews loaded <strong>campus</strong> on English SearchLabBuild in batches of 10, 10, 10, and seven. The ordinary preview kept the first 10 cards after a failed second request and showed 20 distinct cards after retry. Changing the sort or switching profiles started a fresh list.</p>
 <p dir="auto">The JavaScript, React, Vue and Angular downloads each ran the same query locally with a custom button label. Keyboard activation showed 10, 20, 30, then 37 distinct results in order, with a visible final count. Selecting <strong>Location</strong> showed eight results. Clearing it restored the first 10 of 37.</p>
 <h3 dir="auto">Pagination placement</h3>
-<p dir="auto">For Previous/Next pagination, open <strong>Features → Advanced Options → Pagination placement</strong>. Choose <strong>Above results</strong>, <strong>Below results</strong>, or <strong>Both</strong>. With <strong>Both</strong> and the local <code class="notranslate">campus</code> fixture, <strong>Next</strong> above the results moves both ranges to <strong>11–20 of 37</strong>. <strong>Previous</strong> below the results returns both to <strong>1–10 of 37</strong>. Keyboard focus stays with the pager used and moves to its range when that direction is unavailable.</p>
+<p dir="auto">For Previous/Next pagination, open <strong>Appearance → Filter and pager placement → Pagination placement</strong>. Choose <strong>Above results</strong>, <strong>Below results</strong>, or <strong>Both</strong>. With <strong>Both</strong> and the local <code class="notranslate">campus</code> fixture, <strong>Next</strong> above the results moves both ranges to <strong>11–20 of 37</strong>. <strong>Previous</strong> below the results returns both to <strong>1–10 of 37</strong>. Keyboard focus stays with the pager used and moves to its range when that direction is unavailable.</p>
 <h3 dir="auto">Minimum characters for suggestions</h3>
 <p dir="auto">In <strong>Features → Search box</strong>, leave <strong>Minimum characters for suggestions</strong> blank to use the source’s minimum. Sample suggestions start at three characters. A connected preview can make an initial request from two characters to learn the app’s minimum. Once the app reports its minimum, the search box uses the higher of that minimum and the design setting.</p>
 <p dir="auto">The setting is saved in the Build draft, share link, and starter configuration. The connected-profile fixture reports a minimum of three characters.</p>
 <p dir="auto">Local QA covered Build and the ordinary and profile variants for JavaScript, React, Vue, and Angular. With a minimum of four, <strong>cam</strong> sent no request and <strong>camp</strong> opened the list. Arrow keys and Enter submitted the selected term in the active language.</p>
 <h3 dir="auto">Search suggestion styling</h3>
-<p dir="auto">In <strong>Appearance → Search suggestions</strong>, set <strong>Row spacing</strong> to <strong>Standard</strong> or <strong>Compact</strong>. Turn on <strong>Emphasize typed text</strong> to bold matching text regardless of case. With the connected-profile fixture, type <strong>camp</strong> to see the match in <strong>Campus clinic</strong> and <strong>Campus library</strong>. <strong>Visitor information</strong> stays plain. Both settings are saved in the Build draft, share link, and starter configuration.</p>
+<p dir="auto">In <strong>Appearance → Search box style</strong>, set <strong>Row spacing</strong> to <strong>Standard</strong> or <strong>Compact</strong>. Turn on <strong>Emphasize typed text</strong> to bold matching text regardless of case. With the connected-profile fixture, type <strong>camp</strong> to see the match in <strong>Campus clinic</strong> and <strong>Campus library</strong>. <strong>Visitor information</strong> stays plain. Both settings are saved in the Build draft, share link, and starter configuration.</p>
 <h3 dir="auto">Related Searches appearance</h3>
 <p dir="auto">In <strong>Appearance → Related searches</strong>, leave <strong>Heading</strong> blank to use the default. Choose <strong>Outlined buttons</strong> or <strong>Chips</strong>, and set <strong>Item spacing</strong> to <strong>Standard</strong> or <strong>Compact</strong>. Compact spacing brings items closer together while keeping their padding. The heading and both styling choices are saved in the Build draft, share link, and starter configuration.</p>
 <p dir="auto">Local fixture QA covered Build and the ordinary and profile variants for JavaScript, React, Vue, and Angular. <strong>campus</strong> returned two related searches in English and Spanish. Enter and Space submitted the full selected term in the active language and profile. <strong>visitor maps</strong> returned search results with no Related Searches section.</p>
@@ -1327,7 +1327,7 @@
 <p dir="auto">In <strong>Appearance → Smart Answers</strong>, leave <strong>Heading</strong> blank to display <strong>Smart Answer</strong>, and choose <strong>Accent border</strong> or <strong>Plain outline</strong>. The fictional sample keeps its sample label and shows a custom heading inside the card. Both settings are saved in the Build draft, share link, and starter configuration.</p>
 <p dir="auto">Local fixture QA covered Build and the ordinary and profile variants for JavaScript, React, Vue, and Angular. Both sources became keyboard-focusable links after the stream completed, with their labels, URLs, and order preserved in English and Spanish.</p>
 <h3 dir="auto">Smart Answers feedback</h3>
-<p dir="auto">In <strong>Features → Smart Answers feedback</strong>, turn on <strong>Show answer feedback</strong>. The choice is saved in the Build draft, share link, and starter configuration. In <strong>Preview with your Search App</strong>, enter the app's Smart Answers endpoint and the Tracking URL and key from <strong>App Settings → All APIs → Analytics</strong>. The key is held in memory for the connection. A vote submits the question and answer with a score of 0 or 10. Build confirms receipt after Analytics returns HTTP 204. The downloaded starters use <code class="notranslate">window.SearchLabSubmitAnswerFeedback</code>; their README describes how to configure a handler and deduplicate retries.</p>
+<p dir="auto">In <strong>Features → Smart Answers</strong>, turn on <strong>Show answer feedback</strong>. The choice is saved in the Build draft, share link, and starter configuration. In <strong>Preview with your Search App</strong>, enter the app's Smart Answers endpoint and the Tracking URL and key from <strong>App Settings → All APIs → Analytics</strong>. The key is held in memory for the connection. A vote submits the question and answer with a score of 0 or 10. Build confirms receipt after Analytics returns HTTP 204. The downloaded starters use <code class="notranslate">window.SearchLabSubmitAnswerFeedback</code>; their README describes how to configure a handler and deduplicate retries.</p>
 <p dir="auto">Local fixture QA covered Build and all eight ordinary and profile starter variants. Enter and Space submitted thumbs up and down. The fixture rejected the first down vote and accepted the retry with the same submission ID. Confirmation appeared after acceptance. Build also verified that feedback stayed hidden during streaming, after an interrupted answer, and without a handler.</p>
 <p dir="auto">The connected Build Analytics path uses the documented Tracking API. On November 27, 2026, local Build displayed the published flu-shot Custom Answer and its source link for <strong>where can i read the sample flu shot notice</strong> in <code class="notranslate">SearchLabPilot</code> → <code class="notranslate">SearchLabFeedbackTest</code> → English. Analytics accepted one thumbs-up at 5:52 p.m. CT with HTTP 204. After the hourly refresh, <strong>Analytics → Search Feedback</strong> showed one matching row under <code class="notranslate">SearchLabFeedbackTest</code> with score <strong>10</strong>, the question, and the answer. <a href="https://support.searchstax.com/hc/en-us/articles/40243299287053-Tracking-API-REST" rel="nofollow">Tracking API</a></p>
 <p dir="auto">The published Build at <code class="notranslate">0144f71</code> passed keyboard activation for both rating buttons, retry, and confirmation with the same Custom Answer and simulated Analytics responses.</p>
@@ -1767,7 +1767,7 @@
 </tbody>
 </table></div></markdown-accessiblity-table>
 <p dir="auto">These runs used five results per page. Three descriptions on the first page had a returned passage. Their complete text matched in all eight apps. Two other descriptions used the original field values returned as arrays by the API. The CSS download matched the stylesheet in each ZIP. The tabbed downloads used the documented connection setup with the isolated app. Future widget rows still need their listed examples exercised in running exports before being marked verified.</p>
-<p dir="auto">To repeat the comparison, select Italic and set the page size to five under Advanced Options. Download each starter from Get starter code. Use its README to run it locally and submit <strong>rehabilitation</strong>. Compare the first page against the Build preview, including the two results that show an original description. Enable profile tabs, select SearchLabBuild, and repeat with fresh downloads. For those exports, supply the app’s read-only connection in the downloaded project as described in its README, then switch to Main Profile. The saved design and share link contain the presentation settings.</p>
+<p dir="auto">To repeat the comparison, select Italic and set the page size to five under <strong>Features → Pagination</strong>. Download each starter from Get starter code. Use its README to run it locally and submit <strong>rehabilitation</strong>. Compare the first page against the Build preview, including the two results that show an original description. Enable profile tabs, select SearchLabBuild, and repeat with fresh downloads. For those exports, supply the app’s read-only connection in the downloaded project as described in its README, then switch to Main Profile. The saved design and share link contain the presentation settings.</p>
 <p dir="auto">The local regression suite includes <code class="notranslate">qa/regression/hit-highlighting.cjs</code>. It uses controlled responses to test all five presentations, a result without a fragment, off and unknown settings, contrast fallback, forced colors, reload, sharing, reset and undo. The existing profile tests exercise missing mappings, late metadata and switching.</p></main>
 </body>
 </html>
