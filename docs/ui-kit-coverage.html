@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Lab UI Kit coverage</title>
+  <style>
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: #202833; background: #fff; }
+    body > header, main { max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    body > header { padding-block: 1rem; }
+    main { padding-bottom: 3rem; }
+    h1, h2, h3 { line-height: 1.25; }
+    h2 { margin-top: 2.25rem; }
+    a { color: #144fa5; }
+    code { overflow-wrap: anywhere; }
+    .table-scroll { margin-block: 1rem; overflow-x: auto; }
+    .table-scroll:focus-visible { outline: 2px solid #144fa5; outline-offset: 2px; }
+    table { width: 100%; min-width: 36rem; border-collapse: collapse; }
+    th, td { padding: .55rem .7rem; border: 1px solid #d5dde6; text-align: start; vertical-align: top; }
+    th { background: #edf2f7; }
+  </style>
+</head>
+<body>
+<header><a href="../">Back to Search Lab</a></header>
+<main>
+<h1 dir="auto">Search Lab UI Kit coverage</h1>
+<p dir="auto"><strong>Design review for Thomas, Sabrina, and Kaunaj · November 25, 2026</strong></p>
+<h3 dir="auto">Result cards</h3>
+<p dir="auto">In Build, open <strong>Appearance → Result cards</strong> to show and size the sample thumbnails, style the content-type ribbon, or change a metadata label. The recorded <strong>rehabilitation</strong> example includes two practice fields, <strong>Sample topic</strong> and <strong>Sample audience</strong>. Under <strong>Features → Advanced Options</strong>, place the thumbnail above or beside the text and move metadata fields earlier or later. The field selectors list metadata in the current results. Clearing a label restores its original label. <strong>Use profile order</strong> restores the original field order for that profile and language.</p>
+<p dir="auto">On November 28, 2026, the <strong>Show sample thumbnails</strong> label and full-size checkbox fit their field in local Chrome at 851 and 1440 CSS pixels with 200% text and increased spacing. Space toggled the checkbox at both widths.</p>
+<p dir="auto">Start in Build with <strong>rehabilitation</strong>. Under <strong>Appearance → Hit highlighting</strong>, switch from Italic to Plain text and compare the passage. Then enable profile tabs in Advanced Options and switch from SearchLabBuild to Main Profile. The wording can change when the app stops returning the matched passage. Changing its visual style should preserve every word.</p>
+<p dir="auto">The ten widget families below follow the <a href="https://support.searchstax.com/hc/en-us/articles/40396499930381-Common-Widget-Configuration" rel="nofollow">Help Center catalog</a>. Each section links the four framework references. The final section covers the wrapper, hooks and the JavaScript upgrade. Each row states what a visitor can see today, what the designer can change or should be able to change, and what data makes that choice demonstrable.</p>
+<p dir="auto"><strong>Reading the starter columns.</strong> JS, React, Vue and Angular refer to the ordinary downloaded starters. <strong>Wired</strong> means the template or connection implements the listed behavior by inspection. <strong>Partial</strong> means the paths differ as described in the review notes. <strong>Fixed</strong> means a value or treatment is built in. <strong>Gap</strong> means the proposed choice still needs implementation. <strong>Setup</strong> means the integrator supplies an endpoint, setting, or callback. <strong>Upgrade</strong> means the pinned JS interface lacks the option. Runtime evidence is recorded separately below. A package declaration alone earns no runtime verification. The tabbed and language exports for all four frameworks use one shared custom renderer.</p>
+<p dir="auto"><strong>Placing a control.</strong> Features contains everyday search behavior. Appearance changes how returned content looks. Advanced Options contains custom interactions and layouts, including Search Profile tabs. Handoff means developer-owned configuration or a template callback. In the tables, “Native” means a widget property, “template” includes framework slots, “CSS” means presentation only, and “app” means published Site Search configuration. A prerequisite hint belongs beside its editor control. Entitlement, published configuration and returned content are separate checks.</p>
+<h2 dir="auto">Results and hit highlighting</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396449000205-JavaScript-Results-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396474354573-React-Results-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396900831373-Vue-Results-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396244803981-Angular-Results-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hit highlighting</td>
+<td>Returned fragments are displayed in mapped fields.</td>
+<td>Appearance · CSS. Default emphasis, bold, italic, colored background or plain text.</td>
+<td>Published highlighting and an actual fragment for this result and field.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Matched text color</td>
+<td>Color picker in colored-background mode.</td>
+<td>Appearance · CSS. Default dark ink #202020. Use accessible ink if the pair is below 4.5:1.</td>
+<td>Same returned match and selected background.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Highlight background</td>
+<td>Color picker and numeric contrast feedback.</td>
+<td>Appearance · CSS. Default #ffec99. Use system colors in forced-colors mode.</td>
+<td>Try pale text on a pale background, then plain text.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Snippet count</td>
+<td>The profile supplies the passage.</td>
+<td>App · retain the published snippet count. Build styles the text returned.</td>
+<td>SearchLabBuild reports three. A missing fragment falls back to the field value.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td>Result list template</td>
+<td>List or cards with configurable spacing and dividers.</td>
+<td>Appearance · CSS and template. List, standard spacing, dividers on.</td>
+<td>Multiple results and a narrow viewport.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Result item template</td>
+<td>Mapped URL, title, description, date, paths, distance, ribbon, thumbnail and metadata values share field formatting across Build and the starters.</td>
+<td>Handoff · template. Use the profile’s ordered Results Fields and returned values.</td>
+<td>Switch between two profiles with different field names, field order, and distance units.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Thumbnail sizing</td>
+<td>Small, Standard or Large.</td>
+<td>Appearance · CSS. Standard starts at 12rem. Images retain their proportions and shrink to fit.</td>
+<td>A result with a mapped image.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Thumbnail placement</td>
+<td>Above or beside the card text.</td>
+<td>Advanced Options · template and CSS. Above by default.</td>
+<td>Test a narrow card and a card without an image.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Ribbon appearance</td>
+<td>Choose a ribbon, pill or square shape. Clear <strong>Use accent color</strong> to pick a custom ribbon color.</td>
+<td>Appearance · CSS. Follow the accent color by default and choose contrasting text automatically.</td>
+<td>Content type mapped to Ribbon.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Metadata labels</td>
+<td>Rename an individual returned metadata field.</td>
+<td>Appearance · template. Start with the profile label. Save overrides by field, profile and language.</td>
+<td>Two fields and a result missing one of them.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Metadata order</td>
+<td>Move a metadata field earlier or later.</td>
+<td>Advanced Options · template. Default to the published field order within the metadata region.</td>
+<td>Two fields, a profile change and a saved design.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">linkTarget</code></td>
+<td>Open mapped result links in the same tab or a new tab.</td>
+<td>Features → Result links. The same tab is the default.</td>
+<td>Activate a mapped result with the keyboard and verify opt-in result-click tracking.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">groupedBy</code></td>
+<td>Group results by Content type, or leave grouping off.</td>
+<td>Features → Grouped results · native in ordinary starters.</td>
+<td>A profile with the groupable Content type field and at least two groups.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">itemsPerGroup</code></td>
+<td>Choose 3, 5, 10 or 20 results from each group.</td>
+<td>Features → Grouped results. Defaults to 10. The pager advances through the results within each group.</td>
+<td>Uneven groups that span multiple pages.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Group heading</td>
+<td>Each group starts with its value as a heading.</td>
+<td>Template and CSS.</td>
+<td>Two distinct group values and a missing value.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">renderMethod</code></td>
+<td>Paged results or Load more.</td>
+<td>Features · start paged. The pager requests each batch and the result template retains earlier cards.</td>
+<td>More than one page, including a final partial batch.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">resultsPerPage</code></td>
+<td>5, 10 or 20 in Advanced Options.</td>
+<td>Advanced Options · native widget size plus custom pager coordination. Default 10.</td>
+<td>Ungrouped results exceeding the chosen size.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Empty-result template</td>
+<td>Custom empty-state wording.</td>
+<td>Appearance · template. Keep the current no-match message.</td>
+<td>A query with zero results and a successful response.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">afterLinkClick</code></td>
+<td>Click tracking uses result IDs where enabled.</td>
+<td>Handoff · native hook. Preserve link destination and opt-in tracking.</td>
+<td>A returned unique ID and developer analytics setup.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Search input and autosuggest</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396451859341-JavaScript-Input-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396500750221-React-Input-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396456752269-Vue-Input-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396244390669-Angular-Input-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input template</td>
+<td>Custom form, field label and submit text.</td>
+<td>Appearance · template. Start with “Search the website” and “Search”.</td>
+<td>Submit with both Enter and the button.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Suggestions</td>
+<td>Sample suggestions and a connected suggester.</td>
+<td>Features · app and template. Follow available connection and configured minimum.</td>
+<td>A working suggester and a matching prefix.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">suggestAfterMinChars</code></td>
+<td>Use the source’s minimum or set a higher one in the shared suggestion control.</td>
+<td>Features → Search box → Minimum characters for suggestions.</td>
+<td>With the connected-profile fixture, raise the minimum from three to four. Type <strong>cam</strong>, then <strong>camp</strong>, and select a suggestion with the keyboard.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Autosuggest item template</td>
+<td>Standard or Compact rows with optional typed-text emphasis.</td>
+<td>Appearance → Search suggestions. Standard spacing and plain text by default.</td>
+<td>Open the fixture suggestions for <strong>camp</strong>. Check the matching text, row spacing, and keyboard selection.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">beforeAutosuggest</code></td>
+<td>No author-supplied callback.</td>
+<td>Handoff · native hook. Pass term and query parameters through.</td>
+<td>Configured suggester.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">afterAutosuggest</code></td>
+<td>Response normalization in custom suggestion source.</td>
+<td>Handoff · native hook. Keep response order by default.</td>
+<td>A nonempty suggestion response.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">searchInputId</code></td>
+<td>Inputs have fixed labels and IDs.</td>
+<td>Handoff · template binding. Keep a unique input ID per instance.</td>
+<td>Label association and two mounted forms.</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Facets</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396436840333-JavaScript-Facets-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396500364173-React-Facets-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396456417421-Vue-Facets-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396218894221-Angular-Facets-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Facet visibility</td>
+<td>Can show or hide filters.</td>
+<td>Features · widget mount. Start visible when facets exist.</td>
+<td>Returned facet values.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Desktop and mobile placement</td>
+<td>Desktop sidebar or top, mobile filter control.</td>
+<td>Advanced Options · template and CSS. Sidebar first, responsive mobile panel.</td>
+<td>Mobile and desktop widths, focus on close.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">specificFacets</code></td>
+<td>Choose which facet groups appear and move them earlier or later.</td>
+<td>Features → Filters and sorting. Defaults to all returned groups in profile order. Ordinary starters bind the saved list to the widget.</td>
+<td>Two facet groups. Hide an active group and check the remaining filter and result count.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">facetingType</code></td>
+<td>Build and downloads offer OR, AND, One value per group, and Show unavailable.</td>
+<td>Features · native in ordinary starters, request logic in connected and tabbed previews. Default OR.</td>
+<td>Location and Providers on SearchLabBuild.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Facet tabs</td>
+<td><strong>One value per group</strong> replaces the previous value in the same group and combines selections from different groups with AND.</td>
+<td>Features → Filters and sorting · UI Kit <code class="notranslate">tabs</code> mode.</td>
+<td>Replace North with South while Location stays selected on the same profile.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">itemsPerPageDesktop</code></td>
+<td>Choose 3, 5, 10 or 20 visible values before Show more.</td>
+<td>Features · responsive facet template. Default 20.</td>
+<td>Nine published content types for campus.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">itemsPerPageMobile</code></td>
+<td>Independent mobile value limit.</td>
+<td>Features · responsive facet template. Default 20. Keep selected values visible when collapsed.</td>
+<td>Nine content types on a narrow viewport.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">beforeFacetsRender</code></td>
+<td>Rendering uses response labels or demo labels.</td>
+<td>Handoff · native hook. Preserve order unless the design requests a change.</td>
+<td>Facet counts and disabled values survive the callback.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td>Desktop facets template</td>
+<td>Custom desktop grouping and choices.</td>
+<td>Handoff · template. Follow the saved appearance and placement.</td>
+<td>Two facet groups.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Mobile facets template</td>
+<td>Custom responsive controls. Ordinary framework exports reuse desktop UI on small screens.</td>
+<td>Handoff · template. Maintain labels, open/close focus and selected filters.</td>
+<td>Narrow viewport and a selected filter.</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Sorting</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396453220109-JavaScript-Sorting-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396502247565-React-Sorting-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396901328909-Vue-Sorting-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396235563277-Angular-Sorting-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sort visibility</td>
+<td>Can hide or show the selector.</td>
+<td>Features · widget or custom selector. Start visible when options are available.</td>
+<td>Current profile’s sort options.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Sort label</td>
+<td>Editable text labels the visitor’s dropdown.</td>
+<td>Appearance → Sorting · template. Defaults to <strong>Sort by</strong>.</td>
+<td>At least one published sort.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Sort placement</td>
+<td>Above or below the results.</td>
+<td>Features → Advanced Options · layout. Defaults to <strong>Above results</strong>.</td>
+<td>At least one published sort.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Initial selection</td>
+<td>Relevance or a sort returned by the active profile. Visitors can change it.</td>
+<td>Features → Filters and sorting · request and selector. <strong>Relevance</strong> keeps the profile’s default order.</td>
+<td>If the selected sort is unavailable, use relevance.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Sorting template</td>
+<td>Custom dropdown in ordinary exports.</td>
+<td>Handoff · template. Retain option keys and accessible label.</td>
+<td>Sorting metadata.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Pagination</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396448723597-JavaScript-Pagination-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396459367053-React-Pagination-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396916092813-Vue-Pagination-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396265219853-Angular-Pagination-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paged navigation template</td>
+<td>Previous and Next and result range.</td>
+<td>Appearance · template. Keep existing labels and let designers change each.</td>
+<td>A first, middle and last page.</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td>Infinite-scroll template</td>
+<td>Load more button with editable text and a cumulative count.</td>
+<td>Features → Pagination · widget and template. The default button text is “Load more.”</td>
+<td>More than one page, with keyboard focus and an end-of-results message.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Multiple pagination instances</td>
+<td>Previous and Next controls can appear above results, below results, or in both places.</td>
+<td>Advanced Options → Pagination placement. Default below. Both controls share the active page.</td>
+<td>Advance from above and return from below. Check both ranges, the request count, and keyboard focus at page boundaries.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Range text</td>
+<td>Range appears as results are paged.</td>
+<td>Appearance · template. Start with the existing range and total.</td>
+<td>Final partial page.</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Search feedback and spelling</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396437002893-JavaScript-Feedback-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396470745869-React-Feedback-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396472815629-Vue-Feedback-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396249193613-Angular-Feedback-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feedback or overview template</td>
+<td>Result count or visible range above or below results. Load more reports the accumulated range.</td>
+<td>Appearance → Search feedback · response data and template. Default to the count above results.</td>
+<td>Use the campus fixture to page, append, filter to Location, and clear. A search with zero hits shows a count in either mode.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Corrected query</td>
+<td>Identifies the corrected term when the app reports a correction.</td>
+<td>Search feedback · response and template. Show the app’s corrected term above the results.</td>
+<td>Verify the message with and without a returned original term.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Retry original query</td>
+<td>Retains current filters, starts on page one, and searches the original term.</td>
+<td>Search feedback · show the retry only when the app includes an original term.</td>
+<td>Verify suppression on retry and subsequent pages, and that a fresh search restores the design setting.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">External and indexed promotions</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396451303181-JavaScript-External-Promotions-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396439264525-React-External-Promotions-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396456271757-Vue-External-Promotions-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396187141645-Angular-External-Promotions-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>External promotions template</td>
+<td>Shows the links and descriptions returned for the query.</td>
+<td>Appearance · template and CSS. Edit the “Featured link” heading and choose a tinted card (default) or outline.</td>
+<td>Published external item with an HTTP or HTTPS destination.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>External item placement</td>
+<td>Places returned banners above or below results.</td>
+<td>Advanced Options · layout. Above results by default.</td>
+<td>Compare the trigger with a query that returns no banner.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Indexed promotion</td>
+<td>Keeps the response order and labels results marked as elevated.</td>
+<td>App and result template. The selected profile supplies the promotion.</td>
+<td>Published indexed trigger and an identifiable elevated result.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Indexed badge text and styling</td>
+<td>Labels each elevated result.</td>
+<td>Appearance · template and CSS. Edit “Promoted” and choose text (default) or an outlined pill.</td>
+<td>Compare the elevated result with the next result.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Related Searches</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396448868109-JavaScript-Related-Searches-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396459736461-React-Related-Searches-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396908658061-Vue-Related-Searches-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396219579533-Angular-Related-Searches-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">relatedSearchesURL</code></td>
+<td>Optional Discovery connection.</td>
+<td>Handoff · app. Obtain a browser-safe endpoint. Leave blank for unconfigured apps.</td>
+<td>Discovery service and published language setting.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">relatedSearchesAPIKey</code></td>
+<td>Optional Discovery key.</td>
+<td>Handoff · app. Supply only a browser-appropriate key during integration.</td>
+<td>Entitlement, language setting and endpoint all available.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td>Related searches template</td>
+<td>App-aware suggestions and separate fictional examples with an editable heading.</td>
+<td>Appearance → Related searches. Leave Heading blank to use the default.</td>
+<td>A query with returned suggestions in the chosen language.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Related item template</td>
+<td>Outlined buttons or Chips, with Standard or Compact spacing.</td>
+<td>Appearance → Related searches. Outlined buttons and Standard spacing are the defaults.</td>
+<td>Keyboard activation submits the suggested query.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>Above or below the results.</td>
+<td>Advanced Options · template. Default below.</td>
+<td>Switch language and profile. Omit the block for an empty response.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Smart Answers</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396228825613-JavaScript-Answer-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396458344077-React-Answer-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396502539917-Vue-Answer-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40335188064653-Angular-Answer-Widget" rel="nofollow">Angular reference</a></p>
+<p dir="auto">Smart Answers conversations are out of scope for Search Lab.</p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answer availability</td>
+<td>Configured answers can stream, with sources. Samples live in the fictional experience.</td>
+<td>Features · app and template. Follow both entitlement and profile configuration.</td>
+<td>Answer endpoint and an answerable query. Handle empty/error responses.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Answer template</td>
+<td>Editable heading and Accent border or Plain outline.</td>
+<td>Appearance → Smart Answers. Leave Heading blank for Smart Answer, and keep Accent border by default.</td>
+<td>Stream an answer with two source links and verify both links after completion.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Citation styling</td>
+<td>Inline links or outlined source cards.</td>
+<td>Appearance → Smart Answers. Default to inline links.</td>
+<td>An answer with two sources. Verify labels, destinations, order, and keyboard focus.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">showMoreAfterWordCount</code></td>
+<td>Completed answers collapse past the configured word count.</td>
+<td>Appearance → Smart Answers. Default to 100 words.</td>
+<td>Expand and collapse a long answer, then verify its complete text and links.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">feedbackwidget</code></td>
+<td>The opt-in is saved with the design. Connected Build can submit votes to SearchStax Analytics.</td>
+<td>Features → Smart Answers feedback. Off by default. Downloaded starters accept a site-provided submission handler.</td>
+<td>An enabled profile and an approved feedback destination for live use.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">renderFeedbackWidget</code></td>
+<td>Thumbs up and down, confirmation, and retry on completed answers.</td>
+<td>Features → Smart Answers feedback. The controls require both the opt-in and a submission handler.</td>
+<td>A streamed answer and a handler that accepts or rejects the vote.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">emailOverride</code></td>
+<td>No identity override.</td>
+<td>Handoff · callback. Unset by default.</td>
+<td>Integrator-owned identity and feedback policy.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">searchstaxFeedbackTextAreaOverride</code></td>
+<td>No custom comment prompt.</td>
+<td>Handoff · callback. Use kit prompt initially.</td>
+<td>Feedback integration.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">lightweightTemplateOverride</code></td>
+<td>No lightweight feedback template.</td>
+<td>Handoff · template. Use kit rendering initially.</td>
+<td>Feedback integration.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">thumbsUpValue</code></td>
+<td>No custom positive feedback score.</td>
+<td>Handoff · native. Retain kit default.</td>
+<td>Feedback analytics mapping.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">thumbsDownValue</code></td>
+<td>No custom negative feedback score.</td>
+<td>Handoff · native. Retain kit default.</td>
+<td>Feedback analytics mapping.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">testString</code></td>
+<td>No public control.</td>
+<td>Handoff · package test input. Leave unset.</td>
+<td>Local development only.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Location</h2>
+<p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396452475277-JavaScript-Location-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396440021133-React-Location-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396892409485-Vue-Location-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396219310989-Angular-Location-Widget" rel="nofollow">Angular reference</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">locationSearchEnabled</code></td>
+<td>Connected Build shows <strong>Search near</strong> when the selected profile publishes location search.</td>
+<td>Features · use the returned Search Profile setting.</td>
+<td>Published location search and indexed coordinates.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Location template</td>
+<td><strong>Search near</strong>, <strong>Apply location</strong>, and <strong>Clear location</strong>. Enter applies the place from the input.</td>
+<td>Accessible template next to search.</td>
+<td>Configured forward geocoder and a known place.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">locationValuesOverride</code></td>
+<td>Start with the published default radius. Build can save an available choice in the design.</td>
+<td>Preview · only the radius persists in the design and downloads.</td>
+<td>Published location configuration with a default radius.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">locationDistanceEnabled</code></td>
+<td>Show <strong>Radius</strong> when the profile enables distance filtering.</td>
+<td>Follow the published setting.</td>
+<td>Distance filtering and a mapped coordinate field.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">filterValues</code></td>
+<td>Use published radius choices in their given order.</td>
+<td>Preview · select the radius before or after applying a place.</td>
+<td>At least two configured radii that return different sets.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">filterUnit</code></td>
+<td>Radius choices display the published unit. Cards can display mapped distance.</td>
+<td>Follow the published unit.</td>
+<td>Known distances with matching radius units.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">locationFilterDefaultValue</code></td>
+<td>Use the published default unless the design saves a choice the profile offers.</td>
+<td>Preview · clear the place and keep the selected radius.</td>
+<td>A selectable radius and a result near its boundary.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Geocoding endpoint (<code class="notranslate">geocodingURL</code> in the examples)</td>
+<td>Supply a browser geocoder for the page hosting the preview or starter.</td>
+<td>Handoff · set <code class="notranslate">window.SearchLabLocationGeocoder(place)</code> to a function returning <code class="notranslate">{ address, lat, lon }</code> or <code class="notranslate">null</code>.</td>
+<td>A provider that resolves typed places to coordinates.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td>Geocoding credential (<code class="notranslate">geocodingAPIKey</code> in the examples)</td>
+<td>The developer configures the provider.</td>
+<td>Handoff · use the provider’s approved credential flow.</td>
+<td>Provider account and intended audience for the credential.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td>Current location action</td>
+<td><strong>Use my location</strong> uses the browser position and selected radius.</td>
+<td>Features → Location search → <strong>Offer current location</strong>. Off by default.</td>
+<td>A location-enabled profile, secure context, and visitor permission. Test denial, unavailable position, and manual entry.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">locationDecode</code></td>
+<td>The browser geocoder resolves the place for the current request.</td>
+<td>Handoff · supply the forward geocoder callback.</td>
+<td>Provider endpoint, a valid place and an unknown place.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">locationDecodeCoordinatesToAddress</code></td>
+<td>The selected position is labeled <strong>your current location</strong>.</td>
+<td>Handoff · existing kit callback for implementations that want an address label.</td>
+<td>Reverse-geocoding provider.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Wrapper and developer handoff</h2>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination, mechanism and proposed default</th>
+<th>Prerequisite or review example</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">searchURL</code></td>
+<td>SearchLabDemo or connected app.</td>
+<td>Handoff · native. Use app’s HTTPS Select endpoint.</td>
+<td>Browser-safe read access.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">searchAuth</code></td>
+<td>Built-in read-only connection or transient supplied token.</td>
+<td>Handoff · native. Supply your own browser-appropriate credential.</td>
+<td>Authorized search endpoint.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">authType</code></td>
+<td>Token authentication.</td>
+<td>Handoff · native. Default token. Keep server credentials on the server.</td>
+<td>Integration authentication mode.</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td><code class="notranslate">model</code></td>
+<td>Build can use a distinct default and individual profile tabs.</td>
+<td>Advanced Options · app and custom navigation. Use selected profile.</td>
+<td>Verified app-scoped catalog.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">language</code></td>
+<td>Language-aware profiles and suggestions.</td>
+<td>Advanced Options · app and custom language picker. Start in the default profile language.</td>
+<td>Catalog with language-specific profiles.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">sessionId</code></td>
+<td>No designer override.</td>
+<td>Handoff · native. Use the integration’s session policy.</td>
+<td>Analytics session policy.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">suggesterURL</code></td>
+<td>Optional app suggester.</td>
+<td>Handoff · native connection or custom source. Empty until configured.</td>
+<td>App suggester endpoint.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">questionURL</code></td>
+<td>Optional connected answer endpoint.</td>
+<td>Handoff · native connection or streaming implementation. Empty until configured.</td>
+<td>Entitled and configured Smart Answers.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">autoCorrect</code></td>
+<td>Use the app’s default behavior, or turn correction On or Off.</td>
+<td>Features → Spelling. Default to Use app default.</td>
+<td>Inspect requests with all three choices.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">trackApiKey</code></td>
+<td>Tracking opt-in in ordinary starters.</td>
+<td>Handoff · native. Off by default.</td>
+<td>Browser-appropriate tracking key.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">analyticsBaseUrl</code></td>
+<td>Optional tracking destination.</td>
+<td>Handoff · native. Empty until configured.</td>
+<td>Approved analytics destination.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">analyticsSrc</code></td>
+<td>No source override in Build.</td>
+<td>Handoff · native. Use integration default.</td>
+<td>Analytics source configuration.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">router.enabled</code></td>
+<td>Ordinary starters disable kit routing.</td>
+<td>Handoff · native. Off, let the host opt in.</td>
+<td>Host page URL ownership.</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+<td>Fixed</td>
+</tr>
+<tr>
+<td><code class="notranslate">router.routeName</code></td>
+<td>No route namespace control.</td>
+<td>Handoff · native. Keep kit default.</td>
+<td>Enabled router.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">router.ignoredKeys</code></td>
+<td>No ignored parameter control.</td>
+<td>Handoff · native. Keep defaults.</td>
+<td>Host query parameters to preserve.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">router.title</code></td>
+<td>No document-title callback.</td>
+<td>Handoff · callback. Use host title policy.</td>
+<td>Enabled router.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">beforeSearch</code></td>
+<td>Preview builds search requests internally.</td>
+<td>Handoff · native hook. Preserve request unless explicitly transforming it.</td>
+<td>Query, page, profile, facets and sort.</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td><code class="notranslate">afterSearch</code></td>
+<td>Reads original response and mapped passages.</td>
+<td>Handoff · native hook. Preserve IDs, field mappings and highlight boundaries.</td>
+<td>Search response with metadata.</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td><code class="notranslate">initialized</code></td>
+<td>Framework starters capture the initialized instance.</td>
+<td>Handoff · lifecycle. Subscribe once and release subscriptions on teardown.</td>
+<td>Mounted wrapper.</td>
+<td>Setup</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Shared styling and custom interactions</h2>
+<p dir="auto">The kits document three styling paths. Import the distributed theme, override selected CSS classes, or compile a custom theme from the SCSS source. The downloads use scoped Search Lab CSS to reproduce the saved design. A developer can adapt those selectors to other markup. <a href="https://support.searchstax.com/hc/en-us/articles/40396457923085-Common-Styling" rel="nofollow">Common styling</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build today</th>
+<th>Destination and default</th>
+<th>Prerequisite</th>
+<th>JS</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Theme stylesheet</td>
+<td>Search Lab design stylesheet</td>
+<td>Handoff · import the generated CSS with the starter</td>
+<td>Matching starter markup</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>CSS overrides</td>
+<td>Editable colors, typefaces, spacing, corners and title underlining</td>
+<td>Appearance · use the saved design variables</td>
+<td>Visible controls and results</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Custom SCSS theme</td>
+<td>No SCSS editor</td>
+<td>Handoff · optional kit theme source and mixins</td>
+<td>Integrator’s stylesheet build</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+<td>Setup</td>
+</tr>
+<tr>
+<td>Profile tabs</td>
+<td>Select profiles from the current app catalog</td>
+<td>Advanced Options · custom interaction, initially off</td>
+<td>More than one included profile in the same language</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+<tr>
+<td>Language picker</td>
+<td>Shows profiles available in the selected language</td>
+<td>Advanced Options · custom interaction, initially off</td>
+<td>Catalog with multiple languages</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+<td>Wired</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p dir="auto">The last two rows refer to the profile-navigation exports. In the local result-card fixture, the ordinary starters previously dropped the two results without a URL and omitted both mapped thumbnails. Build and the profile-tab starters kept all four results. The result-card regression now covers these four cases plus invalid addresses and an image that returns a 404. It exercises the five card controls, reload, share links and running ordinary and profile-tab downloads in JavaScript, React, Vue and Angular at desktop and phone widths.</p>
+<p dir="auto">The local two-profile field-parity check covers Build and all eight starter variants. Each ordinary starter was checked with both profile configurations. In Build and the profile-tab starters, switching profiles swaps the field names, labels, order, and distance units. Valid dates use <code class="notranslate">&lt;time&gt;</code> and other date text stays readable. Paths join with slashes and multi-value metadata uses commas. Cards omit missing and blank fields and display zero distances and false values. Both fixture profiles also passed in the published Build at <code class="notranslate">55c6792</code>.</p>
+<p dir="auto">All four ordinary exports carry the selected app’s language-scoped Related Searches setting and profile-scoped Smart Answers setting. The explicit fictional demo supplies sample related terms, answers and promotions.</p>
+<p dir="auto">The English SearchLabBuild profile has one exact-match rule for <strong>campus flu clinic</strong>. It elevates the 2026 flu clinic notice and returns an external link to flu shot appointment information. <strong>Rehabilitation</strong> is a control query. The campus query returned neither promotion on Main Profile, SearchLabAfter or SearchLabRanking in the November 25, 2026 check.</p>
+<p dir="auto">On November 25, the ordinary and tabbed Build previews displayed both published items. The JavaScript, React, Vue and Angular downloads each showed the notice first with a custom outlined badge and the appointment link below results with a custom heading and outline. The control query cleared both. All four fictional downloads displayed the sample promotions without calling the live search endpoint. The share link restored all five design choices and Download CSS carried the selected treatments.</p>
+<p dir="auto">Local download verification on November 24, 2026 covered JavaScript, React, Vue and Angular. Each ran <strong>rehabilitation</strong> against the live English SearchLabBuild profile, showed highlighted results and made zero Discovery or Answer requests. In an isolated connected-app fixture, each displayed returned terms and a streamed answer. Choosing a returned term submitted it to the same profile and language. Independent settings produced suggestions alone or an answer alone. Unknown settings, missing credentials or service endpoints, a different app, a different language, and absent entitlements suppressed the corresponding requests. The explicit fictional download in each framework displayed the fixed suggestions and answer for the same query.</p>
+<h3 dir="auto">Published facets</h3>
+<p dir="auto">On November 25, 2026, the local ordinary and tabbed previews and the JavaScript, React, Vue and Angular downloads used SearchLabBuild’s published Content type facet. Searching <strong>campus</strong> returned 37 results. Selecting <strong>Location</strong> returned eight cards with the <strong>Location</strong> ribbon. Clearing it restored 37. In OR mode, adding <strong>Providers</strong> returned 16. AND mode narrowed the choices to Location, and Show unavailable kept the other choices visible and disabled. All four downloads honored independent limits of three desktop values and five mobile values.</p>
+<p dir="auto">In Build, open <strong>Features → Filters and sorting → Filter groups</strong> to show, hide or move groups. Hiding a group clears its active filters. <strong>Use profile defaults</strong> restores all returned groups in profile order. The design and shared link save choices by profile and language. The local <strong>campus</strong> fixture adds <strong>Campus area</strong>. In AND mode, selecting <strong>North</strong>, then <strong>Location</strong>, shows 13 and then three results. Hiding <strong>Campus area</strong> restores the eight Location results.</p>
+<p dir="auto">Under <strong>Match selected filter values</strong>, choose <strong>One value per group</strong>. With the same local fixture, select <strong>North</strong> and <strong>Location</strong> to get three results. Select <strong>South</strong> to replace <strong>North</strong> and get five. Clear <strong>South</strong> to return to the eight Location results.</p>
+<h3 dir="auto">Load more</h3>
+<p dir="auto">In <strong>Features → Pagination</strong>, choose <strong>Load more</strong>. Paged results are the default for new and existing designs. The button uses the batch size set in Advanced Options. Its label and the selected mode are saved in the design, share link, and starter downloads.</p>
+<p dir="auto">On November 25, 2026, the ordinary and tabbed Build previews loaded <strong>campus</strong> on English SearchLabBuild in batches of 10, 10, 10, and seven. The ordinary preview kept the first 10 cards after a failed second request and showed 20 distinct cards after retry. Changing the sort or switching profiles started a fresh list.</p>
+<p dir="auto">The JavaScript, React, Vue and Angular downloads each ran the same query locally with a custom button label. Keyboard activation showed 10, 20, 30, then 37 distinct results in order, with a visible final count. Selecting <strong>Location</strong> showed eight results. Clearing it restored the first 10 of 37.</p>
+<h3 dir="auto">Pagination placement</h3>
+<p dir="auto">For Previous/Next pagination, open <strong>Features → Advanced Options → Pagination placement</strong>. Choose <strong>Above results</strong>, <strong>Below results</strong>, or <strong>Both</strong>. With <strong>Both</strong> and the local <code class="notranslate">campus</code> fixture, <strong>Next</strong> above the results moves both ranges to <strong>11–20 of 37</strong>. <strong>Previous</strong> below the results returns both to <strong>1–10 of 37</strong>. Keyboard focus stays with the pager used and moves to its range when that direction is unavailable.</p>
+<h3 dir="auto">Minimum characters for suggestions</h3>
+<p dir="auto">In <strong>Features → Search box</strong>, leave <strong>Minimum characters for suggestions</strong> blank to use the source’s minimum. Sample suggestions start at three characters. A connected preview can make an initial request from two characters to learn the app’s minimum. Once the app reports its minimum, the search box uses the higher of that minimum and the design setting.</p>
+<p dir="auto">The setting is saved in the Build draft, share link, and starter configuration. The connected-profile fixture reports a minimum of three characters.</p>
+<p dir="auto">Local QA covered Build and the ordinary and profile variants for JavaScript, React, Vue, and Angular. With a minimum of four, <strong>cam</strong> sent no request and <strong>camp</strong> opened the list. Arrow keys and Enter submitted the selected term in the active language.</p>
+<h3 dir="auto">Search suggestion styling</h3>
+<p dir="auto">In <strong>Appearance → Search suggestions</strong>, set <strong>Row spacing</strong> to <strong>Standard</strong> or <strong>Compact</strong>. Turn on <strong>Emphasize typed text</strong> to bold matching text regardless of case. With the connected-profile fixture, type <strong>camp</strong> to see the match in <strong>Campus clinic</strong> and <strong>Campus library</strong>. <strong>Visitor information</strong> stays plain. Both settings are saved in the Build draft, share link, and starter configuration.</p>
+<h3 dir="auto">Related Searches appearance</h3>
+<p dir="auto">In <strong>Appearance → Related searches</strong>, leave <strong>Heading</strong> blank to use the default. Choose <strong>Outlined buttons</strong> or <strong>Chips</strong>, and set <strong>Item spacing</strong> to <strong>Standard</strong> or <strong>Compact</strong>. Compact spacing brings items closer together while keeping their padding. The heading and both styling choices are saved in the Build draft, share link, and starter configuration.</p>
+<p dir="auto">Local fixture QA covered Build and the ordinary and profile variants for JavaScript, React, Vue, and Angular. <strong>campus</strong> returned two related searches in English and Spanish. Enter and Space submitted the full selected term in the active language and profile. <strong>visitor maps</strong> returned search results with no Related Searches section.</p>
+<h3 dir="auto">Smart Answers appearance</h3>
+<p dir="auto">In <strong>Appearance → Smart Answers</strong>, leave <strong>Heading</strong> blank to display <strong>Smart Answer</strong>, and choose <strong>Accent border</strong> or <strong>Plain outline</strong>. The fictional sample keeps its sample label and shows a custom heading inside the card. Both settings are saved in the Build draft, share link, and starter configuration.</p>
+<p dir="auto">Local fixture QA covered Build and the ordinary and profile variants for JavaScript, React, Vue, and Angular. Both sources became keyboard-focusable links after the stream completed, with their labels, URLs, and order preserved in English and Spanish.</p>
+<h3 dir="auto">Smart Answers feedback</h3>
+<p dir="auto">In <strong>Features → Smart Answers feedback</strong>, turn on <strong>Show answer feedback</strong>. The choice is saved in the Build draft, share link, and starter configuration. In <strong>Preview with your Search App</strong>, enter the app's Smart Answers endpoint and the Tracking URL and key from <strong>App Settings → All APIs → Analytics</strong>. The key is held in memory for the connection. A vote submits the question and answer with a score of 0 or 10. Build confirms receipt after Analytics returns HTTP 204. The downloaded starters use <code class="notranslate">window.SearchLabSubmitAnswerFeedback</code>; their README describes how to configure a handler and deduplicate retries.</p>
+<p dir="auto">Local fixture QA covered Build and all eight ordinary and profile starter variants. Enter and Space submitted thumbs up and down. The fixture rejected the first down vote and accepted the retry with the same submission ID. Confirmation appeared after acceptance. Build also verified that feedback stayed hidden during streaming, after an interrupted answer, and without a handler.</p>
+<p dir="auto">The connected Build Analytics path uses the documented Tracking API. On November 27, 2026, local Build displayed the published flu-shot Custom Answer and its source link for <strong>where can i read the sample flu shot notice</strong> in <code class="notranslate">SearchLabPilot</code> → <code class="notranslate">SearchLabFeedbackTest</code> → English. Analytics accepted one thumbs-up at 5:52 p.m. CT with HTTP 204. After the hourly refresh, <strong>Analytics → Search Feedback</strong> showed one matching row under <code class="notranslate">SearchLabFeedbackTest</code> with score <strong>10</strong>, the question, and the answer. <a href="https://support.searchstax.com/hc/en-us/articles/40243299287053-Tracking-API-REST" rel="nofollow">Tracking API</a></p>
+<p dir="auto">The published Build at <code class="notranslate">0144f71</code> passed keyboard activation for both rating buttons, retry, and confirmation with the same Custom Answer and simulated Analytics responses.</p>
+<h3 dir="auto">Result summary</h3>
+<p dir="auto">Local fixture QA on November 25, 2026 covered Build and 16 starter ZIPs, four designs in each framework. Paging showed <strong>1–10</strong>, <strong>11–20</strong>, <strong>21–30</strong>, and <strong>31–37 of 37</strong>. Load more kept the start at <strong>1</strong>. Selecting <strong>Location</strong> showed <strong>1–8 of 8</strong>, and clearing it restored <strong>1–10 of 37</strong>. Both placements, count-only summaries, one hit, zero hits, saved designs, and share links passed. The tabbed and connected previews also updated their summaries on page two without a new search.</p>
+<h3 dir="auto">Published URL sorts</h3>
+<p dir="auto">SearchLabDemo’s English SearchLabBuild profile publishes <strong>Page address (A–Z)</strong> and <strong>Page address (Z–A)</strong>. With <strong>campus</strong>, relevance returns <strong>North Campus Clinic</strong> first. Sorting the 37 results by ascending URL puts <strong>Central County University Health</strong> first. Descending URL puts <strong>Sleep Health Center</strong> first. The November 25 API check found neither option in the published metadata for Main Profile, SearchLabAfter or SearchLabRanking.</p>
+<p dir="auto">Build reads the active profile’s published sort names and labels from its search response. A saved design can set the initial order. The visitor can then change the order for subsequent searches. Use the same <strong>campus</strong> query in each starter to compare the result URLs.</p>
+<p dir="auto">Local browser QA used a 37-result fixture based on the published sort labels and the three first-result titles above. The preview and all twelve starter configurations (three starting sorts in four frameworks) showed the configured label and placement and returned the expected first page for every order. SearchLabDemo reached its monthly request limit before a full live browser check.</p>
+<p dir="auto">On November 28, 2026, live Build at <code class="notranslate">c037174</code> verified all 37 <strong>campus</strong> results on SearchLabPilot’s English <code class="notranslate">SearchLabBuild</code> profile. Relevance, <strong>Page address (A–Z)</strong>, and <strong>Page address (Z–A)</strong> each showed <strong>1–20</strong> and <strong>21–37</strong>. Every displayed URL matched the live Select response, all three orders contained the same 37 unique URLs, and A–Z and Z–A were exact reverses across the page boundary. Relevance started with <strong>North Campus Clinic</strong>. A–Z started with <strong>Central County University Health</strong>, and Z–A started with <strong>Sleep Health Center</strong>. The check used six live requests.</p>
+<h2 dir="auto">Template bindings for the developer handoff</h2>
+<p dir="auto">Each row is a distinct replacement point. Keep the kit template by default when building a new native integration. The Build column identifies the current equivalent and the user-facing row above supplies its design defaults and app prerequisites. Custom templates own the accessible controls, result IDs and callbacks inside them. These are package bindings for implementation review. Runtime verification applies only to the behaviors recorded below.</p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>Build equivalent or gap</th>
+<th>JavaScript <code class="notranslate">templates</code> entry</th>
+<th>React render prop</th>
+<th>Vue slot</th>
+<th>Angular template input</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input shell</td>
+<td>Search form</td>
+<td>mainTemplate</td>
+<td>inputTemplate</td>
+<td>input</td>
+<td>templateOverride</td>
+</tr>
+<tr>
+<td>Suggestion row</td>
+<td>Existing list, fixed appearance</td>
+<td>autosuggestItemTemplate</td>
+<td>within inputTemplate</td>
+<td>within input</td>
+<td>within templateOverride</td>
+</tr>
+<tr>
+<td>Results list</td>
+<td>List/card layout</td>
+<td>mainTemplate</td>
+<td>resultsTemplate</td>
+<td>results</td>
+<td>resultsTemplate</td>
+</tr>
+<tr>
+<td>Result item</td>
+<td>Mapped card and returned fragment</td>
+<td>searchResultTemplate</td>
+<td>within resultsTemplate</td>
+<td>within results</td>
+<td>within resultsTemplate</td>
+</tr>
+<tr>
+<td>No matches</td>
+<td>Editable empty-state text</td>
+<td>noSearchResultTemplate</td>
+<td>noResultTemplate</td>
+<td>noResult</td>
+<td>noResultsTemplate</td>
+</tr>
+<tr>
+<td>Desktop facet shell</td>
+<td>Sidebar or top filters</td>
+<td>mainTemplateDesktop</td>
+<td>facetsTemplateDesktop</td>
+<td>desktopFacets</td>
+<td>templateOverrideDesktop</td>
+</tr>
+<tr>
+<td>Mobile facet shell</td>
+<td>Mobile filter panel</td>
+<td>mainTemplateMobile</td>
+<td>facetsTemplateMobile</td>
+<td>mobileFacets</td>
+<td>templateOverrideMobile</td>
+</tr>
+<tr>
+<td>More facet values</td>
+<td>Show more and Show less with separate desktop and mobile limits</td>
+<td>showMoreButtonContainerTemplate</td>
+<td>within facet templates</td>
+<td>within facet slots</td>
+<td>within facet templates</td>
+</tr>
+<tr>
+<td>One facet group</td>
+<td>Field label and choices</td>
+<td>facetItemContainerTemplate</td>
+<td>within facet templates</td>
+<td>within facet slots</td>
+<td>within facet templates</td>
+</tr>
+<tr>
+<td>One facet value</td>
+<td>Option, selection and count</td>
+<td>facetItemTemplate</td>
+<td>within facet templates</td>
+<td>within facet slots</td>
+<td>within facet templates</td>
+</tr>
+<tr>
+<td>Clear all filters</td>
+<td>No shared clear-all design option</td>
+<td>clearFacetsTemplate</td>
+<td>within facet templates</td>
+<td>within facet slots</td>
+<td>within facet templates</td>
+</tr>
+<tr>
+<td>Open mobile filters</td>
+<td>Mobile filter action</td>
+<td>filterByTemplate</td>
+<td>within mobile template</td>
+<td>within mobileFacets</td>
+<td>within mobile template</td>
+</tr>
+<tr>
+<td>Selected filter chips</td>
+<td>No chip treatment control</td>
+<td>selectedFacetsTemplate</td>
+<td>within facet templates</td>
+<td>within facet slots</td>
+<td>within facet templates</td>
+</tr>
+<tr>
+<td>Pagination</td>
+<td>Previous, range, next</td>
+<td>mainTemplate</td>
+<td>paginationTemplate</td>
+<td>pagination</td>
+<td>templateOverride</td>
+</tr>
+<tr>
+<td>Load more</td>
+<td>Load more button and cumulative count</td>
+<td>infiniteScrollTemplate</td>
+<td>infiniteScrollTemplate</td>
+<td>infiniteScroll</td>
+<td>infiniteScrollTemplateOverride</td>
+</tr>
+<tr>
+<td>Count and corrections</td>
+<td>Count, visible range, placement, and corrected-query display and retry.</td>
+<td>main</td>
+<td>searchOverviewTemplate</td>
+<td>searchFeedback</td>
+<td>templateOverride</td>
+</tr>
+<tr>
+<td>Sorting</td>
+<td>Labeled dropdown above or below results</td>
+<td>main</td>
+<td>searchSortingTemplate</td>
+<td>sorting</td>
+<td>templateOverride</td>
+</tr>
+<tr>
+<td>External promotions shell</td>
+<td>Banner</td>
+<td>mainTemplate</td>
+<td>searchExternalPromotionsTemplate</td>
+<td>externalPromotions</td>
+<td>templateOverride</td>
+</tr>
+<tr>
+<td>One external promotion</td>
+<td>Fixed treatment</td>
+<td>externalPromotion</td>
+<td>within promotions template</td>
+<td>within externalPromotions</td>
+<td>within promotions template</td>
+</tr>
+<tr>
+<td>Related Searches shell</td>
+<td>Conditional suggestions</td>
+<td>main</td>
+<td>searchRelatedSearchesTemplate</td>
+<td>related</td>
+<td>templateOverride</td>
+</tr>
+<tr>
+<td>One related search</td>
+<td>Fixed link treatment</td>
+<td>relatedSearch</td>
+<td>within related template</td>
+<td>within related</td>
+<td>within related template</td>
+</tr>
+<tr>
+<td>Answer</td>
+<td>Streamed text and sources</td>
+<td>main</td>
+<td>searchAnswerTemplate</td>
+<td>answer</td>
+<td>templateOverride</td>
+</tr>
+<tr>
+<td>Location</td>
+<td>Manual entry, current location, and radius</td>
+<td>mainTemplate</td>
+<td>searchLocationTemplate</td>
+<td>location</td>
+<td>templateOverride</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p dir="auto">The JavaScript template objects also expose markup bindings. They belong in the developer handoff with the widget that uses them. Preserve the kit defaults unless supplying a replacement template. In React, Vue and Angular, use the corresponding slot, ref, template context or callback above.</p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>JS option</th>
+<th>Widget and required effect</th>
+<th>Current Build equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>template</td>
+<td>Every replacement point supplies its markup</td>
+<td>Custom templates and escaped text</td>
+</tr>
+<tr>
+<td>searchInputId</td>
+<td>Input, associate label and input</td>
+<td>Labeled search field</td>
+</tr>
+<tr>
+<td>searchResultsContainerId</td>
+<td>Results, mount the result list</td>
+<td>Results grid</td>
+</tr>
+<tr>
+<td>searchResultUniqueIdAttribute</td>
+<td>Results, associate clicks with documents</td>
+<td>Mapped result ID</td>
+</tr>
+<tr>
+<td>facetsContainerClass</td>
+<td>Facets, mount groups</td>
+<td>Facet list</td>
+</tr>
+<tr>
+<td>selectedFacetsContainerClass</td>
+<td>Facets, mount selected items</td>
+<td>Fixed selection treatment</td>
+</tr>
+<tr>
+<td>filterByContainerClass</td>
+<td>Facets, mount mobile action</td>
+<td>Mobile filter action</td>
+</tr>
+<tr>
+<td>closeOverlayTriggerClasses</td>
+<td>Facets, dismiss mobile overlay</td>
+<td>Custom responsive panel</td>
+</tr>
+<tr>
+<td>showMoreButtonClass</td>
+<td>Facets, expand a group</td>
+<td>No expansion control in Build</td>
+</tr>
+<tr>
+<td>facetListTitleContainerClass</td>
+<td>Facets, identify group heading</td>
+<td>Field label</td>
+</tr>
+<tr>
+<td>facetListTitleContainerInner</td>
+<td>Facets, supply inner title markup</td>
+<td>Fixed label</td>
+</tr>
+<tr>
+<td>facetListContainerClass</td>
+<td>Facets, mount choices</td>
+<td>Group options</td>
+</tr>
+<tr>
+<td>inputCheckboxClass</td>
+<td>Facets, bind the checkbox</td>
+<td>Checkbox or custom choice</td>
+</tr>
+<tr>
+<td>checkTriggerClasses</td>
+<td>Facets, bind optional selection targets</td>
+<td>Fixed selection targets</td>
+</tr>
+<tr>
+<td>containerClass</td>
+<td>Facets, bind selected, clear or filter-by control</td>
+<td>Custom filter panel</td>
+</tr>
+<tr>
+<td>originalQueryClass</td>
+<td>Feedback, retry the original spelling</td>
+<td>Build integration gap</td>
+</tr>
+<tr>
+<td>previousButtonClass</td>
+<td>Pagination, go back one page</td>
+<td>Previous button</td>
+</tr>
+<tr>
+<td>nextButtonClass</td>
+<td>Pagination, advance one page</td>
+<td>Next button</td>
+</tr>
+<tr>
+<td>loadMoreButtonClass</td>
+<td>Pagination, append another batch</td>
+<td>Load more button</td>
+</tr>
+<tr>
+<td>relatedSearchesContainerClass</td>
+<td>Related Searches, mount the list</td>
+<td>Related suggestions</td>
+</tr>
+<tr>
+<td>relatedSearchContainerClass</td>
+<td>Related Searches, bind the suggestion</td>
+<td>Clickable term</td>
+</tr>
+<tr>
+<td>externalPromotionsContainerId</td>
+<td>External Promotions, mount returned items</td>
+<td>Promotion region</td>
+</tr>
+<tr>
+<td>selectId</td>
+<td>Sorting, bind the dropdown</td>
+<td>Sort selector</td>
+</tr>
+<tr>
+<td>locationInputId</td>
+<td>Location, bind the address input</td>
+<td><strong>Search near</strong></td>
+</tr>
+<tr>
+<td>radiusInputId</td>
+<td>Location, bind radius choice</td>
+<td><strong>Radius</strong></td>
+</tr>
+<tr>
+<td>currentLocationActionButtonId</td>
+<td>Location, bind current location</td>
+<td><strong>Use my location</strong></td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<h2 dir="auto">Local grouping and location checks</h2>
+<p dir="auto">In Build, open <strong>Features → Grouped results</strong> and choose <strong>Content type</strong>. The default is <strong>Off</strong>. <strong>Items per group</strong> controls the batch size within each group. Results with missing values appear under <strong>Other</strong>. Grouped results use <strong>Previous</strong> and <strong>Next</strong>. Turning grouping off restores the flat pagination preference.</p>
+<p dir="auto">On November 28, 2026, live Build at <code class="notranslate">c037174</code> used SearchLabPilot’s English <code class="notranslate">SearchLabBuild</code> profile to group the indexed <strong>campus</strong> results by <strong>Content type</strong>. With three items per group, Build displayed nine groups across three pages and matched the group headings and result URLs returned by the live profile on each page. The 37 URLs matched the flat Relevance results with each URL appearing once. Enter and Space moved between pages in both directions. Focus returned to the paging button when it was still available and moved to the page label at either end.</p>
+<p dir="auto">Manual place search is available in connected Build and the generated starters when the Search Profile publishes location support. The local fixture offers <strong>5 mi</strong>, <strong>15 mi</strong>, and <strong>Any distance</strong>, starting at <strong>15 mi</strong>. Applying a place narrows the results. Clearing it restores the full set and retains the radius. The design link and downloaded config can carry the radius. The place and coordinates stay out of those files.</p>
+<p dir="auto">To offer <strong>Use my location</strong>, open <strong>Features → Location search</strong> and enable <strong>Offer current location</strong>. The browser requests a position when the visitor activates the button. The current radius applies to the returned position. If permission is denied or the position is unavailable, the visitor can enter a place. <strong>Clear location</strong> restores the full set and retains the radius. The design saves the opt-in and the radius while the visitor’s coordinates stay in the current preview.</p>
+<p dir="auto">Run <code class="notranslate">node qa/regression/current-location.cjs</code> against a local Build preview to exercise keyboard activation, permission granted and denied, unavailable position, manual fallback, radius changes, and clearing in Build and all eight downloaded starters. The fixture uses the North Campus results. The signed-in Help Center embed passed the fixture check, and the published article delegates geolocation to the iframe. <a href="https://support.searchstax.com/hc/en-us/articles/50554556822925-Search-Lab-Pilot" rel="nofollow">Help Center pilot</a></p>
+<p dir="auto">With the local preview running, use <code class="notranslate">node qa/regression/group-location-smoke.cjs</code> for built-in, connected and profile-tab Build plus all eight JavaScript, React, Vue and Angular starters. Use <code class="notranslate">node qa/regression/location-search.cjs</code> for the published default, invalid-place response, shared radius and disabled profile. These runners supply their fixtures locally.</p>
+<p dir="auto">Before adding the test profile, the five English SearchLabPilot profiles returned 37 indexed <strong>campus</strong> matches and omitted Location metadata. Build kept the location controls hidden even when <strong>Offer current location</strong> was enabled.</p>
+<p dir="auto">On November 28, 2026, SearchLabPilot published <strong>Location</strong> and <strong>Distance Filter</strong> only on the English <code class="notranslate">SearchLabLocationTest</code> profile, with a default radius of <strong>15 miles</strong>. North Campus Clinic, South Campus Clinic, and Central County University Hospital received fictional coordinates in the shared index field <code class="notranslate">demo_campus_location_p</code>. The same 37 URLs and all other returned stored fields matched the baseline. Two adjacent Relevance results swapped positions. The coordinate values were written directly to the SearchLabPilot index and may need to be reapplied after a crawl refreshes those records. <a href="https://support.searchstax.com/hc/en-us/articles/40074440420749-Location" rel="nofollow">SearchStax Location configuration</a></p>
+<p dir="auto">In live Build at <code class="notranslate">c037174</code>, a temporary browser geocoder resolved <strong>North Campus Clinic</strong>. Enter applied the place and returned both campus clinics within <strong>15 miles</strong>. Changing the radius to <strong>5 miles</strong> left only North Campus Clinic. Space activated <strong>Use my location</strong> with a simulated device position at South Campus Clinic and returned only that clinic within <strong>5 miles</strong>. Enter activated <strong>Clear location</strong>, which restored all 37 matches, retained the <strong>5-mile</strong> selection, and returned focus to <strong>Search near</strong>. The result batches matched the live SearchLabPilot responses. The geocoder and simulated position ran only in the test browser.</p>
+<h2 dir="auto">Version differences and upgrade checks</h2>
+<p dir="auto">The local Build and ordinary JavaScript ZIP pin core 4.2.70, matching the ordinary React, Vue and Angular ZIPs. The profile-tab ZIPs use the shared Search Lab renderer in each framework shell. Check the ordinary widget integration and the profile-tab renderer separately. <a href="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.34/dist/@searchstax-inc/searchstudio-ux-js.d.ts" rel="nofollow">JS 4.2.34 declarations</a> · <a href="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.70/dist/@searchstax-inc/searchstudio-ux-js.d.ts" rel="nofollow">JS 4.2.70 declarations</a></p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>JS 4.2.34</th>
+<th>JS 4.2.70</th>
+<th>React 4.2.70</th>
+<th>Vue 4.2.70</th>
+<th>Angular 4.2.70</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>groupedBy</td>
+<td>Absent</td>
+<td>Declared</td>
+<td>Declared</td>
+<td>Declared</td>
+<td>Declared</td>
+</tr>
+<tr>
+<td>itemsPerGroup</td>
+<td>Absent</td>
+<td>Declared</td>
+<td>Declared</td>
+<td>Declared</td>
+<td>Declared</td>
+</tr>
+<tr>
+<td>linkTarget</td>
+<td>Absent</td>
+<td>Declared</td>
+<td>Declared</td>
+<td>Declared</td>
+<td>Declared</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p dir="auto">The Answer articles use <code class="notranslate">showShowMoreAfterWordCount</code> and some use <code class="notranslate">feedbackWidget</code>. The pinned declarations use <code class="notranslate">showMoreAfterWordCount</code> and <code class="notranslate">feedbackwidget</code>. Angular’s empty result input is <code class="notranslate">noResultsTemplate</code>. Verify these spellings against a functioning widget. The release notes date React and Vue Smart Answers support to 4.2.50. Location examples also mention geocoding URLs and keys. They are provider integration details for the geocoding callbacks. <a href="https://support.searchstax.com/hc/en-us/articles/48974997007885-Site-Search-Release-Notes-September-17-2026" rel="nofollow">September release notes</a></p>
+<p dir="auto">Before adding grouping, the upgrade-only build was compared with 4.2.34. Both versions passed the hosted recording and Improve check, pager placement and keyboard focus, native result-link activation, and the downloaded JavaScript spelling, paging, and result-link checks. Result-link checks included the ordinary starter’s opt-in click tracking.</p>
+<h2 dir="auto">Worked example and acceptance evidence</h2>
+<p dir="auto">The English SearchLabBuild profile was copied from SearchLabDemo’s Main Profile. Its published Results Fields map URL, title, description and the content-type ribbon. Only SearchLabBuild was selected when publishing hit highlighting. A read-only search for <strong>rehabilitation</strong> returned eight documents with highlighting enabled and <code class="notranslate">hl.snippets=3</code>. The same query on Main Profile, SearchLabAfter and SearchLabRanking returned highlighting off. The signed-in administration page showed Smart Answers off on SearchLabBuild. The English Related Searches setting applies across profiles. <a href="https://support.searchstax.com/hc/en-us/articles/40837318253197-Results-Fields" rel="nofollow">Results Fields</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40075178819213-Hit-Highlighting-Snippets" rel="nofollow">Hit-highlighting snippets</a></p>
+<p dir="auto">An example returned passage begins “Rehabilitation links mock room plans, adaptable furniture, and accessibility design materials.” The service marks “Rehabilitation”. Both Italic and Plain text retain the complete passage. For a field without a fragment, compare against its original returned value.</p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
+<thead>
+<tr>
+<th>Downloaded starter</th>
+<th>Ordinary export</th>
+<th>Profile-tab export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JavaScript</td>
+<td>Live query, exact description passages and italic style verified</td>
+<td>Same checks, then Main Profile with highlighting off</td>
+</tr>
+<tr>
+<td>React</td>
+<td>Live query, exact description passages and italic style verified</td>
+<td>Same checks, then Main Profile with highlighting off</td>
+</tr>
+<tr>
+<td>Vue</td>
+<td>Live query, exact description passages and italic style verified</td>
+<td>Same checks, then Main Profile with highlighting off</td>
+</tr>
+<tr>
+<td>Angular</td>
+<td>Live query, exact description passages and italic style verified</td>
+<td>Same checks, then Main Profile with highlighting off</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p dir="auto">These runs used five results per page. Three descriptions on the first page had a returned passage. Their complete text matched in all eight apps. Two other descriptions used the original field values returned as arrays by the API. The CSS download matched the stylesheet in each ZIP. The tabbed downloads used the documented connection setup with the isolated app. Future widget rows still need their listed examples exercised in running exports before being marked verified.</p>
+<p dir="auto">To repeat the comparison, select Italic and set the page size to five under Advanced Options. Download each starter from Get starter code. Use its README to run it locally and submit <strong>rehabilitation</strong>. Compare the first page against the Build preview, including the two results that show an original description. Enable profile tabs, select SearchLabBuild, and repeat with fresh downloads. For those exports, supply the app’s read-only connection in the downloaded project as described in its README, then switch to Main Profile. The saved design and share link contain the presentation settings.</p>
+<p dir="auto">The local regression suite includes <code class="notranslate">qa/regression/hit-highlighting.cjs</code>. It uses controlled responses to test all five presentations, a result without a fragment, off and unknown settings, contrast fallback, forced colors, reload, sharing, reset and undo. The existing profile tests exercise missing mappings, late metadata and switching.</p></main>
+</body>
+</html>
