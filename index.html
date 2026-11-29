@@ -1208,17 +1208,28 @@
           <div data-improve-lesson="facets" hidden>
             <div class="improve-workspace__action" data-improve-controls="facets" hidden>
               <h2 id="lab-facets-example" tabindex="-1">What if I only want to see providers?</h2>
-              <p>This lesson adds a content type filter to the visitor preview. Apply <strong>Providers</strong> to the same search and watch which results remain.</p>
-              <button class="lt-btn lt-btn--primary" type="button" data-improve-toggle>Apply Providers filter</button>
+              <p id="lab-facets-task">A visitor searches for <strong>campus flu clinic</strong> and gets several kinds of pages. Apply the <strong>Providers</strong> filter and compare which results remain.</p>
+              <button class="lt-btn lt-btn--primary" type="button" data-improve-toggle aria-describedby="lab-facets-task">Apply Providers filter</button>
               <fieldset class="improve-workspace__facet">
                 <legend>Filter by content type</legend>
                 <label><input type="checkbox" data-improve-provider> Providers</label>
               </fieldset>
             </div>
+            <p class="improve-preview__demo-note" data-improve-demo-note>The Providers filter applies to the lesson comparison. This search uses the demo app’s published settings.</p>
             <div class="promotions-lab__checklist-body improve-wrap-up__guidance" data-improve-own-site hidden>
-              <p>Try a broad search and look for a filter that narrows the list to what visitors came to find. The related Site Search setting is <strong>Faceting</strong>.</p>
-              <h3>Ask your search owner</h3>
-              <blockquote>“Could visitors filter [example search] by [content type or category] so they can find [what they’re looking for]?”</blockquote>
+              <div class="improve-own-site__paths">
+                <section>
+                  <h3>If you manage the SearchStax app</h3>
+                  <ol class="promotions-lab__steps">
+                    <li>In Site Search, select the app, language, and profile your site uses. In <strong>Preview</strong>, run a broad search and note which kinds of pages appear.</li>
+                    <li>Go to <strong>Configurations → Basic Configurations → Faceting</strong>. Check that an indexed field contains the categories visitors need, such as content type. A <strong>String</strong> field keeps multi-word category names together.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h3>If a teammate manages search</h3>
+                  <blockquote>“Could visitors filter [example search] by [content type or category] so they can find [what they’re looking for]?”</blockquote>
+                </section>
+              </div>
               <details class="search-lab__disclosure">
                 <summary id="lab-facets-own-app">Detailed Faceting setup</summary>
                 <div class="promotions-lab__checklist-body">
@@ -1275,7 +1286,7 @@
       <section class="search-lab__preview improve-preview" aria-label="Live search preview">
         <div class="improve-preview__toolbar">
           <strong data-preview-label>Recorded visitor preview</strong>
-          <strong data-browsing-label hidden>Live visitor search</strong>
+          <strong data-browsing-label hidden>Demo search</strong>
           <span data-improve-phase hidden></span>
         </div>
         <div class="search-lab__browser search-lab__site">

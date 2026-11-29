@@ -170,7 +170,7 @@ function setLessonApplied(button: HTMLButtonElement, applied: boolean) {
 }
 
 function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query: string, resultsId: string, demo: CustomerConnection,
-  { appliedProfile, comparisonTopic }: { appliedProfile?: string; comparisonTopic?: string } = {}) {
+  { appliedProfile, comparisonTopic }: { appliedProfile?: string; comparisonTopic: string }) {
   const sidebar = section.closest('.improve-workspace')!.querySelector<HTMLElement>('[data-improve-sidebar]')!;
   const chooser = sidebar.querySelector<HTMLFieldSetElement>('#lab-improve-scenario')!;
   const controls = section.querySelector<HTMLElement>('[data-improve-controls]')!;
@@ -198,21 +198,17 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
   const comparison = preview.querySelector<HTMLElement>('[data-lesson-comparison]')!;
   const beforeButton = comparison.querySelector<HTMLButtonElement>('[data-lesson-before]')!;
   const afterButton = comparison.querySelector<HTMLButtonElement>('[data-lesson-after]')!;
-  let startDemoSearch: HTMLButtonElement | undefined;
-  if (comparisonTopic) {
-    comparison.hidden = false;
-    comparison.setAttribute('aria-label', `Compare ${comparisonTopic} results`);
-    for (const button of [beforeButton, afterButton]) button.setAttribute('aria-controls', resultsId);
+  comparison.hidden = false;
+  comparison.setAttribute('aria-label', `Compare ${comparisonTopic} results`);
+  for (const button of [beforeButton, afterButton]) button.setAttribute('aria-controls', resultsId);
 
-    const searchMode = preview.querySelector<HTMLElement>('[data-lesson-search-mode]')!;
-    searchMode.querySelector('[data-lesson-query]')!.textContent = `“${query}”`;
-    searchMode.hidden = false;
-    searchMode.append(preview.querySelector('[data-visitor-return]')!);
-    startDemoSearch = searchMode.querySelector<HTMLButtonElement>('[data-visitor-start]')!;
-    preview.querySelector('[data-browsing-label]')!.textContent = 'Demo search';
-    const demoNote = section.querySelector('[data-improve-demo-note]');
-    if (demoNote) preview.querySelector('[data-visitor-form]')!.after(demoNote);
-  }
+  const searchMode = preview.querySelector<HTMLElement>('[data-lesson-search-mode]')!;
+  searchMode.querySelector('[data-lesson-query]')!.textContent = `“${query}”`;
+  searchMode.hidden = false;
+  searchMode.append(preview.querySelector('[data-visitor-return]')!);
+  const startDemoSearch = searchMode.querySelector<HTMLButtonElement>('[data-visitor-start]')!;
+  const demoNote = section.querySelector('[data-improve-demo-note]');
+  if (demoNote) preview.querySelector('[data-visitor-form]')!.after(demoNote);
   sidebar.append(controls);
   if (baselineNote) noteAnchor.append(baselineNote);
   const facet = controls.querySelector<HTMLFieldSetElement>('fieldset');
@@ -273,15 +269,13 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
   section.append(preview);
 
   const connection = () => appliedProfile && phase.hasAttribute('data-applied') ? { ...demo, profile: appliedProfile } : demo;
-  const visitor = setupVisitorSearch(preview, connection, query, () => {
-    section.dispatchEvent(new Event('lab:rerun-preset'));
-  }, (url, title, description) => {
+  const visitor = setupVisitorSearch(preview, connection, startDemoSearch, (url, title, description) => {
     const item = resultRow(url);
     item.link.textContent = demoResultTitle(title);
     item.description.textContent = demoResultText(description).replace(/<\/?(?:em|b|strong)>/gi, '');
     item.description.hidden = !item.description.textContent;
     return item.row;
-  }, startDemoSearch);
+  });
   toggle.addEventListener('click', () => {
     visitor.reset();
     setLessonApplied(toggle, !toggle.hasAttribute('data-applied'));
@@ -322,7 +316,6 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
   }
 
   function updateComparison(applied: boolean | undefined) {
-    if (comparison.hidden) return;
     beforeButton.disabled = afterButton.disabled = applied === undefined;
     beforeButton.setAttribute('aria-pressed', String(applied === false));
     afterButton.setAttribute('aria-pressed', String(applied === true));
@@ -345,7 +338,6 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
     appliedProfile: afterProfile,
     comparisonTopic: lesson === 'missing-page' ? 'Search Fields' : 'Ranking',
   });
-  preview.setAttribute('aria-label', 'Recorded search preview');
   preview.querySelector<HTMLElement>('.search-lab__preview-footnote')!.textContent =
     'Recorded response from Search Lab’s demo profile for the fictional Central County website.';
   preview.querySelector<HTMLElement>('[data-preview-label]')!.textContent = 'Recorded example';
@@ -606,10 +598,9 @@ function setupLiveLesson(section: HTMLElement, template: HTMLTemplateElement, le
   return { activate, stop };
 }
 
-function mountRecordedPreview(section: HTMLElement, template: HTMLTemplateElement, query: string, resultsId: string, source: string, demo: CustomerConnection, comparisonTopic?: string) {
+function mountRecordedPreview(section: HTMLElement, template: HTMLTemplateElement, query: string, resultsId: string, source: string, demo: CustomerConnection, comparisonTopic: string) {
   const mounted = mountPreview(section, template, query, resultsId, demo, { comparisonTopic });
   const { preview, phase, status } = mounted;
-  preview.setAttribute('aria-label', 'Recorded search preview');
   preview.querySelector('.search-lab__preview-footnote')!.textContent = source;
   preview.querySelector('[data-preview-label]')!.textContent = 'Recorded visitor preview';
   status.classList.add('search-lab__sr-only');
@@ -673,8 +664,8 @@ function setupRecordedSynonym(section: HTMLElement, template: HTMLTemplateElemen
 }
 
 function setupRecordedProviders(section: HTMLElement, template: HTMLTemplateElement, demo: CustomerConnection) {
-  const { preview, list, count, phase, status, toggle, next, setTakeaway, resetWrapUp } =
-    mountRecordedPreview(section, template, 'campus flu clinic', 'lab-provider-results', 'Selected results recorded from Search Lab’s demo profile.', demo);
+  const { preview, list, count, phase, status, toggle, next, beforeButton, afterButton, updateComparison, setTakeaway, resetWrapUp } =
+    mountRecordedPreview(section, template, 'campus flu clinic', 'lab-provider-results', 'Selected results recorded from Search Lab’s demo profile.', demo, 'Faceting');
   const context = preview.querySelector<HTMLElement>('[data-improve-context]')!;
   list.setAttribute('aria-label', 'Selected search results');
   const provider = preview.querySelector<HTMLInputElement>('[data-improve-provider]')!;
@@ -725,6 +716,7 @@ function setupRecordedProviders(section: HTMLElement, template: HTMLTemplateElem
     context.textContent = filtered ? 'Content type: Providers' : 'Across all content';
     count.textContent = filtered ? '8 provider matches · 2 shown' : '44 matches · 4 shown';
     setResultPhase(phase, filtered ? 'Change applied' : 'Before change');
+    updateComparison(filtered);
     status.textContent = filtered ? count.textContent + '. ' + detail + ' Search Lab note available.' : count.textContent + '.';
   }
 
@@ -733,8 +725,15 @@ function setupRecordedProviders(section: HTMLElement, template: HTMLTemplateElem
     resetWrapUp();
     render(false);
   });
-  section.addEventListener('lab:rerun-preset', () => render(false));
   toggle.addEventListener('click', () => render(true));
+  for (const button of [beforeButton, afterButton]) {
+    const applied = button === afterButton;
+    button.addEventListener('click', () => {
+      if (applied === toggle.hasAttribute('data-applied')) return;
+      setLessonApplied(toggle, applied);
+      render(false);
+    });
+  }
   motion.addEventListener('change', () => {
     if (!motion.matches || !exits.size) return;
     cancelExits();
