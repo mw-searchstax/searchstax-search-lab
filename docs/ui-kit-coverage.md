@@ -198,12 +198,12 @@ Smart Answers conversations are out of scope for Search Lab.
 
 | Export option | JavaScript | React | Vue | Angular |
 |---|---|---|---|---|
-| UI Kit starter | Verified with indexed data | Verified with indexed data | Verified with indexed data | Fixture-verified |
-| Starter with your design | Verified with indexed data | Verified with indexed data | Verified with indexed data | Fixture-verified |
+| UI Kit starter | Verified with indexed data | Verified with indexed data | Verified with indexed data | Verified with indexed data |
+| Starter with your design | Verified with indexed data | Verified with indexed data | Verified with indexed data | Verified with indexed data |
 
-On November 29, 2026, both export options for JavaScript, React, and Vue ran locally against SearchLabPilot’s English **SearchLabBuild** profile. The ZIPs came from live Build at `c3473d4` (JavaScript), `f6e72e4` (React), and `ae90e01` (Vue). In each starter, **campus** showed **1–5 of 37** and started with **North Campus Clinic**. Choosing **Location** under **Content type** showed **1–5 of 8**. Next showed **6–8 of 8**. Clearing the filter restored **1–5 of 37**. All six starters displayed the same result URLs in the same order on each checked page. Each framework’s check used eight live Search API requests.
+On November 29, 2026, both export options for all four frameworks ran locally against SearchLabPilot’s English **SearchLabBuild** profile. The ZIPs came from live Build at `c3473d4` (JavaScript), `f6e72e4` (React), `ae90e01` (Vue), and `a7f00c1` (Angular). In each starter, **campus** showed **1–5 of 37** and started with **North Campus Clinic**. Choosing **Location** under **Content type** showed **1–5 of 8**. Next showed **6–8 of 8**. Clearing the filter restored **1–5 of 37**. All eight starters displayed the same result URLs in the same order on each checked page. Each framework’s check used eight live Search API requests.
 
-In JavaScript, React, and Vue, both export options carried over **five results per page**, **five of the nine Content type choices visible before expansion**, and **result links that open in a new tab**.
+In all four frameworks, both export options carried over **five results per page**, **five of the nine Content type choices visible before expansion**, and **result links that open in a new tab**.
 
 | Design choice | UI Kit starter | Starter with your design |
 |---|---|---|
