@@ -198,12 +198,12 @@ Smart Answers conversations are out of scope for Search Lab.
 
 | Export option | JavaScript | React | Vue | Angular |
 |---|---|---|---|---|
-| UI Kit starter | Verified with indexed data | Fixture-verified | Fixture-verified | Fixture-verified |
-| Starter with your design | Verified with indexed data | Fixture-verified | Fixture-verified | Fixture-verified |
+| UI Kit starter | Verified with indexed data | Verified with indexed data | Fixture-verified | Fixture-verified |
+| Starter with your design | Verified with indexed data | Verified with indexed data | Fixture-verified | Fixture-verified |
 
-On November 29, 2026, both JavaScript ZIPs downloaded from live Build at `c3473d4` ran locally against SearchLabPilot’s English **SearchLabBuild** profile. In each starter, **campus** showed **1–5 of 37** and started with **North Campus Clinic**. Choosing **Location** under **Content type** showed **1–5 of 8**. Next showed **6–8 of 8**. Clearing the filter restored **1–5 of 37**. Both starters displayed the same result URLs in the same order on each checked page. The run used eight live Search API requests.
+On November 29, 2026, both JavaScript ZIPs and both React ZIPs ran locally against SearchLabPilot’s English **SearchLabBuild** profile. The JavaScript ZIPs came from live Build at `c3473d4` and the React ZIPs came from `f6e72e4`. In each starter, **campus** showed **1–5 of 37** and started with **North Campus Clinic**. Choosing **Location** under **Content type** showed **1–5 of 8**. Next showed **6–8 of 8**. Clearing the filter restored **1–5 of 37**. All four starters displayed the same result URLs in the same order on each checked page. Each framework’s check used eight live Search API requests.
 
-Both JavaScript exports carried over **five results per page**, **five of the nine Content type choices visible before expansion**, and **result links that open in a new tab**.
+In JavaScript and React, both export options carried over **five results per page**, **five of the nine Content type choices visible before expansion**, and **result links that open in a new tab**.
 
 | Design choice | UI Kit starter | Starter with your design |
 |---|---|---|
