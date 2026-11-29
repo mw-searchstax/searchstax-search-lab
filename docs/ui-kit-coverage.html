@@ -30,7 +30,7 @@
 <p dir="auto">On November 28, 2026, the <strong>Show sample thumbnails</strong> label and full-size checkbox fit their field in local Chrome at 851 and 1440 CSS pixels with 200% text and increased spacing. Space toggled the checkbox at both widths.</p>
 <p dir="auto">Start in Build with <strong>rehabilitation</strong>. Under <strong>Appearance → Hit highlighting</strong>, switch from Italic to Plain text and compare the passage. Then enable profile tabs under <strong>Features → Profiles and languages</strong> and switch from SearchLabBuild to Main Profile. The wording can change when the app stops returning the matched passage. Changing its visual style should preserve every word.</p>
 <p dir="auto">The ten widget families below follow the <a href="https://support.searchstax.com/hc/en-us/articles/40396499930381-Common-Widget-Configuration" rel="nofollow">Help Center catalog</a>. Each section links the four framework references. The final section covers the wrapper, hooks and the JavaScript upgrade. Each row states what a visitor can see today, what the designer can change or should be able to change, and what data makes that choice demonstrable.</p>
-<p dir="auto"><strong>Reading the starter columns.</strong> JS, React, Vue and Angular refer to the single-profile ZIPs under <strong>Starter with your design</strong>. <strong>Wired</strong> means the template or connection implements the listed behavior by inspection. <strong>Partial</strong> means the paths differ as described in the review notes. <strong>Fixed</strong> means a value or treatment is built in. <strong>Gap</strong> means the proposed choice still needs implementation. <strong>Setup</strong> means the integrator supplies an endpoint, setting, or callback. <strong>Upgrade</strong> means the pinned JS interface lacks the option. Runtime evidence is recorded separately below. A package declaration alone earns no runtime verification. The tabbed and language exports for all four frameworks use one shared custom renderer. <strong>UI Kit starter</strong> is a separate download that uses the kit’s default templates and theme and lists design choices that require custom work before download.</p>
+<p dir="auto"><strong>Reading the starter columns.</strong> JS, React, Vue and Angular refer to the single-profile ZIPs under <strong>Starter with your design</strong>. <strong>Wired</strong> means the template or connection implements the listed behavior by inspection. <strong>Partial</strong> means the paths differ as described in the review notes. <strong>Fixed</strong> means a value or treatment is built in. <strong>Gap</strong> means the proposed choice still needs implementation. <strong>Setup</strong> means the integrator supplies an endpoint, setting, or callback. <strong>Upgrade</strong> means the pinned JS interface lacks the option. Runtime evidence is recorded separately below. A package declaration alone earns no runtime verification. The tabbed and language exports for all four frameworks use one shared custom renderer. <strong>UI Kit starter</strong> is a separate download that uses the kit’s default templates and theme and lists design choices that require custom work before download. See <a href="#starter-export-verification">Starter export verification</a> for evidence by framework and export option.</p>
 <p dir="auto"><strong>Placing a control.</strong> Features controls how search behaves. Appearance controls layout, wording and styling. Each settings section in Features and Appearance indicates whether its choices use UI Kit settings, need Search App setup, or use CSS, a template, or custom code. Handoff means developer-owned configuration or a template callback. In the tables, “Native” means a widget property, “template” includes framework slots, “CSS” means presentation only, and “app” means published Site Search configuration. A prerequisite hint belongs beside its editor control. Entitlement, published configuration and returned content are separate checks.</p>
 <h2 dir="auto">Results and hit highlighting</h2>
 <p dir="auto"><a href="https://support.searchstax.com/hc/en-us/articles/40396449000205-JavaScript-Results-Widget" rel="nofollow">JavaScript reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396474354573-React-Results-Widget" rel="nofollow">React reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396900831373-Vue-Results-Widget" rel="nofollow">Vue reference</a> · <a href="https://support.searchstax.com/hc/en-us/articles/40396244803981-Angular-Results-Widget" rel="nofollow">Angular reference</a></p>
@@ -1230,8 +1230,65 @@
 </tr>
 </tbody>
 </table></div></markdown-accessiblity-table>
+<h3 id="starter-export-verification">Starter export verification</h3>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Starter export verification by framework"><table role="table">
+<thead>
+<tr>
+<th>Export option</th>
+<th>JavaScript</th>
+<th>React</th>
+<th>Vue</th>
+<th>Angular</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UI Kit starter</td>
+<td>Verified with indexed data</td>
+<td>Fixture-verified</td>
+<td>Fixture-verified</td>
+<td>Fixture-verified</td>
+</tr>
+<tr>
+<td>Starter with your design</td>
+<td>Verified with indexed data</td>
+<td>Fixture-verified</td>
+<td>Fixture-verified</td>
+<td>Fixture-verified</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p>On November 29, 2026, both JavaScript ZIPs downloaded from live Build at <code class="notranslate">c3473d4</code> ran locally against SearchLabPilot’s English <strong>SearchLabBuild</strong> profile. In each starter, <strong>campus</strong> showed <strong>1–5 of 37</strong> and started with <strong>North Campus Clinic</strong>. Choosing <strong>Location</strong> under <strong>Content type</strong> showed <strong>1–5 of 8</strong>. Next showed <strong>6–8 of 8</strong>. Clearing the filter restored <strong>1–5 of 37</strong>. Both starters displayed the same result URLs in the same order on each checked page. The run used eight live Search API requests.</p>
+<p>Both JavaScript exports carried over <strong>five results per page</strong>, <strong>five of the nine Content type choices visible before expansion</strong>, and <strong>result links that open in a new tab</strong>.</p>
+<markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Design choices by export option"><table role="table">
+<thead>
+<tr>
+<th>Design choice</th>
+<th>UI Kit starter</th>
+<th>Starter with your design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Result layout</td>
+<td>Default single-column layout</td>
+<td>Two-column cards at desktop width</td>
+</tr>
+<tr>
+<td>Search field label</td>
+<td>Default widget label</td>
+<td>Custom label, <strong>Search Central County campus</strong></td>
+</tr>
+<tr>
+<td>Pager placement</td>
+<td>One pager below results</td>
+<td>Synchronized pagers above and below results</td>
+</tr>
+</tbody>
+</table></div></markdown-accessiblity-table>
+<p>Build listed the card layout, custom search label, and synchronized pagers as custom work before the UI Kit starter download.</p>
 <h2 dir="auto">Shared styling and custom interactions</h2>
-<p dir="auto">The kits document three styling paths. Import the distributed theme, override selected CSS classes, or compile a custom theme from the SCSS source. The downloads use scoped Search Lab CSS to reproduce the saved design. A developer can adapt those selectors to other markup. <a href="https://support.searchstax.com/hc/en-us/articles/40396457923085-Common-Styling" rel="nofollow">Common styling</a></p>
+<p dir="auto">The kits document three styling paths. Import the distributed theme, override selected CSS classes, or compile a custom theme from the SCSS source. <strong>Starter with your design</strong> uses scoped Search Lab CSS to reproduce the saved design. A developer can adapt the Search Lab selectors to other markup. <strong>UI Kit starter</strong> uses the distributed theme. <a href="https://support.searchstax.com/hc/en-us/articles/40396457923085-Common-Styling" rel="nofollow">Common styling</a></p>
 <markdown-accessiblity-table><div class="table-scroll" tabindex="0" role="region" aria-label="Coverage table"><table role="table">
 <thead>
 <tr>
