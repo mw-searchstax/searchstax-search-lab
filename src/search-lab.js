@@ -226,10 +226,13 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   const codePanel = root.querySelector('#lab-code-panel');
   const starterOptions = codePanel.querySelector('.search-lab__starter-options');
   const starterDesignChoices = codePanel.querySelector('[data-starter-design-choices]');
+  const starterChoicesHeading = starterDesignChoices.querySelector('[data-starter-choices-heading]');
+  const starterChoicesHelp = starterDesignChoices.querySelector('[data-starter-choices-help]');
   const starterChoiceList = starterDesignChoices.querySelector('[data-kit-custom-work]');
   const starterStandardSettings = codePanel.querySelector('[data-kit-no-custom-work]');
   const starterServiceWork = codePanel.querySelector('[data-starter-service-work]');
   const starterSamples = codePanel.querySelector('[data-starter-samples]');
+  const starterSelection = codePanel.querySelector('[data-starter-selection]');
   var designFeedback = root.querySelector('[data-lab-design-feedback]');
   var resetButton = root.querySelector('[data-lab-reset]');
   var undoResetButton = root.querySelector('[data-lab-undo-reset]');
@@ -399,8 +402,8 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       : Boolean(featureConnection.answerEndpoint) && featureStatus(entitlements?.smartAnswers, profile?.smartAnswers) === 'On';
     relatedFeatureHint.hidden = configured && fixture;
     relatedFeatureHint.textContent = canPreviewRelated
-      ? 'This language has Related Searches enabled. Manage it in Site Search.'
-      : 'To preview related terms, use an enabled language and connect its Discovery endpoint and key.';
+      ? 'Related Searches is enabled for this language. You can manage it in Site Search.'
+      : 'To try related searches, connect a Search App that has Related Searches enabled for this language. Add its connection details under Preview with your Search App.';
     relatedToggle.closest('.search-lab__field').hidden = !configured || !fixture;
     relatedToggle.disabled = !fixture;
     relatedToggle.checked = configured && (!fixture || design.relatedPlacement !== 'off');
@@ -1725,6 +1728,13 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   }
   function updateStarterSummary() {
     const { designChoices, serviceSetup, usesSamples } = starterHandoffSummary(design);
+    const selected = starterOptions.querySelector('input:checked');
+    const standard = selected.value === 'kit';
+    starterSelection.textContent = document.getElementById(selected.getAttribute('aria-labelledby')).textContent;
+    starterChoicesHeading.textContent = standard ? 'Choices your developer can add' : 'Included with your design';
+    starterChoicesHelp.textContent = standard
+      ? 'To keep these design choices, your developer adds them to the standard project.'
+      : 'The project includes your choices below.';
     fillStarterList(starterChoiceList, designChoices);
     fillStarterList(starterServiceWork, serviceSetup);
     starterDesignChoices.hidden = !designChoices.length;
@@ -1734,6 +1744,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   }
   starterOptions.addEventListener('change', () => {
     codeFeedback.textContent = '';
+    updateStarterSummary();
   });
   const handoffButtons = [...root.querySelectorAll('.search-lab__handoff-actions button')];
   function setHandoffPanel(selected) {
@@ -1749,6 +1760,16 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       setHandoffPanel(button.getAttribute('aria-expanded') === 'true' ? null : button);
     });
   }
+  const starterButton = handoffButtons.find(button => button.getAttribute('aria-controls') === 'lab-code-panel');
+  const shareButton = handoffButtons.find(button => button.getAttribute('aria-controls') === 'lab-share-panel');
+  codePanel.querySelector('[data-starter-back]').addEventListener('click', () => {
+    setHandoffPanel(null);
+    starterButton.focus();
+  });
+  codePanel.querySelector('[data-starter-share]').addEventListener('click', () => {
+    setHandoffPanel(shareButton);
+    shareButton.focus();
+  });
   root.querySelector('[data-lab-local-share]').hidden = !localPreview;
   root.querySelectorAll('[data-lab-share]').forEach(function (button) {
     const field = button.parentElement.querySelector('.search-lab__share-url');

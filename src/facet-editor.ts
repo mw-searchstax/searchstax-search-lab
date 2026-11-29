@@ -12,6 +12,8 @@ export function setupFacetEditor(root: HTMLElement, context: () => Context, desi
   const earlier = root.querySelector<HTMLButtonElement>('#lab-facet-group-up')!;
   const later = root.querySelector<HTMLButtonElement>('#lab-facet-group-down')!;
   const reset = root.querySelector<HTMLButtonElement>('#lab-facet-group-reset')!;
+  const singleGroup = root.querySelector<HTMLElement>('#lab-facet-group-single')!;
+  const actions = root.querySelector<HTMLElement>('#lab-facet-group-actions')!;
   let previousScope: string;
   let signature = '';
 
@@ -35,14 +37,20 @@ export function setupFacetEditor(root: HTMLElement, context: () => Context, desi
     }
     editor.hidden = !choices.length;
     empty.hidden = Boolean(choices.length);
-    picker.closest<HTMLElement>('.search-lab__field')!.hidden = choices.length < 2;
+    const canReorder = choices.length > 1;
+    picker.closest<HTMLElement>('.search-lab__field')!.hidden = !canReorder;
+    singleGroup.hidden = choices.length !== 1;
     const field = choices.find(group => group.field === picker.value);
     caption.textContent = choices.length === 1 && field ? 'Show ' + field.label : 'Show this group';
     const index = visible.findIndex(group => group.field === picker.value);
     show.checked = index >= 0;
+    earlier.hidden = !canReorder;
+    later.hidden = !canReorder;
     earlier.disabled = index <= 0;
     later.disabled = index < 0 || index === visible.length - 1;
+    reset.hidden = !style;
     reset.disabled = !style;
+    actions.hidden = !canReorder && !style;
   }
 
   function save(scope: string, fields?: string[]) {
