@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
   <script defer id="searchstax-ui-kit" src="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.70/dist/@searchstax-inc/searchstudio-ux-js.iife.js"></script>
-  <script type="module" crossorigin src="./assets/index-BC8bL8vd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D2G_ma6j.css">
+  <script type="module" crossorigin src="./assets/index-CxInORhJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BHnBtAIp.css">
 </head>
 <body>
 <main
@@ -93,56 +93,73 @@
         </div>
         <div class="search-lab__handoff-panel" id="lab-code-panel" hidden>
           <div class="search-lab__code-group">
+            <div class="search-lab__starter-heading">
+              <h2>Get a starter project</h2>
+              <button type="button" class="search-lab__text-action" data-starter-back>Back to design</button>
+            </div>
+            <p>Both downloads are starting projects. Your developer connects the project to your Search App and adds it to your site.</p>
+            <p>Want feedback on the design? <button type="button" class="search-lab__text-action" data-starter-share>Share design for review</button></p>
             <fieldset class="search-lab__starter-options">
-              <legend>Choose a starting point</legend>
+              <legend>Choose what to include</legend>
               <div class="search-lab__starter-choices">
                 <label>
                   <input type="radio" name="lab-starter-mode" value="design" aria-labelledby="lab-design-starter-label" aria-describedby="lab-design-starter-help" checked>
-                  <span><strong id="lab-design-starter-label">Include my design</strong><span id="lab-design-starter-help">Keeps the layout, styling, and search choices you’ve made here.</span></span>
+                  <span><strong id="lab-design-starter-label">Include my design</strong><span id="lab-design-starter-help">Keep your layout and styles along with your search settings.</span></span>
                 </label>
                 <label>
                   <input type="radio" name="lab-starter-mode" value="kit" aria-labelledby="lab-kit-starter-label" aria-describedby="lab-kit-starter-help">
-                  <span><strong id="lab-kit-starter-label">Use standard SearchStax components</strong><span id="lab-kit-starter-help">Starts with the UI Kit’s standard look and supported search settings.</span></span>
+                  <span><strong id="lab-kit-starter-label">Use standard SearchStax components</strong><span id="lab-kit-starter-help">Start with the UI Kit’s default look. Keep supported settings like results per page.</span></span>
                 </label>
               </div>
             </fieldset>
-            <h2>What carries over</h2>
-            <p>Both starters keep settings such as results per page, filter choices, and where result links open.</p>
-            <div data-starter-design-choices hidden>
-              <p>The design starter includes the choices below. Your developer would add them to the standard starter.</p>
-              <ul data-kit-custom-work></ul>
-            </div>
-            <p data-kit-no-custom-work hidden>The standard starter can use its default layout and behavior with these settings.</p>
-            <p data-starter-samples hidden>Sample content is for trying the design. Your live site uses content from your Search App.</p>
-            <h2>Search App setup</h2>
-            <p>Your developer connects either project to your Search App and adds it to your site. Suggestions need Auto-Suggest set up in your app. For the standard starter, your developer adds and connects the Location, Related Searches, or Smart Answers components you need.</p>
-            <ul data-starter-service-work hidden></ul>
+            <p><a href="https://support.searchstax.com/hc/en-us/articles/38268252159501-Overview-of-UI-Integration-Options" target="_blank" rel="noopener" aria-label="Compare ways to add search (opens in a new tab)">Compare ways to add search <span aria-hidden="true">↗</span></a></p>
           </div>
-          <div class="search-lab__code-group">
-            <h2>For your developer</h2>
-            <p>Ask your developer which framework your site uses if you’re unsure which ZIP to download. The project’s README explains how to run it.</p>
-            <div class="search-lab__code-actions search-lab__starter-actions">
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="javascript">Download JavaScript ZIP</button>
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="react">Download React ZIP</button>
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="vue">Download Vue ZIP</button>
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="angular">Download Angular ZIP</button>
+          <div class="search-lab__starter-body">
+            <div class="search-lab__code-group">
+              <h3>What both projects include</h3>
+              <p>Both keep settings such as results per page, filter choices, and where result links open.</p>
+              <div data-starter-design-choices hidden>
+                <h3 data-starter-choices-heading>Included with your design</h3>
+                <p data-starter-choices-help>The project includes your choices below.</p>
+                <ul data-kit-custom-work></ul>
+              </div>
+              <p data-kit-no-custom-work hidden>The standard project uses its default layout and styles for this design.</p>
+              <p data-starter-samples hidden>Sample content is for trying the design. Your live site uses content from your Search App.</p>
+              <h3>Search App setup</h3>
+              <p>To show suggestions as you type, enable Auto-Suggest in your Search App.</p>
+              <p>In the standard project, your developer adds and connects the components for Location, Related Searches, or Smart Answers if you use them.</p>
+              <ul data-starter-service-work hidden></ul>
             </div>
-            <p class="search-lab__feedback" role="status" data-lab-code-feedback></p>
-            <h3>Design stylesheet</h3>
-            <p>Use these styles with the project that includes your design or adapt them for an existing search page.</p>
-            <div class="search-lab__code-actions">
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-copy-css>Copy CSS</button>
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-css>Download CSS</button>
+            <div class="search-lab__code-group">
+              <h3>For your developer</h3>
+              <p id="lab-starter-selection">You selected <strong data-starter-selection>Include my design</strong>.</p>
+              <p>Ask your developer which download works with your site. Each ZIP includes instructions for running the project.</p>
+              <div class="search-lab__code-actions search-lab__starter-actions">
+                <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="javascript" aria-describedby="lab-starter-selection">Download JavaScript ZIP</button>
+                <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="react" aria-describedby="lab-starter-selection">Download React ZIP</button>
+                <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="vue" aria-describedby="lab-starter-selection">Download Vue ZIP</button>
+                <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="angular" aria-describedby="lab-starter-selection">Download Angular ZIP</button>
+              </div>
+              <p class="search-lab__feedback" role="status" data-lab-code-feedback></p>
+              <p><a href="https://support.searchstax.com/hc/en-us/articles/38268290895117-Developing-a-Search-UI-with-UI-Kits" target="_blank" rel="noopener" aria-label="Set up a UI Kit (opens in a new tab)">Set up a UI Kit <span aria-hidden="true">↗</span></a></p>
+              <h3>Design stylesheet</h3>
+              <p>Use these styles with the project that includes your design or adapt them for an existing search page.</p>
+              <div class="search-lab__code-actions">
+                <button type="button" class="lt-btn lt-btn--secondary" data-lab-copy-css>Copy CSS</button>
+                <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-css>Download CSS</button>
+              </div>
+              <p class="search-lab__feedback" role="status" data-lab-css-feedback></p>
+              <p><a href="https://support.searchstax.com/hc/en-us/articles/40396457923085-Common-Styling" target="_blank" rel="noopener" aria-label="Style a UI Kit search page (opens in a new tab)">Style a UI Kit search page <span aria-hidden="true">↗</span></a></p>
             </div>
-            <p class="search-lab__feedback" role="status" data-lab-css-feedback></p>
           </div>
         </div>
         <div class="search-lab__handoff-panel" id="lab-connect-panel" hidden>
           <form data-customer-connect autocomplete="off">
-            <p>Use a read-only token for a Search App you’re allowed to preview. The connection lasts until you leave Design. Shared links carry your design settings. Starter downloads include your selected profile, language, and verified feature settings. Add your app’s endpoints and read-only credentials after extracting the ZIP.</p>
+            <p>Connect a Search App to preview your site’s results. The connection lasts until you leave Design. Shared links carry your design settings. Your developer adds the app’s connection details after downloading the project.</p>
             <fieldset class="search-lab__field">
               <legend>Required to connect</legend>
-              <p id="lab-customer-credentials-help">In Site Search, open your Search App and go to <strong>App Settings → All APIs → Search &amp; Indexing</strong> for the Select endpoint and a Read Only token. You can also paste a Select request URL that includes a model or language to fill in those settings.</p>
+              <p id="lab-customer-credentials-help">In Site Search, open your Search App. Go to <strong>App Settings → All APIs → Search &amp; Indexing</strong>. Copy the search URL (Select endpoint) and a Read Only token. If you paste a search URL with a profile or language, Search Lab fills in those settings.</p>
+              <p><a href="https://support.searchstax.com/hc/en-us/articles/40243554096141-Search-API" target="_blank" rel="noopener" aria-label="Find your search endpoint and read-only token (opens in a new tab)">Find your search endpoint and read-only token <span aria-hidden="true">↗</span></a></p>
               <div class="search-lab__field search-lab__text-field">
                 <label for="lab-customer-endpoint">Search API Select endpoint</label>
                 <input id="lab-customer-endpoint" type="url" required placeholder="https://…/emselect" aria-describedby="lab-customer-credentials-help">
@@ -265,7 +282,8 @@
                       <span class="search-lab__setting-source">Standard UI Kit settings</span>
                     </span>
                   </summary>
-                  <p class="search-lab__editor-note">Your Search App supplies the filter groups. Both starters keep how you choose, order, and display those groups.</p>
+                  <p class="search-lab__editor-note">Your Search App supplies the filter groups. Choose which groups to show and in what order. Both starter projects keep those choices.</p>
+                  <p class="search-lab__editor-note"><a href="https://support.searchstax.com/hc/en-us/articles/40836775695117-Faceting" target="_blank" rel="noopener" aria-label="Set up filter groups (opens in a new tab)">Set up filter groups <span aria-hidden="true">↗</span></a></p>
                   <div class="search-lab__field search-lab__field--inline">
                     <label for="lab-filters">Show filters</label>
                     <input id="lab-filters" type="checkbox" checked>
@@ -275,17 +293,18 @@
                       <legend>Filter groups</legend>
                       <div id="lab-facet-group-editor" hidden>
                         <div class="search-lab__field">
-                          <label class="search-lab__sr-only" for="lab-facet-group">Filter group</label>
+                          <label for="lab-facet-group">Filter group</label>
                           <select id="lab-facet-group"></select>
                         </div>
                         <div class="search-lab__field search-lab__field--inline">
                           <label for="lab-facet-group-show">Show this group</label>
                           <input type="checkbox" id="lab-facet-group-show">
                         </div>
-                        <div class="search-lab__actions">
+                        <p id="lab-facet-group-single" hidden>This preview has one filter group. You can reorder groups when there are two or more.</p>
+                        <div class="search-lab__actions" id="lab-facet-group-actions">
                           <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-up">Move earlier</button>
                           <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-down">Move later</button>
-                          <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-reset">Use profile defaults</button>
+                          <button class="lt-btn lt-btn--secondary" type="button" id="lab-facet-group-reset">Reset filter groups</button>
                         </div>
                       </div>
                       <p id="lab-facet-group-empty">The current results don’t include filter groups.</p>
@@ -293,14 +312,14 @@
                     <div class="search-lab__field">
                       <label for="lab-facet-mode">Match selected filter values</label>
                       <select id="lab-facet-mode">
-                        <option value="or">Any selected value (OR)</option>
-                        <option value="and">All selected values (AND)</option>
+                        <option value="or">Match any selected value</option>
+                        <option value="and">Match all selected values</option>
                         <option value="tabs">One value per group</option>
                         <option value="showUnavailable">Show unavailable values</option>
                       </select>
                     </div>
                     <div class="search-lab__field">
-                      <label for="lab-facet-desktop">Values before Show more on desktop</label>
+                      <label for="lab-facet-desktop">Filter choices shown on desktop</label>
                       <select id="lab-facet-desktop">
                         <option value="3">3</option>
                         <option value="5">5</option>
@@ -309,13 +328,14 @@
                       </select>
                     </div>
                     <div class="search-lab__field">
-                      <label for="lab-facet-mobile">Values before Show more on mobile</label>
+                      <label for="lab-facet-mobile">Filter choices shown on mobile</label>
                       <select id="lab-facet-mobile">
                         <option value="3">3</option>
                         <option value="5">5</option>
                         <option value="10">10</option>
                         <option value="20">20</option>
                       </select>
+                      <p>Visitors can select <strong>Show more</strong> to see the rest.</p>
                     </div>
                   </div>
                   <button type="button" class="search-lab__placement-link" data-placement-target="lab-filter-placement">Change filter placement</button>
@@ -370,7 +390,7 @@
                   <div class="search-lab__field">
                     <label for="lab-grouped-by">Group results by</label>
                     <select id="lab-grouped-by">
-                      <option value="">Off</option>
+                      <option value="">No grouping</option>
                       <option value="demo_content_type_s">Content type</option>
                     </select>
                   </div>
