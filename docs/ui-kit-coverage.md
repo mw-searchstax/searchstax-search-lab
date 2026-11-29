@@ -8,12 +8,6 @@ In Build, open **Appearance → Result cards** to show and size the sample thumb
 
 On November 28, 2026, the **Show sample thumbnails** label and full-size checkbox fit their field in local Chrome at 851 and 1440 CSS pixels with 200% text and increased spacing. Space toggled the checkbox at both widths.
 
-| Open live-data check | Test setup |
-|---|---|
-| Grouped results | Use a published profile with a groupable Content type field and enough indexed results for multiple pages. |
-| Location search | Use a location-enabled profile with indexed coordinates to check radius filtering. Connect a browser geocoder for manual place entry. |
-| URL sort order | Run **campus** against a profile that publishes both page-address sorts and compare the results in Relevance, A–Z, and Z–A order. |
-
 Start in Build with **rehabilitation**. Under **Appearance → Hit highlighting**, switch from Italic to Plain text and compare the passage. Then enable profile tabs in Advanced Options and switch from SearchLabBuild to Main Profile. The wording can change when the app stops returning the matched passage. Changing its visual style should preserve every word.
 
 The ten widget families below follow the [Help Center catalog](https://support.searchstax.com/hc/en-us/articles/40396499930381-Common-Widget-Configuration). Each section links the four framework references. The final section covers the wrapper, hooks and the JavaScript upgrade. Each row states what a visitor can see today, what the designer can change or should be able to change, and what data makes that choice demonstrable.
@@ -290,6 +284,8 @@ Build reads the active profile’s published sort names and labels from its sear
 
 Local browser QA used a 37-result fixture based on the published sort labels and the three first-result titles above. The preview and all twelve starter configurations (three starting sorts in four frameworks) showed the configured label and placement and returned the expected first page for every order. SearchLabDemo reached its monthly request limit before a full live browser check.
 
+On November 28, 2026, live Build at `c037174` verified all 37 **campus** results on SearchLabPilot’s English `SearchLabBuild` profile. Relevance, **Page address (A–Z)**, and **Page address (Z–A)** each showed **1–20** and **21–37**. Every displayed URL matched the live Select response, all three orders contained the same 37 unique URLs, and A–Z and Z–A were exact reverses across the page boundary. Relevance started with **North Campus Clinic**. A–Z started with **Central County University Health**, and Z–A started with **Sleep Health Center**. The check used six live requests.
+
 ## Template bindings for the developer handoff
 
 Each row is a distinct replacement point. Keep the kit template by default when building a new native integration. The Build column identifies the current equivalent and the user-facing row above supplies its design defaults and app prerequisites. Custom templates own the accessible controls, result IDs and callbacks inside them. These are package bindings for implementation review. Runtime verification applies only to the behaviors recorded below.
@@ -355,6 +351,8 @@ The JavaScript template objects also expose markup bindings. They belong in the 
 
 In Build, open **Features → Grouped results** and choose **Content type**. The default is **Off**. **Items per group** controls the batch size within each group. Results with missing values appear under **Other**. Grouped results use **Previous** and **Next**. Turning grouping off restores the flat pagination preference.
 
+On November 28, 2026, live Build at `c037174` used SearchLabPilot’s English `SearchLabBuild` profile to group the indexed **campus** results by **Content type**. With three items per group, Build displayed nine groups across three pages and matched the group headings and result URLs returned by the live profile on each page. The 37 URLs matched the flat Relevance results with each URL appearing once. Enter and Space moved between pages in both directions. Focus returned to the paging button when it was still available and moved to the page label at either end.
+
 Manual place search is available in connected Build and the generated starters when the Search Profile publishes location support. The local fixture offers **5 mi**, **15 mi**, and **Any distance**, starting at **15 mi**. Applying a place narrows the results. Clearing it restores the full set and retains the radius. The design link and downloaded config can carry the radius. The place and coordinates stay out of those files.
 
 To offer **Use my location**, open **Features → Location search** and enable **Offer current location**. The browser requests a position when the visitor activates the button. The current radius applies to the returned position. If permission is denied or the position is unavailable, the visitor can enter a place. **Clear location** restores the full set and retains the radius. The design saves the opt-in and the radius while the visitor’s coordinates stay in the current preview.
@@ -362,6 +360,12 @@ To offer **Use my location**, open **Features → Location search** and enable *
 Run `node qa/regression/current-location.cjs` against a local Build preview to exercise keyboard activation, permission granted and denied, unavailable position, manual fallback, radius changes, and clearing in Build and all eight downloaded starters. The fixture uses the North Campus results. The signed-in Help Center embed passed the fixture check, and the published article delegates geolocation to the iframe. [Help Center pilot](https://support.searchstax.com/hc/en-us/articles/50554556822925-Search-Lab-Pilot)
 
 With the local preview running, use `node qa/regression/group-location-smoke.cjs` for built-in, connected and profile-tab Build plus all eight JavaScript, React, Vue and Angular starters. Use `node qa/regression/location-search.cjs` for the published default, invalid-place response, shared radius and disabled profile. These runners supply their fixtures locally.
+
+Before adding the test profile, the five English SearchLabPilot profiles returned 37 indexed **campus** matches and omitted Location metadata. Build kept the location controls hidden even when **Offer current location** was enabled.
+
+On November 28, 2026, SearchLabPilot published **Location** and **Distance Filter** only on the English `SearchLabLocationTest` profile, with a default radius of **15 miles**. North Campus Clinic, South Campus Clinic, and Central County University Hospital received fictional coordinates in the shared index field `demo_campus_location_p`. The same 37 URLs and all other returned stored fields matched the baseline. Two adjacent Relevance results swapped positions. The coordinate values were written directly to the SearchLabPilot index and may need to be reapplied after a crawl refreshes those records. [SearchStax Location configuration](https://support.searchstax.com/hc/en-us/articles/40074440420749-Location)
+
+In live Build at `c037174`, a temporary browser geocoder resolved **North Campus Clinic**. Enter applied the place and returned both campus clinics within **15 miles**. Changing the radius to **5 miles** left only North Campus Clinic. Space activated **Use my location** with a simulated device position at South Campus Clinic and returned only that clinic within **5 miles**. Enter activated **Clear location**, which restored all 37 matches, retained the **5-mile** selection, and returned focus to **Search near**. The result batches matched the live SearchLabPilot responses. The geocoder and simulated position ran only in the test browser.
 
 ## Version differences and upgrade checks
 
