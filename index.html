@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
   <script defer id="searchstax-ui-kit" src="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.70/dist/@searchstax-inc/searchstudio-ux-js.iife.js"></script>
-  <script type="module" crossorigin src="./assets/index-CqBTMwdV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-3JdlL8KI.css">
+  <script type="module" crossorigin src="./assets/index-C21YtVXc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CkkXICzi.css">
 </head>
 <body>
 <main
@@ -1165,18 +1165,28 @@
           <div data-improve-lesson="synonyms" hidden>
             <div class="improve-workspace__action" data-improve-controls="synonyms" hidden>
               <h2 id="lab-synonyms" tabindex="-1">Can visitors find the ENT department?</h2>
-              <p>A visitor searches for “ENT” to find the ear, nose, and throat department. In <strong>Synonyms</strong>, connect what visitors type to the words on the page.</p>
+              <p id="lab-synonym-task">A visitor searches for <strong>ENT</strong> to find the ear, nose, and throat department. Add a one-way synonym, then compare the results for the same search.</p>
               <p class="improve-workspace__term-pair" id="lab-synonym-term-pair"><strong>ENT <span aria-hidden="true">→</span><span class="search-lab__sr-only"> leads to </span> Otolaryngology</strong></p>
-              <button class="lt-btn lt-btn--primary" type="button" data-improve-toggle aria-describedby="lab-synonym-term-pair">Add a synonym</button>
+              <button class="lt-btn lt-btn--primary" type="button" data-improve-toggle aria-describedby="lab-synonym-task lab-synonym-term-pair">Add a synonym</button>
             </div>
+            <p class="improve-preview__demo-note" data-improve-demo-note>This search uses the demo app’s published settings. Use the lesson comparison to see the effect of the one-way synonym.</p>
             <div class="promotions-lab__checklist-body improve-wrap-up__guidance" data-improve-own-site hidden>
-              <p>Try an abbreviation your visitors use. Compare it with the words on the page you expected to find. The related Site Search setting is <strong>Synonyms</strong>.</p>
-              <h3>Ask your search owner</h3>
-              <blockquote>“Could we connect [visitor’s term] to [wording on the page] so that search finds [page URL]?”</blockquote>
+              <div class="improve-own-site__paths">
+                <section>
+                  <h3>If you manage the SearchStax app</h3>
+                  <ol class="promotions-lab__steps">
+                    <li>In Site Search, select the app, language, and profile your site uses. Run the visitor’s exact search in <strong>Preview</strong>.</li>
+                    <li>If the page is missing, search for the words the page uses. If those words find the page, go to <strong>Optimizations → Synonyms</strong>. Check that the one-way rule goes from the visitor’s term in <strong>Word</strong> to the wording on the page in <strong>Synonym to</strong>.</li>
+                  </ol>
+                </section>
+                <section>
+                  <h3>If a teammate manages search</h3>
+                  <blockquote>“Could we connect [visitor’s term] to [wording on the page] so that search finds [page URL]?”</blockquote>
+                </section>
+              </div>
               <details class="search-lab__disclosure">
                 <summary id="lab-synonyms-own-app">Detailed Synonyms setup</summary>
                 <div class="promotions-lab__checklist-body">
-                  <p>In <strong>Optimizations → Synonyms</strong>, the visitor’s abbreviation goes in <strong>Word</strong> and the wording on the page goes in <strong>Synonym to</strong>. Use the one-way arrow to connect them.</p>
                   <ol class="promotions-lab__steps">
                     <li><strong>Choose where to test.</strong> Use a Sandbox or staging App that serves no live searches. Confirm the App and language with your team. The Search Profiles in that language share the App’s synonym dictionary.</li>
                     <li><strong>Record your baseline.</strong> In <strong>Preview</strong>, select that App, language, and the profile you want to check. Search for the visitor’s term, the term on the page, and an unrelated phrase. Note the result count, the first result, and where the target page appears. Confirm the target page is indexed and its wording is in a tokenized full-text Search Field.</li>
@@ -1261,8 +1271,8 @@
             </nav>
           </div>
           <div class="search-lab__site-content">
-            <div class="improve-preview__search-mode" data-search-fields-mode hidden>
-              <p>Lesson query <strong>“travel vaccinations”</strong></p>
+            <div class="improve-preview__search-mode" data-lesson-search-mode hidden>
+              <p>Lesson query <strong data-lesson-query></strong></p>
               <button type="button" class="improve-preview__return" data-visitor-start>Try another demo search</button>
             </div>
             <form class="improve-preview__search" data-visitor-form role="search" aria-label="Central County">
@@ -1274,9 +1284,9 @@
               <div class="improve-preview__summary">
                 <h3 tabindex="-1" data-improve-count>Search results</h3>
                 <span data-improve-context>Across all content</span>
-                <div class="improve-preview__comparison" role="group" aria-label="Compare Search Fields results" data-search-fields-comparison hidden>
-                  <button class="lt-btn lt-btn--secondary" type="button" data-search-fields-before aria-pressed="false" disabled>Before</button>
-                  <button class="lt-btn lt-btn--secondary" type="button" data-search-fields-after aria-pressed="false" disabled>After</button>
+                <div class="improve-preview__comparison" role="group" data-lesson-comparison hidden>
+                  <button class="lt-btn lt-btn--secondary" type="button" data-lesson-before aria-pressed="false" disabled>Before</button>
+                  <button class="lt-btn lt-btn--secondary" type="button" data-lesson-after aria-pressed="false" disabled>After</button>
                 </div>
               </div>
               <div data-improve-facet></div>
