@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
   <script defer id="searchstax-ui-kit" src="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.70/dist/@searchstax-inc/searchstudio-ux-js.iife.js"></script>
-  <script type="module" crossorigin src="./assets/index-CXvJQckY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B3JX1OE1.css">
+  <script type="module" crossorigin src="./assets/index-CIzdPvr_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-hBbuqrps.css">
 </head>
 <body>
 <main
@@ -57,7 +57,7 @@
         <div class="search-lab__design-heading">
           <div>
             <h1 id="lab-design" tabindex="-1">Design a Search Page</h1>
-            <p>Set how search works in <strong>Features</strong>, then adjust layout and styling in <strong>Appearance</strong>. Check <strong>UI Kit</strong> to see what your developer can use as-is and where this design needs custom work.<span class="search-lab__narrow-design-help"> Use <strong>Edit</strong> to change settings and <strong>Preview</strong> to try them.</span></p>
+            <p>Set how search works in <strong>Features</strong>, then adjust layout and styling in <strong>Appearance</strong>.<span class="search-lab__narrow-design-help"> Use <strong>Edit</strong> to change settings and <strong>Preview</strong> to try them.</span></p>
           </div>
           <div class="search-lab__design-reset">
             <div class="search-lab__actions">
@@ -92,25 +92,36 @@
         </div>
         <div class="search-lab__handoff-panel" id="lab-code-panel" hidden>
           <div class="search-lab__code-group">
-            <h2>Stylesheet</h2>
-            <p>Choose CSS if your developer already has a search page and needs the styles. The selectors match the starter markup.</p>
-            <div class="search-lab__code-actions">
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-copy-css>Copy CSS</button>
-              <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-css>Download CSS</button>
+            <fieldset class="search-lab__starter-options">
+              <legend>Starter project</legend>
+              <label><input type="radio" name="lab-starter-mode" value="design" aria-describedby="lab-design-starter-help" checked> Starter with your design</label>
+              <label><input type="radio" name="lab-starter-mode" value="kit" aria-describedby="lab-kit-starter-intro"> UI Kit starter</label>
+            </fieldset>
+            <p id="lab-design-starter-help">Includes your Search Lab layout, styling, and behavior. Each ZIP has setup steps for your framework.</p>
+            <div id="lab-kit-starter-help" hidden>
+              <p id="lab-kit-starter-intro">Uses the UI Kit’s default widgets and theme. Supported settings for the search box, filters, sorting visibility, results, and pagination carry over.</p>
+              <h2>Custom work for this design</h2>
+              <ul data-kit-custom-work></ul>
+              <p data-kit-no-custom-work hidden>Your current settings don’t add custom work to this starter.</p>
+              <p>Add the corresponding widget and Search App setup if you need Location, Related Searches, or Smart Answers. Autosuggest needs your app’s suggester endpoint.</p>
             </div>
-            <p class="search-lab__feedback" role="status" data-lab-css-feedback></p>
-          </div>
-          <div class="search-lab__code-group">
-            <h2>Starter projects</h2>
-            <p>For a working example, choose the <strong>JavaScript ZIP</strong>. If your team uses React, Vue, or Angular, choose that ZIP. Send one ZIP to your developer. It includes your search layout, styles, and a <code>README.md</code> with setup steps.</p>
             <div class="search-lab__code-actions search-lab__starter-actions">
               <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="javascript">Download JavaScript ZIP</button>
               <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="react">Download React ZIP</button>
               <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="vue">Download Vue ZIP</button>
               <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="angular">Download Angular ZIP</button>
             </div>
+            <p class="search-lab__feedback" role="status" data-lab-code-feedback></p>
           </div>
-          <p class="search-lab__feedback" role="status" data-lab-code-feedback></p>
+          <div class="search-lab__code-group">
+            <h2>Stylesheet</h2>
+            <p>Use these styles with the starter that includes your design, or adapt them for an existing search page.</p>
+            <div class="search-lab__code-actions">
+              <button type="button" class="lt-btn lt-btn--secondary" data-lab-copy-css>Copy CSS</button>
+              <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-css>Download CSS</button>
+            </div>
+            <p class="search-lab__feedback" role="status" data-lab-css-feedback></p>
+          </div>
         </div>
         <div class="search-lab__handoff-panel" id="lab-connect-panel" hidden>
           <form data-customer-connect autocomplete="off">
@@ -194,13 +205,17 @@
             <div class="search-lab__editor-tabs" role="tablist" aria-label="Design settings">
               <button type="button" id="lab-features-tab" role="tab" aria-selected="true" aria-controls="lab-more-settings">Features</button>
               <button type="button" id="lab-appearance-tab" role="tab" aria-selected="false" aria-controls="lab-appearance-panel" tabindex="-1">Appearance</button>
-              <button type="button" id="lab-kit-tab" role="tab" aria-selected="false" aria-controls="lab-kit-panel" tabindex="-1">UI Kit</button>
             </div>
             <div id="lab-more-settings" role="tabpanel" aria-labelledby="lab-features-tab" tabindex="0">
               <div class="search-lab__editor-group">
                 <h2 class="search-lab__editor-heading">Search behavior</h2>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Search box</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Search box</span>
+                      <span class="search-lab__setting-source">UI Kit setting</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field" data-lab-fictional-only>
                     <div class="search-lab__field--inline">
                       <label for="lab-suggestions">Suggest terms as visitors type</label>
@@ -214,7 +229,13 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure" id="lab-spelling">
-                  <summary><span class="search-lab__disclosure-label">Spelling</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Spelling</span>
+                      <span class="search-lab__setting-source">Search App / API</span>
+                    </span>
+                  </summary>
+                  <p class="search-lab__editor-note">The Search App supplies the default. Use the Search API to override it.</p>
                   <div class="search-lab__field">
                     <label for="lab-autocorrect">Spelling correction</label>
                     <select id="lab-autocorrect">
@@ -225,7 +246,13 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure" id="lab-filter-settings">
-                  <summary><span class="search-lab__disclosure-label">Filters</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Filters</span>
+                      <span class="search-lab__setting-source">UI Kit settings</span>
+                    </span>
+                  </summary>
+                  <p class="search-lab__editor-note">Use widget settings to choose and order filter groups, match selected values, and set how many values to show.</p>
                   <div class="search-lab__field search-lab__field--inline">
                     <label for="lab-filters">Show filters</label>
                     <input id="lab-filters" type="checkbox" checked>
@@ -281,7 +308,13 @@
                   <button type="button" class="search-lab__placement-link" data-placement-target="lab-filter-placement">Change filter placement</button>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Sort options</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Sort options</span>
+                      <span class="search-lab__setting-source">UI Kit + custom</span>
+                    </span>
+                  </summary>
+                  <p class="search-lab__editor-note">The sort widget shows published options. Set the starting sort in the first search request.</p>
                   <div class="search-lab__field search-lab__field--inline">
                     <label for="lab-sorting">Show sort options</label>
                     <input id="lab-sorting" type="checkbox" checked>
@@ -293,7 +326,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Pagination</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Pagination</span>
+                      <span class="search-lab__setting-source">UI Kit settings</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field">
                     <label for="lab-pagination-mode">How visitors see more results</label>
                     <select id="lab-pagination-mode">
@@ -310,7 +348,12 @@
                   <button type="button" class="search-lab__placement-link" data-placement-target="lab-load-more-text" data-load-more-text-field hidden>Edit Load more button text</button>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Grouped results</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Grouped results</span>
+                      <span class="search-lab__setting-source">UI Kit settings</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field">
                     <label for="lab-grouped-by">Group results by</label>
                     <select id="lab-grouped-by">
@@ -330,7 +373,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure" id="lab-result-links">
-                  <summary><span class="search-lab__disclosure-label">Result links</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Result links</span>
+                      <span class="search-lab__setting-source">UI Kit setting</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field">
                     <label for="lab-result-link-target">Open result links in</label>
                     <select id="lab-result-link-target">
@@ -341,16 +389,27 @@
                 </details>
               </div>
               <div class="search-lab__editor-group">
-                <h2 class="search-lab__editor-heading">Optional features</h2>
+                <h2 class="search-lab__editor-heading">Navigation and search services</h2>
                 <details class="search-lab__disclosure" id="lab-advanced">
-                  <summary><span class="search-lab__disclosure-label">Profiles and languages</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Profiles and languages</span>
+                      <span class="search-lab__setting-source">Custom code</span>
+                    </span>
+                  </summary>
+                  <p class="search-lab__editor-note">Add tabs or a picker to your page and send the selected profile and language with each search.</p>
                   <div class="search-lab__field search-lab__field--inline"><label for="lab-profile-tabs">Show profile tabs</label><input type="checkbox" id="lab-profile-tabs"></div>
                   <fieldset class="search-lab__field" data-profile-choices hidden><legend>Profiles to include as tabs</legend><div></div></fieldset>
                   <p class="search-lab__editor-note" data-profile-catalog-status></p>
                   <div class="search-lab__field search-lab__field--inline"><label for="lab-language-picker">Show language picker</label><input type="checkbox" id="lab-language-picker"></div>
                 </details>
                 <details class="search-lab__disclosure" id="lab-location-settings">
-                  <summary><span class="search-lab__disclosure-label">Location search</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Location search</span>
+                      <span class="search-lab__setting-source">UI Kit + setup</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field search-lab__field--inline">
                     <label for="lab-current-location">Offer current location</label>
                     <input id="lab-current-location" type="checkbox" aria-describedby="lab-current-location-help">
@@ -358,7 +417,12 @@
                   <p id="lab-current-location-help" class="search-lab__help">Requires a location-enabled Search Profile. Visitors choose whether to share their location. Manual place entry also needs a geocoder.</p>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Related searches</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Related searches</span>
+                      <span class="search-lab__setting-source">UI Kit + setup</span>
+                    </span>
+                  </summary>
                   <p class="search-lab__editor-note" data-related-feature-hint></p>
                   <div class="search-lab__field search-lab__field--inline">
                     <label for="lab-related-toggle">Show related searches</label>
@@ -367,7 +431,13 @@
                   <button type="button" class="search-lab__placement-link" data-placement-target="lab-related-placement">Change related search placement</button>
                 </details>
                 <details class="search-lab__disclosure" id="lab-answer-feedback">
-                  <summary><span class="search-lab__disclosure-label">Smart Answers</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Smart Answers</span>
+                      <span class="search-lab__setting-source">UI Kit + custom</span>
+                    </span>
+                  </summary>
+                  <p class="search-lab__editor-note">Set the Show more threshold in the answer widget. Build’s feedback controls use a custom vote handler.</p>
                   <div class="search-lab__field search-lab__field--inline">
                     <label for="lab-show-answer-feedback">Show answer feedback</label>
                     <input id="lab-show-answer-feedback" type="checkbox" aria-describedby="lab-answer-feedback-help">
@@ -380,7 +450,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure" data-lab-fictional-only>
-                  <summary><span class="search-lab__disclosure-label">Preview samples</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Preview samples</span>
+                      <span class="search-lab__setting-source">Preview only</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field">
                     <label for="lab-sample-promotions">Sample promotions</label>
                     <select id="lab-sample-promotions" aria-describedby="lab-sample-promotions-help">
@@ -402,7 +477,12 @@
               <div class="search-lab__editor-group">
                 <h2 class="search-lab__editor-heading">Page design</h2>
                 <details class="search-lab__disclosure" open data-default-open>
-                  <summary><span class="search-lab__disclosure-label">Layout</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Layout</span>
+                      <span class="search-lab__setting-source">CSS or template</span>
+                    </span>
+                  </summary>
                   <fieldset class="search-lab__field">
                     <legend>Results layout</legend>
                     <div class="search-lab__layout-options">
@@ -428,7 +508,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure" open data-default-open>
-                  <summary><span class="search-lab__disclosure-label">Page style</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Page style</span>
+                      <span class="search-lab__setting-source">CSS</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__quick-fields">
                     <div class="search-lab__field search-lab__field--inline">
                       <label for="lab-accent">Accent color</label>
@@ -467,7 +552,13 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Filter and pager placement</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Filter and pager placement</span>
+                      <span class="search-lab__setting-source">CSS + custom</span>
+                    </span>
+                  </summary>
+                  <p class="search-lab__editor-note">Use layout styles to position filters and the pager. Showing a pager in both places also needs shared page state.</p>
                   <div class="search-lab__field">
                     <label for="lab-filter-placement">Desktop filter placement</label>
                     <select id="lab-filter-placement" aria-describedby="lab-filter-placement-help"><option value="sidebar">Sidebar</option><option value="top">Above results</option></select>
@@ -493,7 +584,12 @@
               <div class="search-lab__editor-group">
                 <h2 class="search-lab__editor-heading">Search and results</h2>
                 <details class="search-lab__disclosure" id="lab-suggestion-appearance">
-                  <summary><span class="search-lab__disclosure-label">Search box style</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Search box style</span>
+                      <span class="search-lab__setting-source">CSS or template</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field search-lab__text-field">
                     <label for="lab-field-text">Search field text</label>
                     <input id="lab-field-text" type="text" value="Search the website" aria-describedby="lab-field-text-help">
@@ -519,7 +615,12 @@
                   </fieldset>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Result cards</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Result cards</span>
+                      <span class="search-lab__setting-source">CSS or template</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field search-lab__field--inline" data-lab-fictional-only>
                     <label for="lab-descriptions">Show result descriptions</label>
                     <input id="lab-descriptions" type="checkbox" checked>
@@ -574,7 +675,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Hit highlighting</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Hit highlighting</span>
+                      <span class="search-lab__setting-source">CSS</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field">
                     <label for="lab-hit-style">Matched text</label>
                     <select id="lab-hit-style" aria-describedby="lab-hit-hint">
@@ -597,7 +703,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure" data-sort-setting>
-                  <summary><span class="search-lab__disclosure-label">Sorting</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Sorting</span>
+                      <span class="search-lab__setting-source">CSS or template</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field search-lab__text-field">
                     <label for="lab-sort-label">Sort label</label>
                     <input id="lab-sort-label" type="text" value="Sort by">
@@ -608,7 +719,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Result summary and messages</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Result summary and messages</span>
+                      <span class="search-lab__setting-source">Template</span>
+                    </span>
+                  </summary>
                   <div class="search-lab__field">
                     <label for="lab-summary-mode">Result summary</label>
                     <select id="lab-summary-mode"><option value="count">Result count</option><option value="range">Visible range</option></select>
@@ -634,7 +750,12 @@
               <div class="search-lab__editor-group">
                 <h2 class="search-lab__editor-heading">Optional content</h2>
                 <details class="search-lab__disclosure" id="lab-related-appearance">
-                  <summary><span class="search-lab__disclosure-label">Related searches</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Related searches</span>
+                      <span class="search-lab__setting-source">CSS or template</span>
+                    </span>
+                  </summary>
                   <p class="search-lab__disclosure-label" data-related-appearance-hint>Connect a Search App with Related Searches to preview these styles.</p>
                   <div class="search-lab__field search-lab__text-field">
                     <label for="lab-related-heading">Heading</label>
@@ -662,7 +783,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure" id="lab-answer-appearance">
-                  <summary><span class="search-lab__disclosure-label">Smart Answers</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Smart Answers</span>
+                      <span class="search-lab__setting-source">CSS or template</span>
+                    </span>
+                  </summary>
                   <p class="search-lab__disclosure-label" data-answer-appearance-hint>Connect a Search App with Smart Answers to preview these styles.</p>
                   <div class="search-lab__field search-lab__text-field">
                     <label for="lab-answer-heading">Heading</label>
@@ -684,7 +810,12 @@
                   </div>
                 </details>
                 <details class="search-lab__disclosure">
-                  <summary><span class="search-lab__disclosure-label">Promotion appearance</span></summary>
+                  <summary>
+                    <span class="search-lab__disclosure-heading">
+                      <span class="search-lab__disclosure-label">Promotion appearance</span>
+                      <span class="search-lab__setting-source">CSS or template</span>
+                    </span>
+                  </summary>
                   <p data-promotion-hint>Search with a published promotion trigger to see these styles.</p>
                   <div class="search-lab__field search-lab__text-field">
                     <label for="lab-promo-badge">Indexed badge text</label>
@@ -707,33 +838,6 @@
                     <select id="lab-banner-placement"><option value="above">Above results</option><option value="below">Below results</option></select>
                   </div>
                 </details>
-              </div>
-            </div>
-            <div id="lab-kit-panel" role="tabpanel" aria-labelledby="lab-kit-tab" tabindex="0" hidden>
-              <div class="search-lab__kit-guide">
-                <section aria-labelledby="lab-kit-native">
-                  <h2 id="lab-kit-native">Built into the UI Kits</h2>
-                  <p>Start with the input, results, filters, sorting, and pagination widgets. The kits also provide feedback, location, related searches, promotions, and answer widgets.</p>
-                  <ul>
-                    <li>Results and paging · page size, grouping, link targets, and Load more</li>
-                    <li>Filters · group selection and matching modes</li>
-                    <li>Input and answers · suggestion minimum and Show more threshold</li>
-                  </ul>
-                  <p>Check your framework and version for availability.</p>
-                </section>
-                <section aria-labelledby="lab-kit-app">
-                  <h2 id="lab-kit-app">Set up in Site Search</h2>
-                  <p>Your Search App supplies result fields, highlighting, filters, sort orders, spelling, and promotion rules. Suggestions, Location, Related Searches, and Smart Answers need the service and published settings for the selected app, language, or profile.</p>
-                </section>
-                <section aria-labelledby="lab-kit-style">
-                  <h2 id="lab-kit-style">Customize with templates and CSS</h2>
-                  <p>Use styles or templates for branding, list and card layouts, labels, spacing, control placement, and the look of suggestions, promotions, and answers. Card metadata labels and ordering also use the result template.</p>
-                </section>
-                <section aria-labelledby="lab-kit-custom">
-                  <h2 id="lab-kit-custom">Add interaction or integration code</h2>
-                  <p>Build adds profile tabs, a language picker, and synchronized pagers above and below results. Custom facet ordering can use a widget hook. Location needs a geocoder for typed places and browser permission for current location. Build’s answer votes use a tracking connection.</p>
-                </section>
-                <a href="https://support.searchstax.com/hc/en-us/articles/40396499930381-Common-Widget-Configuration">Compare widgets by framework</a>
               </div>
             </div>
           </section>
