@@ -20,8 +20,10 @@ async function runCase(browser, lesson, scenario, steps, check) {
     });
     await page.goto(baseURL);
     await page.getByRole('link', { name: 'Start improving' }).click();
-    const choose = page.getByRole('radio', { name: new RegExp('^' + lesson.name + ' ·') });
-    await choose.check();
+    const openLesson = () => lesson === ranking
+      ? page.goto(baseURL + '#lab-flu-clinic-order')
+      : page.getByRole('radio', { name: new RegExp('^' + lesson.name + ' ·') }).check();
+    await openLesson();
     const sidebar = page.locator('[data-improve-controls="' + lesson.id + '"]');
     const action = sidebar.getByRole('button', {
       name: lesson === ranking ? 'Give title matches more weight' : 'Include Service name', exact: true,
@@ -66,7 +68,7 @@ async function runCase(browser, lesson, scenario, steps, check) {
       console.log(JSON.stringify({ lesson: lesson.name, scenario, width, bounds, ...evidence }));
       return evidence.requests.at(-1);
     }
-    await check({ page, lesson, choose, action, retry, diagnostics, original, result, titles, expectError, sidebar });
+    await check({ page, lesson, openLesson, action, retry, diagnostics, original, result, titles, expectError, sidebar });
     console.log(JSON.stringify({ lesson: lesson.name, scenario, outcome: 'passed', ...(await diagnostics.snapshot()) }));
   } catch (error) {
     console.error(JSON.stringify({ lesson: lesson.name, scenario, ...(await diagnostics.snapshot()) }));
@@ -115,7 +117,7 @@ async function changeTimeout({ action, retry, diagnostics, original, result, tit
   }
 }
 
-async function repeatFailure({ page, choose, retry, original, diagnostics, expectError }) {
+async function repeatFailure({ page, openLesson, retry, original, diagnostics, expectError }) {
   // Exercise the same failure-reporting path used by the ordinary onboarding QA.
   await assert.rejects(diagnostics.waitFor(original), error =>
     error.message.includes(initialError) && error.message.includes('"httpStatus":503'));
@@ -129,7 +131,7 @@ async function repeatFailure({ page, choose, retry, original, diagnostics, expec
   assert.equal(await retry.isVisible(), false);
   await page.getByRole('button', { name: 'Add a synonym' }).click();
   await page.getByText('Otolaryngology', { exact: true }).waitFor();
-  await choose.check();
+  await openLesson();
   await diagnostics.waitFor(original);
 }
 

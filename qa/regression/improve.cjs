@@ -1,5 +1,6 @@
 const { assert, baseURL, chromium, firefox, webkit } = require('./runtime.cjs');
 const { observeLesson, searchFields, ranking } = require('./live-lesson-diagnostics.cjs');
+const { isSearchTraffic } = require('./search-traffic.cjs');
 
 const engineName = process.env.QA_BROWSER || 'chromium';
 const engines = { chromium, firefox, webkit };
@@ -25,6 +26,87 @@ async function chooseAnotherLesson(page) {
   await button.first().click();
 }
 
+async function runRecordedRanking(page) {
+  const requests = [];
+  const isSearch = url => isSearchTraffic(url) || url.pathname.endsWith('/__search-lab-recorded-search');
+  await page.route(isSearch, route => {
+    requests.push(new URL(route.request().url()).pathname);
+    return route.abort();
+  });
+  try {
+    const demo = page.getByRole('group', { name: 'Demo site', exact: true });
+    await demo.getByRole('radio', { name: 'Ranking · Order results' }).check();
+    const preview = page.getByRole('region', { name: 'Ranking preview' });
+    const table = preview.getByRole('table');
+    const summary = preview.getByRole('status');
+    const providers = preview.getByRole('checkbox', { name: 'Providers' });
+    const view = preview.getByRole('combobox', { name: 'Results to show' });
+    const boost = page.getByRole('spinbutton', { name: 'Preview boost' });
+    const submit = page.getByRole('button', { name: 'Preview results' });
+    const rows = () => table.locator('tbody tr').evaluateAll(items =>
+      items.map(row => Array.from(row.cells, cell => cell.textContent)));
+
+    async function submitAndCheckSummary(expected) {
+      await submit.evaluate(button => button.scrollIntoView({ block: 'end', behavior: 'instant' }));
+      const before = await page.evaluate(() => scrollY);
+      await submit.click();
+      assert.equal(await summary.innerText(), expected);
+      const after = await summary.evaluate(element => {
+        const { top, bottom } = element.getBoundingClientRect();
+        return { top, bottom, height: innerHeight, scroll: scrollY, stacked: innerWidth <= 850 };
+      });
+      if (after.stacked) {
+        assert.ok(after.scroll > before, 'Submitting the boost should scroll to the summary on a phone');
+        assert.ok(after.top >= 0 && after.bottom <= after.height, 'The summary should fit inside the phone viewport');
+      } else {
+        assert.equal(after.scroll, before, 'Submitting the boost should preserve the desktop scroll position');
+      }
+    }
+
+    assert.match(await boost.evaluate(input => document.getElementById(input.getAttribute('aria-describedby')).textContent),
+      /At 1\.5×, matches in Title get 50% more weight than at 1×/);
+    assert.equal(await summary.innerText(), '5 of 44 results moved');
+    assert.deepEqual(await rows(), [
+      ['Children’s Clinic', '7', '3', 'Up 4'],
+      ['Central County Locations', '3', '4', 'Down 1'],
+      ['Women’s Health', '4', '5', 'Down 1'],
+      ['Endocrinology', '5', '6', 'Down 1'],
+      ['Dermatology', '6', '7', 'Down 1'],
+    ]);
+    await view.selectOption('top');
+    assert.equal((await rows()).length, 10);
+    assert.deepEqual((await rows()).slice(0, 2), [
+      ['North Campus Clinic', '1', '1', 'Same'], ['South Campus Clinic', '2', '2', 'Same'],
+    ]);
+    await view.selectOption('moved');
+    await providers.press('Space');
+    assert.equal(await summary.innerText(), '0 of 8 results moved');
+    assert.equal(await view.isVisible(), false);
+    assert.deepEqual(await rows(), [
+      'Tessa Rowan', 'Mara Ellison', 'Miles Tavish', 'Nolan Vey', 'Soren Hale', 'Niko Maren', 'Iris Bellan', 'Dorian Weller',
+    ].map((name, index) => [name, String(index + 1), String(index + 1), 'Same']));
+    await submitAndCheckSummary('0 of 8 results moved');
+    await providers.press('Space');
+    assert.equal(await summary.innerText(), '5 of 44 results moved');
+    assert.equal(await view.inputValue(), 'moved');
+
+    await boost.fill('2');
+    await boost.press('Enter');
+    assert.match(await summary.innerText(), /no recording for a 2×/);
+    assert.equal(await table.isVisible(), false);
+    await boost.fill('1');
+    await boost.press('Enter');
+    assert.equal(await summary.innerText(), '0 of 44 results moved');
+    await boost.fill('1.5');
+    await submitAndCheckSummary('5 of 44 results moved');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert.ok(overflow <= 1, 'Ranking preview overflows the viewport: ' + overflow);
+    assert.deepEqual(requests, [], 'The recorded Ranking preview must not request a search');
+  } finally {
+    await page.unroute(isSearch);
+  }
+}
+
 async function runImprove(page) {
   await page.goto(baseURL + '#lab-improve', { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'Improve What People Find' }).waitFor();
@@ -32,6 +114,7 @@ async function runImprove(page) {
   assert.equal(await page.getByRole('radio', { name: /Synonyms/ }).count(), 1);
   assert.equal(await page.getByRole('radio', { name: /Ranking/ }).count(), 1);
   assert.equal(await page.getByRole('radio', { name: /Faceting/ }).count(), 1);
+  await runRecordedRanking(page);
 
   const fields = observeLesson(page, searchFields);
   await choose(page, 'Search Fields · Match text');
@@ -62,7 +145,7 @@ async function runImprove(page) {
   await page.getByText('0 results', { exact: false }).waitFor();
 
   const order = observeLesson(page, ranking);
-  await choose(page, 'Ranking · Order results');
+  await page.goto(baseURL + '#lab-flu-clinic-order', { waitUntil: 'domcontentloaded' });
   await order.waitFor(page.getByText('Top 5 of 44 results', { exact: true }));
   await page.getByRole('button', { name: 'Give title matches more weight', exact: true }).click();
   await order.waitFor(page.getByText('Same five results, new order.', { exact: false }));

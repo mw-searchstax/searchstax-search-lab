@@ -1,7 +1,7 @@
 import { lessonStartEvent } from './lesson-progress';
 
 type LabView = 'home' | 'design' | 'improve' | 'find-page' | 'promotions' | 'promotion-checklist' | 'examples' | 'spell-check' | 'ranking-guide' | 'data-filters';
-export type ImproveScenario = 'missing-page' | 'synonyms' | 'flu-clinic-order' | 'facets';
+export type ImproveScenario = 'missing-page' | 'synonyms' | 'demo-ranking' | 'flu-clinic-order' | 'facets';
 
 export function improveScenarioForHash(hash: string): ImproveScenario | undefined {
   switch (hash) {
@@ -11,6 +11,7 @@ export function improveScenarioForHash(hash: string): ImproveScenario | undefine
     case '#lab-missing-page-steps': return 'missing-page';
     case '#lab-synonyms': return 'synonyms';
     case '#lab-facets-example': return 'facets';
+    case '#lab-demo-ranking': return 'demo-ranking';
     case '#lab-flu-clinic-order':
     case '#lab-clinic-promotion': return 'flu-clinic-order';
   }

@@ -1,5 +1,6 @@
 import { searchCustomerApp, type CustomerConnection, type CustomerPage } from './customer-search';
 import { demoResultText, demoResultTitle } from './demo-content.js';
+import { setupDemoRanking } from './improve-ranking';
 import { setupVisitorSearch } from './improve-visitor-search';
 import { recordedConnection } from './recorded-searches';
 import { lessonStartEvent } from './lesson-progress';
@@ -186,7 +187,7 @@ function mountPreview(section: HTMLElement, template: HTMLTemplateElement, query
   const ownSiteToggle = next.querySelector<HTMLButtonElement>('[data-improve-own-site-toggle]')!;
   const chooseScenario = next.querySelector<HTMLButtonElement>('[data-improve-choose]')!;
   chooseScenario.addEventListener('click', () => {
-    chooser.querySelector<HTMLInputElement>('input:checked')?.focus({ preventScroll: true });
+    (chooser.querySelector<HTMLInputElement>('input:checked') ?? chooser.querySelector<HTMLInputElement>('input'))?.focus({ preventScroll: true });
     chooser.scrollIntoView({ block: 'center' });
   });
   const list = preview.querySelector<HTMLOListElement>('[data-improve-results]')!;
@@ -751,7 +752,8 @@ export function setupImprovePreview(root: HTMLElement, demo: CustomerConnection,
   const panel = (id: ImproveScenario) => root.querySelector<HTMLElement>(`[data-improve-lesson="${id}"]`)!;
   const travel = setupLiveLesson(panel('missing-page'), template, 'missing-page', demo, fieldsAfter);
   const ranking = setupLiveLesson(panel('flu-clinic-order'), template, 'flu-clinic-order', demo, rankingAfter);
-  const live = { 'missing-page': travel, 'flu-clinic-order': ranking, synonyms: undefined, facets: undefined };
+  const live: Partial<Record<ImproveScenario, typeof travel>> = { 'missing-page': travel, 'flu-clinic-order': ranking };
+  setupDemoRanking(panel('demo-ranking'), root.querySelector<HTMLFormElement>('[data-improve-controls="demo-ranking"]')!);
   setupRecordedSynonym(panel('synonyms'), template, demo);
   setupRecordedProviders(panel('facets'), template, demo);
   let selected: ImproveScenario | undefined;
@@ -772,9 +774,9 @@ export function setupImprovePreview(root: HTMLElement, demo: CustomerConnection,
   }
 
   chooser.addEventListener('change', event => {
-    if (!(event.target instanceof HTMLInputElement)) return;
+    if (!(event.target instanceof HTMLInputElement) || !event.target.matches('input[name="improve-lesson"]:checked')) return;
     const scenario = event.target.value as ImproveScenario;
-    if (!Object.hasOwn(live, scenario) || scenario === selected) return;
+    if (scenario === selected) return;
     if (window.location.hash !== '#lab-improve') window.history.replaceState(window.history.state, '', '#lab-improve');
     selectScenario(scenario);
   });
