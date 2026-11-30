@@ -160,6 +160,14 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   const currentLocationInput = root.querySelector('#lab-current-location');
   const itemsPerGroupInput = root.querySelector('#lab-items-per-group');
   var pageSizeInput = root.querySelector('#lab-page-size');
+  const firstEditGuide = root.querySelector('[data-lab-first-edit]');
+  const previewChange = root.querySelector('[data-lab-preview-change]');
+  let waitingForPageSizePreview = false;
+  function showPreviewChange(message) {
+    waitingForPageSizePreview = false;
+    if (previewChange.textContent !== message) previewChange.textContent = message;
+  }
+  root.querySelector('#lab-design-controls').addEventListener('input', () => showPreviewChange(''));
   var scenarioInput = root.querySelector('#lab-scenario');
   var facetsPanel = root.querySelector('[data-lab-facets-panel]');
   var facets = root.querySelector('#lab-facets');
@@ -383,6 +391,9 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     const connected = Boolean(customerPreview?.active);
     const fixture = !connected && design.previewSource === 'fictional';
     const builtIn = !connected && !fixture && experiencePanel.hidden;
+    firstEditGuide.hidden = root.dataset.labView !== 'design' || !builtIn || recordedSearchMode() !== 'recorded' ||
+      design.resultsPerPage !== DEFAULT_DESIGN.resultsPerPage || design.paginationMode !== 'paged' || Boolean(design.groupedBy) ||
+      Boolean(builtInSummary && (builtInSummary.query !== designQuery || builtInSummary.total <= 5));
     sourcePicker.value = design.previewSource;
     sourcePicker.closest('[data-preview-source-field]').hidden = connected || !localPreview;
     const profile = builtIn ? builtInApp.settings : selectedSettings?.profile;
@@ -546,6 +557,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   languageToggle.addEventListener('change', changeNavigation);
   root.querySelector('[data-exp-disconnect]').addEventListener('click', () => customerPreview.disconnect());
   var customerPreview = setupCustomerPreview(root, function () { return design; }, function (query) {
+    showPreviewChange('');
     var connected = query !== null;
     visitorSort = undefined;
     if (connected) {
@@ -1210,6 +1222,9 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     const displayed = loadMore ? resultPages.collect(start, grouped) : grouped;
     builtInSummary = { total, start: loadMore ? 0 : start, visible: displayed.length, query: response.responseHeader.params.q, notice, grouped: Boolean(batch) };
     updateBuiltInSummary();
+    if (waitingForPageSizePreview && !start && !loadMore && !batch && displayed.length) {
+      showPreviewChange(`${displayed.length} of ${total} results on the first page.`);
+    }
     if (experiencePanel.hidden && !customerPreview.active) syncFeatureControls();
     renderPromotionBanners(externalPromotion, promotionEntries(response.externalLinks), design.promotionHeading, 'en');
     return displayed;
@@ -1354,6 +1369,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     input.addEventListener('change', function () {
       if (isLayout(input.value)) design.layout = input.value;
       updateDesign();
+      showPreviewChange(design.layout === 'cards' ? 'Results layout set to Cards.' : 'Results layout set to List.');
     });
   });
   facetOptions.addEventListener('change', event => {
@@ -1472,6 +1488,9 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   pageSizeInput.addEventListener('change', function () {
     design.resultsPerPage = readPageSize(pageSizeInput.value);
     updateDesign();
+    showPreviewChange(`Results per page set to ${design.resultsPerPage}.`);
+    waitingForPageSizePreview = experiencePanel.hidden && !customerPreview.active &&
+      !design.groupedBy && design.paginationMode === 'paged' && Boolean(search?.dataLayer.searchObject.query);
     refreshSearchOptions();
   });
   Object.keys(textInputs).forEach(function (key) {
@@ -1650,8 +1669,10 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     });
   });
   function visitorSearchIntent() {
+    showPreviewChange('');
     if (customerPreview.active || design.previewSource === 'fictional') return;
     useLiveRecordedSearches(recordedSearchCanGoLive(config.searchURL, config.searchAuth));
+    if (recordedSearchMode() !== 'recorded') firstEditGuide.hidden = true;
     const profile = experiencePanel.hidden ? builtInApp.profile : selectedSettings?.profile?.profile;
     const label = recordedSearchMode() === 'recorded' ? 'Recorded example' : root.dataset.searchAppName;
     sourceLabel.textContent = [label, profile].filter(Boolean).join(' · ');
@@ -1694,6 +1715,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     if (!queryInput.value.trim()) queryInput.focus();
   });
   sampleButton.addEventListener('click', function () {
+    showPreviewChange('');
     useLiveRecordedSearches(false);
     runSearch(sampleQuery(), true);
     syncFeatureControls();
@@ -1780,7 +1802,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     codeFeedback.textContent = '';
     updateStarterSummary();
   });
-  const handoffButtons = [...root.querySelectorAll('.search-lab__handoff-actions button')];
+  const handoffButtons = [...root.querySelectorAll('.search-lab__handoff > button')];
   function setHandoffPanel(selected) {
     for (const control of handoffButtons) {
       const expanded = control === selected;
@@ -1834,6 +1856,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       : 'Use Download CSS to save your stylesheet.';
   });
   resetButton.addEventListener('click', function () {
+    showPreviewChange('');
     const current = search?.dataLayer.searchObject;
     const previous = designBeforeReset ?? {
       design: { ...design },
@@ -1864,6 +1887,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   });
   undoResetButton.addEventListener('click', function () {
     if (!designBeforeReset) return;
+    showPreviewChange('');
     const { design: previousDesign, preview, profileSearch, connectedOrder } = designBeforeReset;
     design = previousDesign;
     visitorSort = preview?.order;
@@ -1887,7 +1911,10 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   const showDesignPreview = setupLabNavigation(root, function (view, hash) {
     // A live query is scoped to the current Build action. Leaving Build must
     // restore recorded mode so fixed Improve lessons cannot inherit it.
-    if (view !== 'design') useLiveRecordedSearches(false);
+    if (view !== 'design') {
+      showPreviewChange('');
+      useLiveRecordedSearches(false);
+    }
     updateExperienceMode();
     showImprovePreview(view, hash);
     showDataFilters(view === 'data-filters');

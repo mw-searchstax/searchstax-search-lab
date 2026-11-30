@@ -91,15 +91,17 @@ export function setupLabNavigation(root: HTMLElement, activate: (view: LabView, 
     });
   });
 
-  for (const link of controls.querySelectorAll<HTMLButtonElement>('[data-placement-target]')) {
+  for (const link of root.querySelectorAll<HTMLButtonElement>('[data-placement-target]')) {
     link.addEventListener('click', () => {
       const field = document.getElementById(link.dataset.placementTarget!)!;
       const panel = field.closest('[role=tabpanel]')?.id;
       const tab = editorTabs.find(candidate => candidate.getAttribute('aria-controls') === panel);
       if (!tab) return;
+      setDesignMode('edit');
       selectEditorTab(tab);
       field.closest('details')!.open = true;
-      field.focus();
+      field.focus({ preventScroll: true });
+      field.scrollIntoView({ block: 'center' });
     });
   }
 
