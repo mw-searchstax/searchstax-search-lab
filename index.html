@@ -103,43 +103,48 @@
               <h2>Get a starter project</h2>
               <button type="button" class="search-lab__text-action" data-starter-back>Back to design</button>
             </div>
-            <p>Both downloads are starting projects. Your developer connects the project to your Search App and adds it to your site.</p>
-            <p>Want feedback on the design? <button type="button" class="search-lab__text-action" data-starter-share>Share design for review</button></p>
             <fieldset class="search-lab__starter-options">
               <legend>Choose what to include</legend>
               <div class="search-lab__starter-choices">
                 <label>
                   <input type="radio" name="lab-starter-mode" value="design" aria-labelledby="lab-design-starter-label" aria-describedby="lab-design-starter-help" checked>
-                  <span><strong id="lab-design-starter-label">Include my design</strong><span id="lab-design-starter-help">Keep your layout and styles along with your search settings.</span></span>
+                  <span><strong id="lab-design-starter-label">Include my design</strong><span id="lab-design-starter-help" data-starter-design-details></span></span>
                 </label>
                 <label>
                   <input type="radio" name="lab-starter-mode" value="kit" aria-labelledby="lab-kit-starter-label" aria-describedby="lab-kit-starter-help">
-                  <span><strong id="lab-kit-starter-label">Use standard SearchStax components</strong><span id="lab-kit-starter-help">Start with the UI Kit’s default look. Keep supported settings like results per page.</span></span>
+                  <span><strong id="lab-kit-starter-label">Use standard SearchStax components</strong><span id="lab-kit-starter-help" data-starter-kit-details></span></span>
                 </label>
               </div>
             </fieldset>
+            <div class="search-lab__starter-includes">
+              <h3>In both ZIPs</h3>
+              <dl class="search-lab__starter-settings" data-starter-shared-settings></dl>
+            </div>
+            <div data-starter-design-choices hidden>
+              <h3 data-starter-choices-heading>Other choices included with your design</h3>
+              <ul data-kit-custom-work></ul>
+            </div>
+            <p data-starter-samples hidden>Sample content is for trying the design. Your live site uses content from your Search App.</p>
+            <div class="search-lab__starter-review">
+              <button type="button" class="lt-btn lt-btn--secondary" data-lab-share>Copy review link</button>
+              <p class="search-lab__feedback" role="status"></p>
+              <input class="search-lab__share-url" aria-label="Design review link" type="text" readonly hidden>
+            </div>
+            <p>Teammates can open the link to review your design in Search Lab.<span data-lab-local-share hidden> For this local preview, they’ll need Search Lab running at the same address.</span></p>
             <p><a href="https://support.searchstax.com/hc/en-us/articles/38268252159501-Overview-of-UI-Integration-Options" target="_blank" rel="noopener" aria-label="Compare ways to add search (opens in a new tab)">Compare ways to add search <span aria-hidden="true">↗</span></a></p>
           </div>
           <div class="search-lab__starter-body">
             <div class="search-lab__code-group">
-              <h3>What both projects include</h3>
-              <p>Both keep settings such as results per page, filter choices, and where result links open.</p>
-              <div data-starter-design-choices hidden>
-                <h3 data-starter-choices-heading>Included with your design</h3>
-                <p data-starter-choices-help>The project includes your choices below.</p>
-                <ul data-kit-custom-work></ul>
-              </div>
-              <p data-kit-no-custom-work hidden>The standard project uses its default layout and styles for this design.</p>
-              <p data-starter-samples hidden>Sample content is for trying the design. Your live site uses content from your Search App.</p>
-              <h3>Search App setup</h3>
-              <p>To show suggestions as you type, enable Auto-Suggest in your Search App.</p>
-              <p>In the standard project, your developer adds and connects the components for Location, Related Searches, or Smart Answers if you use them.</p>
-              <ul data-starter-service-work hidden></ul>
+              <h3>For the Search App owner</h3>
+              <p>Confirm the published Search Profile and language your site will use. In Site Search, check that it has the result fields, filter groups, and sort options you need.</p>
+              <p>Give your developer the Search API Select endpoint and a browser-safe Read Only token. If you use suggestions, publish Auto-Suggest and provide its endpoint. Confirm that any other services you use are set up in Site Search.</p>
             </div>
             <div class="search-lab__code-group">
               <h3>For your developer</h3>
+              <p>Choose the ZIP for your site’s framework. Follow its README to run the project, connect your app, and add search to your site. Enter the Auto-Suggest endpoint if you use suggestions.</p>
+              <p data-starter-kit-services hidden>Adapt the standard project to keep any custom design choices you need. To use Location, Related Searches, or Smart Answers, add and connect the corresponding components.</p>
+              <ul data-starter-service-work hidden></ul>
               <p id="lab-starter-selection">You selected <strong data-starter-selection>Include my design</strong>.</p>
-              <p>Ask your developer which download works with your site. Each ZIP includes instructions for running the project.</p>
               <div class="search-lab__code-actions search-lab__starter-actions">
                 <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="javascript" aria-describedby="lab-starter-selection">Download JavaScript ZIP</button>
                 <button type="button" class="lt-btn lt-btn--secondary" data-lab-download-starter="react" aria-describedby="lab-starter-selection">Download React ZIP</button>

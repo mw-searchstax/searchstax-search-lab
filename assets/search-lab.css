@@ -367,6 +367,24 @@
 .search-lab__starter-options input { flex: none; margin: .25em 0 0; accent-color: var(--lab-ink); }
 .search-lab__starter-options strong { display: block; }
 .search-lab__starter-options label span span { display: block; color: var(--lab-muted); font-size: var(--lab-label-size); }
+.search-lab__starter-includes {
+  margin-block-end: var(--lab-space-md);
+  padding: .75rem;
+  border: 1px solid var(--lab-border);
+  border-radius: .375rem;
+  background: var(--lab-canvas);
+  overflow-wrap: anywhere;
+}
+.search-lab__starter-settings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .5rem 1rem;
+  margin: .5rem 0 0;
+}
+.search-lab__starter-settings dt { font-weight: 600; }
+.search-lab__starter-settings dd { margin: 0; color: var(--lab-muted); }
+.search-lab__starter-review { margin-block-end: .5rem; }
+.search-lab__starter-review .search-lab__feedback:empty { min-height: 0; margin: 0; }
 .search-lab__appearance-help { margin-top: var(--lab-space-sm); }
 [data-kit-custom-work], [data-starter-service-work] { margin: 0 0 .65rem; padding-inline-start: 1.5rem; }
 .search-lab__starter-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.75rem), 1fr)); }

@@ -225,11 +225,13 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   var codeFeedback = root.querySelector('[data-lab-code-feedback]');
   const codePanel = root.querySelector('#lab-code-panel');
   const starterOptions = codePanel.querySelector('.search-lab__starter-options');
+  const starterSharedSettings = codePanel.querySelector('[data-starter-shared-settings]');
+  const starterDesignDetails = codePanel.querySelector('[data-starter-design-details]');
+  const starterKitDetails = codePanel.querySelector('[data-starter-kit-details]');
   const starterDesignChoices = codePanel.querySelector('[data-starter-design-choices]');
   const starterChoicesHeading = starterDesignChoices.querySelector('[data-starter-choices-heading]');
-  const starterChoicesHelp = starterDesignChoices.querySelector('[data-starter-choices-help]');
   const starterChoiceList = starterDesignChoices.querySelector('[data-kit-custom-work]');
-  const starterStandardSettings = codePanel.querySelector('[data-kit-no-custom-work]');
+  const starterKitServices = codePanel.querySelector('[data-starter-kit-services]');
   const starterServiceWork = codePanel.querySelector('[data-starter-service-work]');
   const starterSamples = codePanel.querySelector('[data-starter-samples]');
   const starterSelection = codePanel.querySelector('[data-starter-selection]');
@@ -1731,14 +1733,46 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     const selected = starterOptions.querySelector('input:checked');
     const standard = selected.value === 'kit';
     starterSelection.textContent = document.getElementById(selected.getAttribute('aria-labelledby')).textContent;
-    starterChoicesHeading.textContent = standard ? 'Choices your developer can add' : 'Included with your design';
-    starterChoicesHelp.textContent = standard
-      ? 'To keep these design choices, your developer adds them to the standard project.'
-      : 'The project includes your choices below.';
+
+    const loadMore = design.paginationMode === 'loadMore' && !design.groupedBy;
+    const paging = design.groupedBy ? `Content type groups, up to ${design.itemsPerGroup} results per group`
+      : `${design.resultsPerPage} results ${loadMore ? 'per batch with Load more' : 'per page'}`;
+    const linkTarget = design.resultLinkTarget === '_blank' ? 'Open in a new tab' : 'Open in the same tab';
+    const facetRule = Array.from(facetMode.options).find(option => option.value === design.facetMode)?.textContent;
+    const filterSettings = design.filters
+      ? `${facetRule}. Before Show more, up to ${design.facetDesktop} choices per group on desktop and ${design.facetMobile} on mobile.`
+      : 'Filters hidden';
+    const shared = [
+      ['Results', paging],
+      ['Result links', linkTarget],
+      ['Filters', filterSettings],
+      ['Sort menu', design.showSorting ? 'Shown with the profile’s published options' : 'Hidden'],
+    ];
+    if (design.suggestionMinChars !== null) {
+      shared.push(['Suggestions when connected', `Start after ${design.suggestionMinChars} characters`]);
+    }
+    starterSharedSettings.replaceChildren(...shared.map(([label, value]) => {
+      const item = document.createElement('div');
+      const term = document.createElement('dt');
+      const definition = document.createElement('dd');
+      term.textContent = label;
+      definition.textContent = value;
+      item.append(term, definition);
+      return item;
+    }));
+
+    const layout = design.layout === 'cards' ? 'Two-column cards on desktop' : 'Single-column list';
+    const font = Array.from(fontInput.options).find(option => option.value === design.font)?.textContent;
+    const pager = { above: 'Pager above results.', below: 'Pager below results.', both: 'Pagers above and below results.' };
+    const designPaging = loadMore ? `Button label “${design.loadMoreText}”.` : pager[design.paginationPlacement];
+    starterDesignDetails.textContent = `${layout} with your page styles, including ${font}. Search label “${design.searchFieldText}”. ${designPaging}`;
+    starterKitDetails.textContent = 'Single-column list with the UI Kit’s default labels and styles. ' +
+      (loadMore ? 'Uses the UI Kit’s Load more control.' : 'Pager below results.');
+    starterChoicesHeading.textContent = standard ? 'Other choices your developer can add' : 'Other choices included with your design';
     fillStarterList(starterChoiceList, designChoices);
     fillStarterList(starterServiceWork, serviceSetup);
     starterDesignChoices.hidden = !designChoices.length;
-    starterStandardSettings.hidden = Boolean(designChoices.length);
+    starterKitServices.hidden = !standard;
     starterServiceWork.hidden = !serviceSetup.length;
     starterSamples.hidden = !usesSamples;
   }
@@ -1761,16 +1795,13 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     });
   }
   const starterButton = handoffButtons.find(button => button.getAttribute('aria-controls') === 'lab-code-panel');
-  const shareButton = handoffButtons.find(button => button.getAttribute('aria-controls') === 'lab-share-panel');
   codePanel.querySelector('[data-starter-back]').addEventListener('click', () => {
     setHandoffPanel(null);
     starterButton.focus();
   });
-  codePanel.querySelector('[data-starter-share]').addEventListener('click', () => {
-    setHandoffPanel(shareButton);
-    shareButton.focus();
+  root.querySelectorAll('[data-lab-local-share]').forEach(note => {
+    note.hidden = !localPreview;
   });
-  root.querySelector('[data-lab-local-share]').hidden = !localPreview;
   root.querySelectorAll('[data-lab-share]').forEach(function (button) {
     const field = button.parentElement.querySelector('.search-lab__share-url');
     const message = button.parentElement.querySelector('[role="status"]');

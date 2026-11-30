@@ -38,10 +38,6 @@ export function starterHandoffSummary(design: DesignSettings) {
   if (design.languagePicker) designChoices.push('Language picker');
   if (changed('autoCorrect')) designChoices.push('Spelling correction override');
   if (design.showSorting && changed('startingSort')) designChoices.push('Starting sort');
-  if (design.paginationMode === 'paged' && changed('paginationPlacement')) {
-    designChoices.push(design.paginationPlacement === 'both' ? 'Synchronized pagers above and below results' : 'Pagination above results');
-  }
-  if (design.paginationMode === 'loadMore' && changed('loadMoreText')) designChoices.push('Custom Load more button text');
   if (changed('showCurrentLocation', 'locationDefaultRadius')) {
     serviceSetup.push('Location settings need a location-enabled profile. Manual place search also needs an address lookup service.');
   }
@@ -52,14 +48,13 @@ export function starterHandoffSummary(design: DesignSettings) {
     designChoices.push('Smart Answers voting buttons');
     serviceSetup.push('Smart Answers voting needs a connection that records votes.');
   }
-  if (changed('layout')) designChoices.push('Two-column result cards on desktop');
   if (changed('resultSpacing', 'listDividers', 'color', 'background', 'logoURL', 'corners', 'font', 'underlineTitles')) {
     designChoices.push('Page styling, such as colors, fonts, or spacing');
   }
   if (design.filters && (changed('filterPlacement') || (design.filterPlacement === 'top' && changed('topFilterStyle')))) {
     designChoices.push('Filter placement and layout');
   }
-  if (changed('searchFieldText', 'searchButtonText', 'suggestionRowSpacing', 'emphasizeSuggestionText')) designChoices.push('Search box labels and suggestion styling');
+  if (changed('searchButtonText', 'suggestionRowSpacing', 'emphasizeSuggestionText')) designChoices.push('Search button label and suggestion styling');
   if (changed('thumbnailSize', 'thumbnailPlacement', 'ribbonColor', 'ribbonShape', 'showDescriptions') || design.cardMetadata.length) {
     designChoices.push('Result card styling and fields');
   }
