@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Montserrat:wght@600;700&amp;display=swap" rel="stylesheet">
   <script defer id="searchstax-ui-kit" src="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.70/dist/@searchstax-inc/searchstudio-ux-js.iife.js"></script>
-  <script type="module" crossorigin src="./assets/index-CI5B8xm1.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Bp6ZaA0d.css">
+  <script type="module" crossorigin src="./assets/index-BvhdAuj3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BYJ-_rqB.css">
 </head>
 <body>
 <main
@@ -68,6 +68,10 @@
             <p class="search-lab__feedback" role="status" data-lab-design-feedback></p>
           </div>
         </div>
+        <div class="search-lab__first-edit" data-lab-first-edit hidden>
+          <p id="lab-first-edit-help"><strong>Try a first edit.</strong> Set <strong>Results per page</strong> to <strong>5</strong> to see a shorter first page in Preview.</p>
+          <button type="button" class="lt-btn lt-btn--secondary" data-placement-target="lab-page-size" aria-describedby="lab-first-edit-help">Open Results per page</button>
+        </div>
       </header>
       <header class="search-lab__intro" data-lab-example-only hidden>
         <a class="search-lab__back" href="#lab-improve" data-lab-example-back><span aria-hidden="true">←</span> <span data-lab-example-back-label>Back to Improve What People Find</span></a>
@@ -80,17 +84,14 @@
         </div>
       </header>
       <div class="search-lab__handoff" role="group" aria-label="Design handoff and data source" data-lab-design-only>
-        <div class="search-lab__handoff-actions">
-          <button type="button" aria-expanded="false" aria-controls="lab-share-panel">Share Design</button>
-          <button type="button" aria-expanded="false" aria-controls="lab-code-panel">Get starter code</button>
-          <button type="button" aria-expanded="false" aria-controls="lab-connect-panel">Preview with your Search App</button>
-        </div>
+        <button type="button" aria-expanded="false" aria-controls="lab-share-panel">Share Design</button>
         <div class="search-lab__handoff-panel" id="lab-share-panel" hidden>
           <p>Send a link so teammates can review your settings in Search Lab.<span data-lab-local-share hidden> This local link works for teammates who run their copy at the same address.</span></p>
           <button type="button" class="lt-btn lt-btn--secondary" data-lab-share>Copy design link</button>
           <p class="search-lab__feedback" role="status"></p>
           <input class="search-lab__share-url" aria-label="Design link" type="text" readonly hidden>
         </div>
+        <button type="button" aria-expanded="false" aria-controls="lab-code-panel">Get starter code</button>
         <div class="search-lab__handoff-panel" id="lab-code-panel" hidden>
           <div class="search-lab__code-group">
             <div class="search-lab__starter-heading">
@@ -158,6 +159,7 @@
             </div>
           </div>
         </div>
+        <button type="button" aria-expanded="false" aria-controls="lab-connect-panel">Preview with your Search App</button>
         <div class="search-lab__handoff-panel" id="lab-connect-panel" hidden>
           <form data-customer-connect autocomplete="off">
             <p>Connect a Search App to preview your site’s results. The connection lasts until you leave Design. Shared links carry your design settings. Your developer adds the app’s connection details after downloading the project.</p>
@@ -231,6 +233,7 @@
         <div class="search-lab__design-switch" role="group" aria-label="Design view" data-lab-design-only>
           <button type="button" aria-pressed="false" aria-controls="lab-workspace-controls" data-lab-design-mode="edit">Edit</button>
           <button type="button" aria-pressed="true" aria-controls="lab-preview" data-lab-design-mode="preview">Preview</button>
+          <p class="search-lab__preview-change" role="status" aria-atomic="true" data-lab-preview-change></p>
         </div>
         <aside class="search-lab__controls" id="lab-workspace-controls" aria-label="Search Lab controls">
           <section class="search-lab__control-section" id="lab-design-controls" aria-label="Design controls" tabindex="-1" data-lab-design-only>
