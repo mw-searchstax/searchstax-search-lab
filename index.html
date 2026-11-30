@@ -1064,55 +1064,14 @@
       <div class="search-lab__workspace improve-workspace">
         <aside class="improve-workspace__sidebar" aria-label="Lesson options" data-improve-sidebar>
           <fieldset class="improve-workspace__picker" id="lab-improve-scenario" aria-controls="lab-improve-preview">
-            <legend>Demo site</legend>
+            <legend>Choose a lesson</legend>
             <label><input type="radio" name="improve-lesson" value="missing-page"> Search Fields · Match text</label>
             <label><input type="radio" name="improve-lesson" value="synonyms"> Synonyms · Link terms</label>
-            <label><input type="radio" name="improve-lesson" value="demo-ranking"> Ranking · Order results</label>
+            <label><input type="radio" name="improve-lesson" value="flu-clinic-order"> Ranking · Order results</label>
             <label><input type="radio" name="improve-lesson" value="facets"> Faceting · Narrow results</label>
           </fieldset>
-          <form class="improve-workspace__action" data-improve-controls="demo-ranking" aria-labelledby="lab-demo-ranking-settings" hidden>
-            <h2 id="lab-demo-ranking-settings">Title boost</h2>
-            <div class="search-lab__field">
-              <label for="lab-demo-ranking-weight">Preview boost</label>
-              <input type="number" id="lab-demo-ranking-weight" min="0" max="100" step="any" inputmode="decimal" value="1.5" aria-describedby="lab-demo-ranking-weight-help" required>
-              <p id="lab-demo-ranking-weight-help">At 1.5×, matches in Title get 50% more weight than at 1×. The result order can stay the same. Recorded weights are 1 and 1.5.</p>
-            </div>
-            <button type="submit" class="lt-btn lt-btn--primary" aria-controls="lab-demo-ranking-results">Preview results</button>
-          </form>
         </aside>
         <div class="improve-workspace__preview" id="lab-improve-preview">
-          <section class="improve-ranking" data-improve-lesson="demo-ranking" aria-labelledby="lab-demo-ranking" hidden>
-            <header>
-              <h2 id="lab-demo-ranking" tabindex="-1">Ranking preview</h2>
-              <p><strong>Preview only.</strong> Compare recorded results for <strong>campus clinic</strong>.</p>
-            </header>
-            <div class="improve-ranking__options">
-              <label class="improve-ranking__providers"><input type="checkbox" data-ranking-providers aria-controls="lab-demo-ranking-results"> Providers</label>
-              <div class="search-lab__field" data-ranking-view>
-                <label for="lab-demo-ranking-view" class="search-lab__sr-only">Results to show</label>
-                <select id="lab-demo-ranking-view" aria-controls="lab-demo-ranking-results">
-                  <option value="moved">Moved results</option>
-                  <option value="top">Top 10 results</option>
-                </select>
-              </div>
-            </div>
-            <p class="improve-ranking__summary" data-ranking-summary role="status" aria-atomic="true"></p>
-            <div id="lab-demo-ranking-results" hidden>
-              <table>
-                <caption class="search-lab__sr-only">Recorded result positions, in preview order</caption>
-                <thead>
-                  <tr><th scope="col">Result</th><th scope="col">Baseline <small>1×</small></th><th scope="col">Preview <small data-ranking-weight></small></th><th scope="col">Move</th></tr>
-                </thead>
-                <tbody></tbody>
-              </table>
-              <p class="improve-ranking__insight" data-ranking-insight></p>
-            </div>
-            <details class="search-lab__disclosure">
-              <summary>How this comparison works</summary>
-              <p>Both recorded searches used Title, Description, and Content in SearchLabPilot’s English Main Profile. Only the Title weight changed. The 1× baseline matched the ID, rank, and score of each result from the published profile, with Providers on and off.</p>
-            </details>
-            <p>Find this setting under <strong>Configurations → Ranking</strong> in Site Search.</p>
-          </section>
           <div data-improve-lesson="missing-page" hidden>
             <div class="improve-workspace__action" id="lab-missing-page-takeaway" tabindex="-1" role="group" aria-labelledby="lab-missing-page" data-improve-controls="missing-page" hidden>
               <h2 id="lab-missing-page" tabindex="-1">Why did this search miss a page?</h2>
