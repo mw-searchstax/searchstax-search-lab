@@ -13,10 +13,8 @@
   <link rel="stylesheet" href="./assets/promotions.css">
   <script defer id="searchstax-ui-kit" src="https://cdn.jsdelivr.net/npm/@searchstax-inc/searchstudio-ux-js@4.2.70/dist/@searchstax-inc/searchstudio-ux-js.iife.js"></script>
   <script type="module" src="./src/search-lab.js"></script>
-  <script type="module" src="./src/promotions.ts"></script>
   <script type="module" src="./src/promotion-checklist.ts"></script>
   <script type="module" src="./src/relevance-test-plan.ts"></script>
-  <script type="module" src="./src/spell-check.ts"></script>
 </head>
 <body>
 <main
@@ -1059,16 +1057,19 @@
       <header class="search-lab__intro improve-workspace__intro" tabindex="-1">
         <a class="search-lab__back" href="#lab-home"><span aria-hidden="true">←</span> Back to Search Lab</a>
         <h1 id="lab-improve" tabindex="-1">Improve What People Find</h1>
-        <p>Each lesson starts with a preset search. Try one change on the Central County demo, then see what to check in your own SearchStax app.</p>
+        <p>Try one change on the fictional Central County University Health site, then see what to check in your own SearchStax app.</p>
       </header>
       <div class="search-lab__workspace improve-workspace">
         <aside class="improve-workspace__sidebar" aria-label="Lesson options" data-improve-sidebar>
-          <fieldset class="improve-workspace__picker" id="lab-improve-scenario" aria-controls="lab-improve-preview">
+          <fieldset class="improve-workspace__picker" id="lab-improve-scenario" aria-controls="lab-improve-preview" tabindex="-1">
             <legend>Choose a lesson</legend>
             <label><input type="radio" name="improve-lesson" value="missing-page"> Search Fields · Match text</label>
             <label><input type="radio" name="improve-lesson" value="synonyms"> Synonyms · Link terms</label>
             <label><input type="radio" name="improve-lesson" value="flu-clinic-order"> Ranking · Order results</label>
             <label><input type="radio" name="improve-lesson" value="facets"> Faceting · Narrow results</label>
+            <label><input type="radio" name="improve-lesson" value="spell-check"> Spell Check · Recover from a typo</label>
+            <label><input type="radio" name="improve-lesson" value="promotions"> Promotions · Put a page first</label>
+            <label><input type="radio" name="improve-lesson" value="data-filters"> Data Filters · Keep results in scope</label>
           </fieldset>
         </aside>
         <div class="improve-workspace__preview" id="lab-improve-preview">
@@ -1286,6 +1287,108 @@
               <p><a href="#lab-ranking-guide">See the detailed Ranking walkthrough</a></p>
             </div>
           </div>
+          <section class="improve-workspace__action improve-example" data-improve-lesson="spell-check" aria-labelledby="lab-spell-check" hidden>
+            <h2 id="lab-spell-check" tabindex="-1">Recover Searches With a Typo</h2>
+            <p>A Central County visitor leaves out a letter while searching for rehabilitation. Try Spell Check on their search, then check the correct spelling.</p>
+            <div class="improve-example__preview">
+              <p class="promotions-lab__query">Visitor’s search <strong data-spell-query>rehabilitaton</strong></p>
+              <div class="promotions-lab__options improve-example__controls">
+                <label><input type="checkbox" data-spell-enable aria-controls="lab-spell-result"> Turn on Spell Check</label>
+                <button class="improve-preview__return" type="button" data-spell-switch aria-controls="lab-spell-result">Check “rehabilitation”</button>
+              </div>
+              <div id="lab-spell-result">
+                <p class="improve-example__status" role="status" aria-atomic="true" data-spell-status>No results.</p>
+                <ol class="promotions-lab__results" role="list" aria-label="Search results" data-spell-results hidden>
+                  <li class="promotions-lab__result"><a href="https://mw-searchstax.github.io/university-health-search-demo/care/services/rehabilitation/">Rehabilitation</a></li>
+                  <li class="promotions-lab__result"><a href="https://mw-searchstax.github.io/university-health-search-demo/care/providers/simon-kelver/">Simon Kelver</a></li>
+                </ol>
+              </div>
+              <p class="improve-example__takeaway" data-spell-takeaway hidden>Spell Check retries with a corrected term when the original search returns zero results. Searches that already return results keep their original spelling.</p>
+            </div>
+            <p class="improve-example__source">Simulated correction using sample results from Central County.</p>
+            <div class="improve-example__next" data-spell-next hidden>
+              <details class="search-lab__disclosure">
+                <summary>Check this on your own site</summary>
+                <div>
+                  <ol class="promotions-lab__steps">
+                    <li>In <strong>Preview</strong> for a sandbox or staging Search App, choose the language and Search Profile your test site uses. Pick a typo that returns zero results and record the first few results for the correct spelling.</li>
+                    <li>Go to <strong>Configurations → Basic Configurations → Spell Check</strong>. Enable Spell Check in the test app. To test a specific word, choose <strong>Dictionary-Driven</strong> and add the correct spelling. To use words from your index, choose <strong>Data-Driven</strong> and select a source field. <strong>Data+Dictionary-Driven</strong> uses both. Save and publish the change in the test app.</li>
+                    <li>Repeat both searches in the same Preview. Check that the typo now finds the intended page and the correctly spelled search still returns the expected results.</li>
+                  </ol>
+                  <p>If Preview works and your test site behaves differently, ask the web team to check whether the site enables spelling correction and how it displays corrected results.</p>
+                  <p><a href="https://support.searchstax.com/hc/en-us/articles/40075144737037-Spell-Check">Read the Spell Check setup guide</a></p>
+                </div>
+              </details>
+              <a class="improve-choose-scenario" href="#lab-improve-scenario">Choose another lesson</a>
+            </div>
+          </section>
+          <section class="improve-workspace__action improve-example" data-improve-lesson="promotions" aria-labelledby="lab-promotions" hidden>
+            <h2 id="lab-promotions" tabindex="-1">How can I put this year’s flu clinic notice first?</h2>
+            <p>At Central County, two archived notices appear above the 2026 flu clinic notice. Try putting the current notice first for searches that contain “flu clinic.”</p>
+            <div class="improve-example__preview">
+              <p class="promotions-lab__query">Visitor’s search <strong data-promotion-query>campus flu clinic</strong></p>
+              <div class="promotions-lab__options improve-example__controls">
+                <label><input type="checkbox" data-promotion-feature aria-controls="lab-clinic-results lab-clinic-outcome"> Put the 2026 notice first</label>
+                <button class="improve-preview__return" type="button" data-promotion-switch aria-controls="lab-clinic-results lab-clinic-outcome">Check “transit access”</button>
+              </div>
+              <p id="lab-clinic-outcome" class="improve-example__status" role="status" aria-atomic="true" data-promotion-outcome></p>
+              <ol class="promotions-lab__results" id="lab-clinic-results" role="list" data-promotion-results aria-label="Search results"></ol>
+              <p class="improve-example__takeaway" data-promotion-why hidden>An indexed promotion puts a page from your search index first in the regular results for searches that match its trigger phrase. This one applies when the search contains “flu clinic.”</p>
+            </div>
+            <p class="improve-example__source">Simulated promotion using sample results from Central County.</p>
+            <div class="improve-example__next" data-promotion-next hidden>
+              <details class="search-lab__disclosure">
+                <summary>Check this on your own site</summary>
+                <div>
+                  <p>In a test Search Profile, compare the trigger phrase, a longer search containing it, and an unrelated search before and after adding a promotion.</p>
+                  <ul>
+                    <li><a href="#lab-promotion-checklist">Open the Promotions setup checklist</a></li>
+                    <li><a href="#lab-promotion-teammate">Explain it to a teammate</a></li>
+                    <li><a href="#lab-find-page">Compare Promotions and Ranking</a></li>
+                  </ul>
+                </div>
+              </details>
+              <a class="improve-choose-scenario" href="#lab-improve-scenario">Choose another lesson</a>
+            </div>
+          </section>
+          <section class="improve-workspace__action improve-example" data-improve-lesson="data-filters" aria-labelledby="lab-data-filters" hidden>
+            <h2 id="lab-data-filters" tabindex="-1">Keep Results in the Right Section</h2>
+            <p>At Central County, news notices appear above clinic locations for this search. Try a rule to limit what the Search Profile can return.</p>
+            <div class="improve-example__preview">
+              <p class="promotions-lab__query">Visitor’s search <strong>campus flu clinic</strong></p>
+              <fieldset class="promotions-lab__choices" aria-controls="lab-data-filter-results">
+                <legend>Rule to try</legend>
+                <div class="promotions-lab__options improve-example__controls">
+                  <label><input type="radio" name="lab-data-filter-rule" value="original" checked> Original results</label>
+                  <label><input type="radio" name="lab-data-filter-rule" value="include"> Include Locations</label>
+                  <label><input type="radio" name="lab-data-filter-rule" value="exclude"> Exclude News</label>
+                </div>
+              </fieldset>
+              <div id="lab-data-filter-results">
+                <p class="improve-example__status" role="status" aria-atomic="true" data-lab-filter-status></p>
+                <button type="button" class="lt-btn lt-btn--secondary" data-lab-filter-retry hidden>Retry loading results</button>
+                <ol class="promotions-lab__results" role="list" aria-label="Search results" data-lab-filter-results hidden></ol>
+              </div>
+              <p class="improve-example__takeaway" data-lab-filter-takeaway hidden>A Data Filter is a rule in the Search Profile that sets what any search using that profile can return. A facet is a filter that visitors choose themselves. <a href="#lab-facets-example">Try the Faceting lesson</a>.</p>
+            </div>
+            <p class="improve-example__source">Recorded results from Central County. This lesson simulates the effect of each rule.</p>
+            <div class="improve-example__next" data-lab-filter-next hidden>
+              <details class="search-lab__disclosure">
+                <summary>Check this on your own site</summary>
+                <div>
+                  <ol class="promotions-lab__steps">
+                    <li>Confirm which Search App, language, and Search Profile the site uses, including the default profile if the site omits it. In a sandbox or staging app, choose a test profile that serves no live searches.</li>
+                    <li>In <strong>Preview</strong>, run a search that returns both kinds of pages. Record the URL of a page that should stay and a page that should disappear, along with their exact indexed field values. Ask your indexing owner to check any missing or inconsistent values.</li>
+                    <li>Go to <strong>Configurations → Advanced Configurations → Data Filters</strong>. Enable Data Filters if needed. Choose <strong>Include</strong> to require a field value or <strong>Exclude</strong> to hide pages with that value. Select the field, enter its exact indexed value, and select <strong>+</strong>. Choose one rule type per field, then save and publish in the test profile.</li>
+                    <li>Repeat the search in the same <strong>Preview</strong>. Confirm that the intended page stays findable and the excluded page stays out even when you search for its title. Try another common query and confirm it still returns the expected pages.</li>
+                  </ol>
+                  <p>If your test site behaves differently from Preview, ask your web team to check which profile and request filters the site uses.</p>
+                  <p><a href="https://support.searchstax.com/hc/en-us/articles/40074203048461-Data-Filters">Read the Data Filters setup guide</a></p>
+                </div>
+              </details>
+              <a class="improve-choose-scenario" href="#lab-improve-scenario">Choose another lesson</a>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -1359,56 +1462,6 @@
       </section>
     </template>
 
-    <section class="promotions-lab" data-lab-screen="spell-check" aria-labelledby="lab-spell-check" hidden>
-      <header class="search-lab__intro">
-        <a class="search-lab__back" href="#lab-improve"><span aria-hidden="true">←</span> Back to Improve What People Find</a>
-        <h1 id="lab-spell-check" tabindex="-1">Recover Searches With a Typo</h1>
-        <p>Spell Check can retry a search with a corrected term when the original search returns zero results. Searches that already find results keep their original spelling.</p>
-      </header>
-      <section class="promotions-lab__demo" aria-labelledby="lab-spell-check-example">
-        <h2 id="lab-spell-check-example">Try It on a Fictional Site</h2>
-        <p>See how a missing letter affects the search, then try the correct spelling.</p>
-        <fieldset class="promotions-lab__choices">
-          <legend>What the visitor searches for</legend>
-          <div class="promotions-lab__options">
-            <label><input type="radio" name="spell-check-query" value="typo" checked> rehabilitaton <span>(typo)</span></label>
-            <label><input type="radio" name="spell-check-query" value="correct"> rehabilitation</label>
-          </div>
-        </fieldset>
-        <p class="promotions-lab__outcome" role="status" data-spell-status></p>
-        <div class="promotions-lab__example search-lab__query-comparison">
-          <section class="promotions-lab__setup" aria-labelledby="lab-spell-check-before">
-            <h3 id="lab-spell-check-before">Before Spell Check</h3>
-            <p data-spell-no-results>No results</p>
-            <div data-spell-before-results hidden></div>
-          </section>
-          <section class="promotions-lab__preview" aria-labelledby="lab-spell-check-after">
-            <h3 id="lab-spell-check-after">With Spell Check</h3>
-            <p data-spell-correction>Showing results for <strong>rehabilitation</strong>.</p>
-            <div data-spell-after-results></div>
-          </section>
-        </div>
-        <template data-spell-results>
-          <p>First 2 of 8 results</p>
-          <ol class="promotions-lab__results">
-            <li><a href="https://mw-searchstax.github.io/university-health-search-demo/care/services/rehabilitation/">Rehabilitation</a></li>
-            <li><a href="https://mw-searchstax.github.io/university-health-search-demo/care/providers/simon-kelver/">Simon Kelver</a></li>
-          </ol>
-        </template>
-        <p class="promotions-lab__source">Simulated correction using results from the fictional demo.</p>
-      </section>
-      <section class="promotions-lab__demo promotions-lab__next" aria-labelledby="lab-spell-check-own-app">
-        <h2 id="lab-spell-check-own-app">Try This in Your Search App</h2>
-        <ol class="promotions-lab__steps">
-          <li><strong>Choose a safe test App.</strong> Confirm with the web team which App, language, and profile your site uses. Use a Sandbox or staging App that serves no live searches. In Preview, use the test App, intended language, and profile.</li>
-          <li><strong>Record the baseline.</strong> Pick a typo from your no-results searches. Confirm the typo returns zero results and the correct spelling finds the intended page. Record the target URL and the top results for the correctly spelled search.</li>
-          <li>Open <strong>Configurations</strong>, then <strong>Basic Configurations</strong>, then <strong>Spell Check</strong>. Select <strong>Enable Spell Checking</strong>. To target a specific word, choose <strong>Dictionary-Driven</strong> and add the correctly spelled word. For <strong>Data-Driven</strong>, choose an indexed source field that contains the terms you want to recover. Choose <strong>Data+Dictionary-Driven</strong> to use both methods.</li>
-          <li>Save a draft and publish in the confirmed test App and language. In <strong>Preview</strong>, repeat both searches in the same profile. Check that the typo recovers the intended page and that the correctly spelled query still returns the expected results. If Preview works but the test site differs, ask the web team to check whether its search request enables spelling correction and how the site displays corrected results.</li>
-        </ol>
-        <p><a href="https://support.searchstax.com/hc/en-us/articles/40075144737037-Spell-Check">Read the Spell Check setup guide</a></p>
-      </section>
-    </section>
-
     <section class="promotions-lab" data-lab-screen="ranking-guide" aria-labelledby="lab-ranking-guide" hidden>
       <header class="search-lab__intro">
         <a class="search-lab__back" href="#lab-improve"><span aria-hidden="true">←</span> Back to Improve What People Find</a>
@@ -1470,52 +1523,6 @@
       </section>
     </section>
 
-    <section class="promotions-lab" data-lab-screen="data-filters" aria-labelledby="lab-data-filters" hidden>
-      <header class="search-lab__intro">
-        <a class="search-lab__back" href="#lab-improve"><span aria-hidden="true">←</span> Back to Improve What People Find</a>
-        <h1 id="lab-data-filters" tabindex="-1">Keep Results in the Right Section</h1>
-        <p>Use Data Filters when a Search Profile should always keep results within a section, content type, or audience. <a href="#lab-facets-example">Try facets</a> to let visitors narrow results themselves.</p>
-      </header>
-      <section class="promotions-lab__demo" aria-labelledby="lab-data-filters-example">
-        <h2 id="lab-data-filters-example">Try It on a Fictional Site</h2>
-        <p>A search for <strong>campus flu clinic</strong> returns both clinic locations and news archives. The comparison uses results recorded from the demo’s <strong data-lab-filter-profile></strong> profile. Try each rule and check which pages can still appear.</p>
-        <fieldset class="promotions-lab__choices">
-          <legend>Rule to try</legend>
-          <div class="promotions-lab__options">
-            <label><input type="radio" name="lab-data-filter-rule" value="include" checked> Include Locations</label>
-            <label><input type="radio" name="lab-data-filter-rule" value="exclude"> Exclude News</label>
-          </div>
-        </fieldset>
-        <p class="promotions-lab__outcome" role="status" data-lab-filter-status></p>
-        <button type="button" class="lt-btn lt-btn--secondary" data-lab-filter-retry hidden>Try again</button>
-        <div class="promotions-lab__example search-lab__query-comparison" data-lab-filter-results hidden>
-          <section class="promotions-lab__setup" aria-labelledby="lab-data-filters-before">
-            <h3 id="lab-data-filters-before">Before the Rule</h3>
-            <p data-lab-filter-before-count></p>
-            <ol class="promotions-lab__results" data-lab-filter-before-list></ol>
-          </section>
-          <section class="promotions-lab__preview" aria-labelledby="lab-data-filters-after">
-            <h3 id="lab-data-filters-after">With the Rule</h3>
-            <p data-lab-filter-effect></p>
-            <p data-lab-filter-after-count></p>
-            <ol class="promotions-lab__results" data-lab-filter-after-list></ol>
-          </section>
-        </div>
-        <p class="promotions-lab__source">The Lab applies each rule to a live search request to show how a saved profile rule would scope results.</p>
-      </section>
-      <section class="promotions-lab__demo promotions-lab__next" aria-labelledby="lab-data-filters-own-app">
-        <h2 id="lab-data-filters-own-app">Try This in Your Search App</h2>
-        <ol class="promotions-lab__steps">
-          <li><strong>Confirm the profile in use.</strong> Ask the web team which App, language, and Search Profile the site uses, including the default profile if the site omits it. Choose a test profile that serves no live searches. Use a Sandbox or staging App if available.</li>
-          <li><strong>Record the baseline in Preview.</strong> Select the test App, language, and profile. Pick a query that returns pages from both scopes. Record a page that should remain and one that should disappear, including their URLs and the indexed field values that distinguish them. If the values are missing or inconsistent, ask the indexing owner to check them.</li>
-          <li>Open <strong>Configurations</strong>, then <strong>Advanced Configurations</strong>, then <strong>Data Filters</strong>. Select <strong>Enable Data Filters</strong> if needed. Choose <strong>Include</strong> to require a field value or <strong>Exclude</strong> to hide pages with that value. Select the field, enter its exact indexed value, and select <strong>+</strong>. Choose one rule type per field.</li>
-          <li>Save a draft and publish to the confirmed test profile only. Repeat the baseline search in <strong>Preview</strong>. Confirm the intended URL is still findable and the out-of-scope URL is absent, including when you search for its title. Try another query that should still work. If the live site behaves differently from Preview, ask the web team to confirm which profile and request filters it uses before rollout.</li>
-        </ol>
-        <p><a href="https://support.searchstax.com/hc/en-us/articles/40074203048461-Data-Filters">Read the Data Filters setup guide</a></p>
-      </section>
-    </section>
-
-
     <section class="promotions-lab" data-lab-screen="find-page" aria-labelledby="lab-find-page" hidden>
       <header class="search-lab__intro">
         <a class="search-lab__back" href="#lab-improve"><span aria-hidden="true">←</span> Back to Improve What People Find</a>
@@ -1550,48 +1557,6 @@
     </section>
 
 
-    <section class="promotions-lab" data-lab-screen="promotions" aria-labelledby="lab-promotions" hidden>
-      <header class="search-lab__intro">
-        <a class="search-lab__back" href="#lab-flu-clinic-order"><span aria-hidden="true">←</span> Back to the result-order example</a>
-        <h1 id="lab-promotions" tabindex="-1">How can I put this year’s flu clinic notice first?</h1>
-        <p>A Central County visitor searches for “campus flu clinic.” This year’s notice is there, but two archived notices appear above it. You want visitors to find the current notice first and still be able to reach the archives.</p>
-      </header>
-      <div class="promotions-lab__example search-lab__query-comparison">
-        <section class="promotions-lab__preview" aria-labelledby="lab-clinic-site">
-          <h2 id="lab-clinic-site">Central County University Health</h2>
-          <p class="promotions-lab__query">Visitor’s search<br><strong data-promotion-query>campus flu clinic</strong></p>
-          <ol class="promotions-lab__results" id="lab-clinic-results" data-promotion-results aria-label="Search results"></ol>
-        </section>
-        <section class="promotions-lab__preview" aria-labelledby="lab-clinic-action">
-          <h2 id="lab-clinic-action">Try one change</h2>
-          <p>You can choose a page to show first when a search contains the words “flu clinic.” Try it on this search.</p>
-          <div class="promotions-lab__options">
-            <label><input type="checkbox" data-promotion-feature aria-controls="lab-clinic-results lab-clinic-outcome"> Put the 2026 notice first</label>
-          </div>
-          <div id="lab-clinic-outcome" aria-live="polite">
-            <div class="promotions-lab__takeaway" data-promotion-why hidden>
-              <h3 data-promotion-heading></h3>
-              <p data-promotion-outcome></p>
-            </div>
-          </div>
-          <div data-promotion-optional hidden>
-            <p><strong>Optional check</strong></p>
-            <p>Would someone searching for “transit access” see the flu notice too?</p>
-            <button class="lt-btn lt-btn--secondary" type="button" data-promotion-switch>Check “transit access”</button>
-          </div>
-        </section>
-      </div>
-      <p class="promotions-lab__source">These sample results simulate a promotion.</p>
-      <section class="promotions-lab__demo promotions-lab__next" data-promotion-next aria-labelledby="lab-promotion-next" hidden>
-        <h2 id="lab-promotion-next">Where would you like to go next?</h2>
-        <div class="promotions-lab__checklist-actions">
-          <a href="#lab-improve">Back to Improve What People Find</a>
-          <a href="#lab-promotion-checklist">Try it in my app</a>
-          <a href="#lab-promotion-teammate">Explain it to a teammate</a>
-        </div>
-      </section>
-    </section>
-
     <section class="promotions-lab promotions-lab__checklist" data-lab-screen="promotion-checklist" aria-labelledby="lab-promotion-checklist" data-promotion-checklist hidden>
       <header class="search-lab__intro">
         <a class="search-lab__back" href="#lab-promotions"><span aria-hidden="true">←</span> Back to the Promotions Walkthrough</a>
@@ -1601,7 +1566,7 @@
       <ol class="promotions-lab__steps">
         <li><strong>Confirm where you'll test.</strong> Ask your web team which Search App and Search Profile the live site uses, including which default profile it uses if none is specified. Use a Sandbox or staging App if available. Confirm that no live search uses the App and profile you plan to test. If you're unsure, ask your Search App admin before publishing.</li>
         <li><strong>Record what you see now.</strong> In <strong>Preview</strong> for the test profile, run the trigger phrase, a longer search that includes it, and an unrelated search. For each, note what comes first and where your page appears, if at all.</li>
-        <li>Go to <strong>Optimizations</strong> → <strong>Promotions</strong> and select <strong>Create a Promotion</strong>. Name the promotion and select <strong>Create</strong>.</li>
+        <li>Go to <strong>Optimizations</strong> → <strong>Promotions</strong> and select <strong>Create New Promotion</strong>. Name the promotion and select <strong>Create</strong>.</li>
         <li>Enter a trigger phrase. Choose <strong>Contains</strong> to include longer searches with the full phrase, or <strong>Exact Match</strong> to match just the phrase.</li>
         <li>Under <strong>Indexed Items</strong>, select the page you want to feature. Select <strong>Save Draft</strong>.</li>
         <li><strong>Publish to the test profile only.</strong> Check the selected profile before you publish. Open <strong>Preview</strong>, select that same profile, and repeat the three searches. Confirm the correct page is first in the regular results for the trigger phrase. For the longer search, it should be promoted only with <strong>Contains</strong>. For the unrelated search, the page should get no promotion and the first result should match what you recorded.</li>

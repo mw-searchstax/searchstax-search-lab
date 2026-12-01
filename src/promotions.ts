@@ -128,14 +128,12 @@ function renderClinicOrder(list: HTMLOListElement, results: readonly DemoResult[
   }));
 }
 
-function setupPromotionWalkthrough(section: HTMLElement) {
+export function setupPromotionWalkthrough(section: HTMLElement) {
   const results = section.querySelector<HTMLOListElement>('[data-promotion-results]')!;
   const feature = section.querySelector<HTMLInputElement>('[data-promotion-feature]')!;
   const query = section.querySelector<HTMLElement>('[data-promotion-query]')!;
   const why = section.querySelector<HTMLElement>('[data-promotion-why]')!;
-  const heading = section.querySelector<HTMLElement>('[data-promotion-heading]')!;
   const outcome = section.querySelector<HTMLElement>('[data-promotion-outcome]')!;
-  const optional = section.querySelector<HTMLElement>('[data-promotion-optional]')!;
   const switchQuery = section.querySelector<HTMLButtonElement>('[data-promotion-switch]')!;
   const next = section.querySelector<HTMLElement>('[data-promotion-next]')!;
   let checkingTransit = false;
@@ -145,21 +143,24 @@ function setupPromotionWalkthrough(section: HTMLElement) {
     const sample = checkingTransit ? unrelatedResults : baseline;
     renderResults(results, promoted ? withPromotion(sample) : sample, promoted);
     query.textContent = checkingTransit ? UNRELATED_QUERY : CLINIC_QUERY;
-    why.hidden = optional.hidden = !feature.checked;
-    heading.textContent = checkingTransit ? 'Why Transit Access is still first' : 'Why the notice moved up';
-    outcome.textContent = checkingTransit
-      ? 'This search doesn’t contain “flu clinic,” so the promotion has no effect.'
-      : 'You chose the 2026 notice for searches containing “flu clinic.” The visitor searched for “campus flu clinic,” so your choice applies. Both archives are still available below it. In Site Search, this is called a promotion.';
+    why.hidden = next.hidden;
+    if (checkingTransit) {
+      outcome.textContent = feature.checked
+        ? 'Transit Access is still first. This search doesn’t contain “flu clinic.”'
+        : 'Transit Access is first.';
+    } else {
+      outcome.textContent = promoted
+        ? 'The 2026 notice moved from third to first. Both archives are still in the results.'
+        : 'The 2026 notice is third, below the 2024 and 2025 archives.';
+    }
     switchQuery.textContent = checkingTransit ? 'Back to “campus flu clinic”' : 'Check “transit access”';
   }
 
-  function showClinicSearch() {
+  setupLessonProgress(section, feature, next, () => {
     checkingTransit = false;
     render();
-  }
-
-  setupLessonProgress(section, feature, next, showClinicSearch);
-  feature.addEventListener('change', showClinicSearch);
+  });
+  feature.addEventListener('change', render);
   switchQuery.addEventListener('click', () => {
     checkingTransit = !checkingTransit;
     render();
@@ -169,9 +170,6 @@ function setupPromotionWalkthrough(section: HTMLElement) {
 
 const promotedOrder = document.querySelector<HTMLOListElement>('[data-clinic-promoted-order]');
 if (promotedOrder) renderClinicOrder(promotedOrder, withPromotion(baseline).slice(0, 3));
-
-const promotionSection = document.querySelector<HTMLElement>('[data-lab-screen="promotions"]');
-if (promotionSection) setupPromotionWalkthrough(promotionSection);
 
 const clinicComparison = document.querySelector<HTMLTableSectionElement>('[data-clinic-comparison]');
 if (clinicComparison) renderClinicComparison(clinicComparison);

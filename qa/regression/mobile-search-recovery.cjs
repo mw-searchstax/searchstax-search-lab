@@ -168,6 +168,7 @@ async function visitor(page) {
   await page.goto(baseURL);
   await page.getByRole('link', { name: 'Start improving' }).click();
   await page.getByRole('radio', { name: /Synonyms/ }).check();
+  await page.getByRole('button', { name: 'Try another demo search' }).press('Enter');
   const input = page.locator('[data-improve-query]:visible');
   const output = page.locator('[data-visitor-output]:visible');
   const server = fixture();
@@ -199,13 +200,16 @@ async function returnToPreset(page) {
   await page.route('**/emselect**', server.route);
   await page.goto(baseURL);
   await page.getByRole('link', { name: 'Start improving' }).click();
-  for (const lesson of ['Search Fields', 'Ranking']) {
+  for (const lesson of ['Search Fields', 'Ranking', 'Faceting']) {
     const lessonChoice = page.getByRole('radio', { name: new RegExp('^' + lesson + ' ·') });
     await lessonChoice.press('Space');
     assert.ok(await lessonChoice.isChecked());
     const panel = page.locator('[data-improve-lesson]:visible');
     const input = panel.locator('[data-improve-query]');
     await panel.locator('[data-improve-results] li').first().waitFor();
+    if (lesson === 'Faceting') await panel.getByRole('button', { name: 'After', exact: true }).press('Enter');
+    const returnFocus = panel.getByRole('button', { name: 'Try another demo search', exact: true });
+    await returnFocus.press('Enter');
     await input.fill('orthopedics'); await input.press('Enter');
     await panel.locator('[data-visitor-results] li').first().waitFor();
     const back = panel.locator('[data-visitor-return]');
@@ -213,11 +217,12 @@ async function returnToPreset(page) {
     const calls = server.requests.length;
     server.fail(503);
     await back.click();
-    await panel.locator('[data-lesson-results]:visible [data-improve-results] li').first().waitFor();
+    await panel.locator('[data-lesson-results]:visible [data-improve-results] li:visible').first().waitFor();
     assert.equal(await panel.locator('[data-improve-retry]:visible').count(), 0);
     assert.equal(server.requests.length, calls, 'returning to the saved lesson works during an outage');
     server.fail(200);
-    assert.ok(await input.evaluate(el => el === document.activeElement));
+    assert.ok(await returnFocus.evaluate(el => el === document.activeElement));
+    if (lesson === 'Faceting') assert.ok(await panel.getByRole('checkbox', { name: 'Providers' }).isChecked());
   }
 }
 async function demoSearch(page) {
@@ -293,19 +298,34 @@ async function optionalServices(page) {
   log('Optional services recovered', { http: 200, resultsAvailableDuringFailure: true });
 }
 async function comparisons(page) {
-  let block = true;
-  await page.route('**/emselect**', r => block ? r.fulfill({ status: 503, body: 'Service unavailable' }) : r.fallback());
+  const catalog = /\/recorded-searches(?:-[\w-]+)?\.json(?:\?|$)/;
+  let failedLoads = 0;
+  await page.route(catalog, route => {
+    if (failedLoads === 2) return route.fallback();
+    failedLoads++;
+    return route.fulfill({ status: 503 });
+  });
   await page.goto(baseURL + '#lab-data-filters');
   const rule = page.getByLabel('Exclude News', { exact: true });
+  const status = page.locator('[data-lab-filter-status]'), retry = page.locator('[data-lab-filter-retry]');
+  const recordingError = status.filter({ hasText: 'couldn’t load' });
+  await recordingError.waitFor();
   // Activate a rule near the lower edge as well as testing the ordinary centered controls.
   await rule.evaluate(el => window.scrollBy({ top: el.getBoundingClientRect().bottom - innerHeight + 80, behavior: 'instant' }));
   await rule.check();
-  const status = page.locator('[data-lab-filter-status]'), retry = page.locator('[data-lab-filter-retry]');
-  await status.filter({ hasText: 'couldn’t load' }).waitFor();
+  await recordingError.waitFor();
+  assert.equal(failedLoads, 2);
   await observe('Data Filters comparison', status, retry, 503);
-  block = false; await retry.press('Enter');
+  await retry.press('Enter');
+  await status.filter({ hasText: 'Showing 5 of 40 results' }).waitFor();
   await page.locator('[data-lab-filter-results]').waitFor();
-  block = true; await page.goto(baseURL + '#lab-compare-ranking');
+  assert.ok(await rule.isChecked());
+  assert.ok(await rule.evaluate(el => el === document.activeElement));
+  await page.unroute(catalog);
+
+  let block = true;
+  await page.route('**/emselect**', r => block ? r.fulfill({ status: 503, body: 'Service unavailable' }) : r.fallback());
+  await page.goto(baseURL + '#lab-compare-ranking');
   const choice = page.locator('[data-lab-phase=after]');
   await center(choice); await choice.click();
   const compare = page.getByRole('button', { name: 'Retry comparison' });

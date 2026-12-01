@@ -1,7 +1,7 @@
 import { lessonStartEvent } from './lesson-progress';
 
-type LabView = 'home' | 'design' | 'improve' | 'find-page' | 'promotions' | 'promotion-checklist' | 'examples' | 'spell-check' | 'ranking-guide' | 'data-filters';
-export type ImproveScenario = 'missing-page' | 'synonyms' | 'flu-clinic-order' | 'facets';
+type LabView = 'home' | 'design' | 'improve' | 'find-page' | 'promotion-checklist' | 'examples' | 'ranking-guide';
+export type ImproveScenario = 'missing-page' | 'synonyms' | 'flu-clinic-order' | 'facets' | 'spell-check' | 'promotions' | 'data-filters';
 
 export function improveScenarioForHash(hash: string): ImproveScenario | undefined {
   switch (hash) {
@@ -11,6 +11,9 @@ export function improveScenarioForHash(hash: string): ImproveScenario | undefine
     case '#lab-missing-page-steps': return 'missing-page';
     case '#lab-synonyms': return 'synonyms';
     case '#lab-facets-example': return 'facets';
+    case '#lab-spell-check': return 'spell-check';
+    case '#lab-promotions': return 'promotions';
+    case '#lab-data-filters': return 'data-filters';
     case '#lab-flu-clinic-order':
     case '#lab-clinic-promotion': return 'flu-clinic-order';
   }
@@ -24,15 +27,13 @@ function viewFromURL(url: URL, previous?: LabView): LabView {
   if (improveScenarioForHash(url.hash)) return 'improve';
   switch (url.hash) {
     case '#lab-home': return 'home';
-    case '#lab-improve': return 'improve';
+    case '#lab-improve':
+    case '#lab-improve-scenario': return 'improve';
     case '#lab-design-controls':
     case '#lab-more-settings':
     case '#lab-filters':
     case '#lab-design': return 'design';
-    case '#lab-spell-check': return 'spell-check';
-    case '#lab-data-filters': return 'data-filters';
     case '#lab-find-page': return 'find-page';
-    case '#lab-promotions': return 'promotions';
     case '#lab-promotion-teammate':
     case '#lab-promotion-checklist': return 'promotion-checklist';
     case '#lab-ranking-guide':

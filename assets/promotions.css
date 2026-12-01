@@ -250,6 +250,51 @@
   font-size: .8125rem;
 }
 
+.improve-example {
+  overflow-wrap: anywhere;
+}
+
+.improve-example__preview {
+  margin-block-start: 1rem;
+  padding: clamp(.75rem, 3vw, 1.25rem);
+  border: 1px solid var(--lab-border);
+  border-radius: var(--border-radius-lg);
+  background: var(--color-bg);
+}
+
+.improve-example__controls {
+  align-items: center;
+  gap: .25rem 1rem;
+}
+
+.improve-example .improve-example__status {
+  margin-block: .875rem .375rem;
+  font-weight: 600;
+}
+
+.improve-example .improve-example__takeaway {
+  margin: .875rem 0 0;
+  padding: .625rem .75rem;
+  border-inline-start: 3px solid var(--lab-control-border);
+  background: var(--lab-canvas);
+}
+
+.improve-example .improve-example__source {
+  margin-block: .625rem;
+  color: var(--lab-muted);
+  font-size: .8125rem;
+}
+
+.improve-example__next {
+  margin-block-start: 1rem;
+  border-block-start: 1px solid var(--lab-border);
+}
+
+.improve-example__next .improve-choose-scenario {
+  display: inline-flex;
+  align-items: center;
+}
+
 .promotions-lab__actions,
 .promotions-lab__followup,
 .promotions-lab__next {
@@ -359,17 +404,6 @@ section.promotions-lab__demo.promotions-lab__next {
 .promotions-lab__experiment-action { margin-top: var(--lab-space-sm); }
 .promotions-lab__example--settings { margin-top: var(--lab-space-md); }
 
-.promotions-lab__takeaway {
-  margin: 1rem 0;
-  padding-inline-start: .875rem;
-  border-inline-start: 3px solid var(--color-brand-primary);
-}
-
-[data-lab-screen="promotions"] .promotions-lab__preview h2 {
-  margin: 0 0 .75rem;
-  font-size: 1.2rem;
-}
-
 .promotions-lab__result-panel {
   grid-template-columns: minmax(0, 1fr);
   gap: .5rem;
@@ -377,8 +411,7 @@ section.promotions-lab__demo.promotions-lab__next {
 
 .promotions-lab__result-panel :is(h2, h3, p) { margin: 0; }
 .promotions-lab__result-panel h2 { font-size: 1.2rem; }
-.promotions-lab__result-panel .promotions-lab__options,
-.promotions-lab__result-panel .promotions-lab__takeaway { margin: 0; }
+.promotions-lab__result-panel .promotions-lab__options { margin: 0; }
 .promotions-lab__result-panel .promotions-lab__result { padding-block: .3rem; }
 .promotions-lab__result-status { font-weight: 600; }
 

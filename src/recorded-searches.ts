@@ -22,6 +22,10 @@ function catalog() {
   });
 }
 
+export async function readRecordedSearch(searchParams: URLSearchParams) {
+  return replayRecordedResponse(await catalog(), searchParams);
+}
+
 function localhost() {
   return ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 }
@@ -53,7 +57,7 @@ export function installRecordedSearchTransport(actualEndpoint: () => string) {
     const auth = request.headers.get('authorization') || '';
     const fixture = fixtureBrowser();
     if (!fixture && (!live || auth === 'Token ' + fixedLessonToken)) {
-      const recorded = replayRecordedResponse(await catalog(), url.searchParams);
+      const recorded = await readRecordedSearch(url.searchParams);
       return recorded ? Response.json(recorded) : unavailable();
     }
     if (!endpoint || (!fixture && (localhost() || !auth || auth === 'Token recorded-only'))) return unavailable();

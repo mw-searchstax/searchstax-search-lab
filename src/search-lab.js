@@ -50,7 +50,6 @@ import { readCustomerEndpoint } from './web-url.js';
 import { demoProfiles, setupExperiencePreview } from './profile-experiences';
 import { createSearchRecovery } from './search-recovery';
 import { setupCustomerPreview } from './customer-preview';
-import { setupDataFilters } from './demo-filter-comparison';
 import { setupImprovePreview } from './improve-preview';
 import { demoResultText, demoResultTitle } from './demo-content.js';
 import { setupRelevanceComparison } from './relevance-comparison';
@@ -180,6 +179,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   var previousResults = root.querySelector('[data-lab-previous-results]');
   var noResultsMessage = root.querySelector('[data-lab-no-results]');
   var pagination = root.querySelector('#lab-pagination');
+  const groupedPager = root.querySelector('[data-lab-grouped-pager]');
   function updateLoadMoreLabel() {
     const button = pagination.querySelector('[data-load-more]');
     if (button && button.textContent !== design.loadMoreText) button.textContent = design.loadMoreText;
@@ -278,7 +278,6 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   };
   root.removeAttribute('data-discovery-key');
   var showImprovePreview = setupImprovePreview(root, demoConnection, config.after, config.rankingAfter);
-  var showDataFilters = setupDataFilters(root, demoConnection);
   var relevanceComparison = setupRelevanceComparison(root, demoConnection);
   var design = { ...DEFAULT_DESIGN };
   const facetOptions = root.querySelector('[data-lab-facet-options]');
@@ -298,6 +297,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
   var completed = false;
   var noMatches = false;
   var hasPreviousResults = false;
+  let demoResultsGrouped = false;
   var requestTimer;
   var restoreFocus;
   var relatedToggle = root.querySelector('#lab-related-toggle');
@@ -895,7 +895,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       status.textContent = message || 'The live demo is unavailable right now. Please try again later.';
     }
     resultsContent.hidden = !hasPreviousResults;
-    pagination.hidden = !hasPreviousResults || Boolean(builtInSummary.grouped);
+    pagination.hidden = !hasPreviousResults || demoResultsGrouped;
     noResultsMessage.hidden = true;
   }
 
@@ -908,7 +908,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     hasPreviousResults = true;
     noResultsMessage.hidden = !noMatches;
 
-    pagination.hidden = Boolean(builtInSummary.grouped);
+    pagination.hidden = demoResultsGrouped;
     status.textContent = '';
     labelFacets();
   }
@@ -1157,7 +1157,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
       if (!preserveDraft) queryInput.value = cleanQuery;
       status.textContent = '';
       resultsContent.hidden = false;
-      pagination.hidden = Boolean(builtInSummary.grouped);
+      pagination.hidden = demoResultsGrouped;
       return;
     }
     expected = { query: cleanQuery, model: model, order: order, itemsPerPage: itemsPerPage, view: workspaceMode };
@@ -1198,6 +1198,11 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     if (summary.textContent !== text) summary.textContent = text;
   }
 
+  function renderDemoPager(groupPage) {
+    demoResultsGrouped = Boolean(groupPage);
+    renderKitGroupedPager(groupedPager, groupPage);
+  }
+
   function renderBuiltInPage(items, response) {
     const { cards, mappingsKnown, highlighting, hasThumbnailMapping } = resultCards(response, response.response.docs, builtInApp.settings?.highlighting, builtInApp.profile, builtInApp.language);
     builtInHighlighting = highlighting;
@@ -1213,14 +1218,14 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
         demoThumbnail: hasThumbnailMapping ? '' : demoThumbnails[card.url]?.source }];
     });
     const batch = groupedPage(response, selectedGrouping(), design.itemsPerGroup);
-    renderKitGroupedPager(root.querySelector('[data-lab-grouped-pager]'), batch);
+    renderDemoPager(batch);
     const grouped = batch ? groupHeadings(mapped, response, FACET_LABELS) : mapped;
     const total = response.response.numFound;
     const notice = resultMappingNotice(mappingsKnown && !unknownResultFields.has(response), mapped.length, total);
     const start = response.response.start ?? 0;
     const loadMore = search.dataLayer.isInfiniteScroll;
     const displayed = loadMore ? resultPages.collect(start, grouped) : grouped;
-    builtInSummary = { total, start: loadMore ? 0 : start, visible: displayed.length, query: response.responseHeader.params.q, notice, grouped: Boolean(batch) };
+    builtInSummary = { total, start: loadMore ? 0 : start, visible: displayed.length, query: response.responseHeader.params.q, notice };
     updateBuiltInSummary();
     if (waitingForPageSizePreview && !start && !loadMore && !batch && displayed.length) {
       showPreviewChange(`${displayed.length} of ${total} results on the first page.`);
@@ -1294,6 +1299,7 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
             noMatches = total === 0;
             window.setTimeout(finishSearch, 0);
             if (workspaceMode !== 'design') {
+              renderDemoPager();
               summary.textContent = total + (total === 1 ? ' result' : ' results') + ' for “' + expected.query + '”';
               return safeResults(items || []);
             }
@@ -1917,7 +1923,6 @@ import { installRecordedSearchTransport, recordedSearchCanGoLive, recordedSearch
     }
     updateExperienceMode();
     showImprovePreview(view, hash);
-    showDataFilters(view === 'data-filters');
     if (view !== 'examples') relevanceComparison.clear();
     if (view === 'design') snapshotRequest ??= loadBuiltInConfiguration();
     else updateSingleProfileFeatures();

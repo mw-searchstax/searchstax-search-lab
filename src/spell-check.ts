@@ -1,28 +1,34 @@
-function setupSpellCheckExample(section: HTMLElement) {
-  const noResults = section.querySelector<HTMLElement>('[data-spell-no-results]')!;
-  const beforeResults = section.querySelector<HTMLElement>('[data-spell-before-results]')!;
-  const afterResults = section.querySelector<HTMLElement>('[data-spell-after-results]')!;
-  const correction = section.querySelector<HTMLElement>('[data-spell-correction]')!;
-  const results = section.querySelector<HTMLTemplateElement>('[data-spell-results]')!;
+import { setupLessonProgress } from './lesson-progress';
+
+export function setupSpellCheckExample(section: HTMLElement) {
+  const enable = section.querySelector<HTMLInputElement>('[data-spell-enable]')!;
+  const query = section.querySelector<HTMLElement>('[data-spell-query]')!;
+  const switchQuery = section.querySelector<HTMLButtonElement>('[data-spell-switch]')!;
+  const results = section.querySelector<HTMLElement>('[data-spell-results]')!;
   const status = section.querySelector<HTMLElement>('[data-spell-status]')!;
-  beforeResults.append(results.content.cloneNode(true));
-  afterResults.append(results.content.cloneNode(true));
+  const takeaway = section.querySelector<HTMLElement>('[data-spell-takeaway]')!;
+  const next = section.querySelector<HTMLElement>('[data-spell-next]')!;
+  let checkingCorrectSpelling = false;
 
-  function renderExample(input: HTMLInputElement) {
-    const typo = input.value === 'typo';
-    noResults.hidden = !typo;
-    beforeResults.hidden = typo;
-    correction.hidden = !typo;
-    status.textContent = typo
-      ? 'Spell Check recovers 8 results for rehabilitation.'
-      : 'Both searches return 8 results for rehabilitation.';
+  function render() {
+    query.textContent = checkingCorrectSpelling ? 'rehabilitation' : 'rehabilitaton';
+    switchQuery.textContent = checkingCorrectSpelling ? 'Back to “rehabilitaton”' : 'Check “rehabilitation”';
+    results.hidden = !checkingCorrectSpelling && !enable.checked;
+    takeaway.hidden = next.hidden;
+    if (checkingCorrectSpelling) {
+      status.textContent = 'The correctly spelled search returns 8 results with or without Spell Check. First 2 shown.';
+    } else {
+      status.textContent = enable.checked ? 'Showing results for rehabilitation. First 2 of 8 results.' : 'No results.';
+    }
   }
 
-  for (const input of section.querySelectorAll<HTMLInputElement>('input[name="spell-check-query"]')) {
-    if (input.checked) renderExample(input);
-    input.addEventListener('change', () => renderExample(input));
-  }
+  setupLessonProgress(section, enable, next, () => {
+    checkingCorrectSpelling = false;
+    render();
+  });
+  enable.addEventListener('change', render);
+  switchQuery.addEventListener('click', () => {
+    checkingCorrectSpelling = !checkingCorrectSpelling;
+    render();
+  });
 }
-
-const spellCheckExample = document.querySelector<HTMLElement>('[data-lab-screen="spell-check"]');
-if (spellCheckExample) setupSpellCheckExample(spellCheckExample);
